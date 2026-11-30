@@ -1,0 +1,14 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:sebookl",
+      "category": "Nature"
+    },
+
+    "components": {
+      "minecraft:icon": "sebookl",
+      "minecraft:render_offsets": "sebookl"
+    }
+  }
+}

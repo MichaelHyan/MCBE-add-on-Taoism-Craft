@@ -1,0 +1,14 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:sebooki",
+      "category": "Nature"
+    },
+
+    "components": {
+      "minecraft:icon": "sebooki",
+      "minecraft:render_offsets": "sebooki"
+    }
+  }
+}
