@@ -14,12 +14,11 @@
       },
       "render_controllers": ["controller.render.default"],
       "animations": {
-        "core_spin": "animation.guide_ghost.core_spin",
-        "particle_orbit": "animation.guide_ghost.particle_orbit",
-        "float": "animation.guide_ghost.float"
+        "float": "animation.guide_ghost.float",
+        "wing_flap": "animation.guide_ghost.wing_flap"
       },
       "scripts": {
-        "animate": ["core_spin", "particle_orbit", "float"]
+        "animate": ["float", "wing_flap"]
       }
     }
   }
