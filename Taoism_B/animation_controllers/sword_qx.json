@@ -17,6 +17,7 @@
 						{"sword_qx_atk":"query.get_equipped_item_name=='sword_qx' && query.is_sneaking && variable.attack_time && query.scoreboard('sword_qx') == 140 && query.scoreboard('evil') == 0 && query.player_level >= 30"},
 						{"sword_qx_reset":"query.get_equipped_item_name!='sword_qx' && query.scoreboard('sword_qx') > 0"},
 						{"sword_qx_summon":"query.get_equipped_item_name=='sword_qx' && variable.attack_time && query.scoreboard('sword_qx') >= 0 && query.scoreboard('evil') == 1"},
+						{"sword_qx_ban":"query.get_equipped_item_name=='sword_qx' && query.scoreboard('sword_qx') < 0"},
 						{"sword_qx_cd":"query.scoreboard('sword_qx') < 0"}
 					]
 				},
@@ -195,6 +196,17 @@
 						"/function pev",
 						"/scoreboard objectives add sword_qx dummy",
 						"/scoreboard players set @s sword_qx -1800"
+					]
+				},
+				"sword_qx_ban": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/effect @s weakness 1 3 true",
+						"/scoreboard players add @s sword_qx 1"
 					]
 				},
 				"sword_qx_cd": {
