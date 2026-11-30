@@ -38,6 +38,14 @@
       "stream": true
     }]
   },
+  "bsp4": {
+    "category": "neutral",
+    "max_distance": 999999.0,
+    "sounds": [{
+      "name": "sounds/bsp4",
+      "stream": true
+    }]
+  },
   "bell": {
     "sounds": [{
       "name": "sounds/bell",
@@ -89,6 +97,42 @@
   "crazydiamond": {
     "sounds": [{
       "name": "sounds/crazydiamond",
+      "stream": true
+    }]
+  },
+  "guard": {
+    "sounds": [{
+      "name": "sounds/guard",
+      "stream": true
+    }]
+  },
+  "slash": {
+    "sounds": [{
+      "name": "sounds/slash",
+      "stream": true
+    }]
+  },
+  "chargea": {
+    "sounds": [{
+      "name": "sounds/chargea",
+      "stream": true
+    }]
+  },
+  "chargeb": {
+    "sounds": [{
+      "name": "sounds/chargeb",
+      "stream": true
+    }]
+  },
+  "chargec": {
+    "sounds": [{
+      "name": "sounds/chargec",
+      "stream": true
+    }]
+  },
+  "firecracker": {
+    "sounds": [{
+      "name": "sounds/firecracker",
       "stream": true
     }]
   }

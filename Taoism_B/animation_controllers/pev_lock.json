@@ -27,7 +27,9 @@
 							}
 					],
 					"on_entry": [
-						"/kill @e[type=entity:sword_ua_sp_b]"
+						"/kill @e[type=entity:sword_ua_sp_b]",
+						"/scoreboard players set @a evil 0",
+						"/title @a actionbar 阴冷的感觉消失了"
 					]
 				},
 				"lockon": {
@@ -40,6 +42,37 @@
 						"/scoreboard objectives add charge dummy",
 						"/scoreboard players set @s charge 1",
 						"/summon entity:sword_ua_sp_b"
+					]
+				}
+			}
+		},
+		"controller.animation.pev_bgm":{
+			"states":{
+				"base_jeta":{
+					"transitions":[
+						{"boss_dead":"query.is_alive == 0"},
+						{"boss_bgm":"math.mod(query.life_time,190) == 0"}
+					]
+				},
+				"boss_bgm": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/function bgmstop",
+						"/function bgmbsp4"
+					]
+				},
+				"boss_dead": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/function bgmstop"
 					]
 				}
 			}

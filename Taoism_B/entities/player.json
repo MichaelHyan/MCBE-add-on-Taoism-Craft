@@ -17,6 +17,7 @@
           "sword_fa",
           "sword_ql",
           "sword_qla",
+          "sword_qx",
           "longsword_wood",
           "longsword_stone",
           "longsword_copper",
@@ -50,6 +51,7 @@
           "lotus",
           "fbusket",
           "ghost",
+          "ghost_spawn",
           "detector",
 					"compass",
           "wooden_sword",
@@ -88,8 +90,13 @@
 					"swordaddon_chargehint",
 					"swordaddon_defence",
 					"swordaddon_critical",
+          "swordaddon_execution",
           "pearladdon_control",
-          "pearladdon_fly"
+          "pearladdon_fly",
+          "adaptionaddon",
+          "seekeraddon",
+          "evil_sancount",
+          "evil_effect"
 				]
 			},
       "animations": {
@@ -102,6 +109,7 @@
         "sword_fa": "controller.animation.sword_fa",
         "sword_ql": "controller.animation.sword_ql",
         "sword_qla": "controller.animation.sword_qla",
+        "sword_qx": "controller.animation.sword_qx",
         "longsword_wood": "controller.animation.longsword_wood",
         "longsword_stone": "controller.animation.longsword_stone",
         "longsword_copper": "controller.animation.longsword_copper",
@@ -135,6 +143,7 @@
         "lotus": "controller.animation.lotus",
         "fbusket": "controller.animation.fbusket",
         "ghost": "controller.animation.ghost",
+        "ghost_spawn": "controller.animation.ghost_spawn",
         "detector": "controller.animation.detector",
 				"compass": "controller.animation.compass",
         "wooden_sword": "controller.animation.wooden_sword",
@@ -174,8 +183,13 @@
 				"swordaddon_chargehint": "controller.animation.swordaddon_chargehint",
 				"swordaddon_defence": "controller.animation.swordaddon_defence",
 				"swordaddon_critical": "controller.animation.swordaddon_critical",
+        "swordaddon_execution": "controller.animation.swordaddon_execution",
         "pearladdon_control": "controller.animation.pearladdon_control",
-        "pearladdon_fly": "controller.animation.pearladdon_fly"
+        "pearladdon_fly": "controller.animation.pearladdon_fly",
+        "adaptionaddon": "controller.animation.adaptionaddon",
+        "seekeraddon": "controller.animation.seekeraddon",
+        "evil_sancount": "controller.animation.evil_sancount",
+        "evil_effect": "controller.animation.evil_effect"
 			}
     },
 

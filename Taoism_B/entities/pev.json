@@ -1,5 +1,5 @@
 {
-  "format_version": "1.8.0",
+  "format_version": "1.21.0",
   "minecraft:entity": {
     "description": {
       "identifier": "entity:pev",
@@ -9,16 +9,52 @@
       "scripts": {
 				"animate": [
 					"pev_choice",
-          "pev_lock"
+          "pev_lock",
+          "pev_bgm"
 				]
 			},
       "animations": {
 				"pev_choice": "controller.animation.pev_choice",
-        "pev_lock": "controller.animation.pev_lock"
+        "pev_lock": "controller.animation.pev_lock",
+        "pev_bgm": "controller.animation.pev_bgm"
 			}
     },
-    "component_groups": {},
+    "component_groups": {
+      "despawn": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "events": {
+      "despawn": {
+        "add": {
+          "component_groups": [
+            "despawn"
+          ]
+        }
+      }
+    },
     "components": {
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  { "test": "is_family", "subject": "other", "value": "player" },
+                  { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "items:scripture_s" }
+                ]
+              },
+              "event": "despawn",
+              "target": "self"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          }
+        ]
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
       "minecraft:nameable": {
       },
       "minecraft:type_family": {
