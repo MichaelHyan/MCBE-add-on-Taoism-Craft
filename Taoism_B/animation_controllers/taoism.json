@@ -1,1168 +1,1354 @@
 {
-	"format_version": "1.8.0",
-	"animation_controllers": {
-		"controller.animation.taoism":{
-			"states":{
-				"base_jeta":{
-					"transitions":[
-						{"summonp":"query.get_equipped_item_name=='partner' && query.is_using_item && query.scoreboard('maxchapter') < 9"},
-						{"disk_a":"query.get_equipped_item_name=='disk_taoism' && query.is_using_item"},
-						{"disk_b":"query.get_equipped_item_name=='disk_taoism' && variable.attack_time"},
-						{"cinnabar":"query.get_equipped_item_name=='cinnabar_crystal' && query.player_level > 0"},
-						{"scripture_t":"query.get_equipped_item_name=='scripture_t' && variable.attack_time && query.player_level > 9 && query.scoreboard('evil') == 0"},
-						{"scripture_fa":"query.get_equipped_item_name=='scripture_f' && variable.attack_time && query.moon_phase == 1 && query.player_level > 9 && query.scoreboard('evil') == 0"},
-						{"scripture_fb":"query.get_equipped_item_name=='scripture_f' && variable.attack_time && query.moon_phase == 7 && query.player_level > 9 && query.scoreboard('evil') == 0"},
-						{"scripture_fc":"query.get_equipped_item_name=='scripture_f' && variable.attack_time && query.moon_phase != 1 && query.moon_phase != 7 && query.player_level > 9"},
-						{"scripture_b":"query.get_equipped_item_name=='scripture_b' && query.is_using_item && query.player_level > 9"},
-						{"scripture_ft":"query.get_equipped_item_name=='scripture_ft' && variable.attack_time && query.player_level > 9"},
-						{"scripture_s_a":"query.get_equipped_item_name=='scripture_s' && !query.is_sneaking && query.scoreboard('evil') == 0"},
-						{"scripture_s_b":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 0"},
-						{"scripture_s_c":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 1"},
-						{"scripture_s_d":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 2"},
-						{"scripture_s_e":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 3"},
-						{"scripture_s_f":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 4"},
-						{"scripture_s_g":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 5"},
-						{"scripture_s_h":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 6"},
-						{"scripture_s_i":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 7"},
-						{"scripture_s_j":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 8"},
-						{"scripture_s_k":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 9"},
-						{"scripture_s_l":"query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 10"},
-						{"pill":"query.get_equipped_item_name=='pill' && query.is_using_item"},
-						{"talisman_t_a":"query.get_equipped_item_name=='talisman_t' && !query.is_using_item && query.player_level > 14"},
-						{"talisman_t_b":"query.get_equipped_item_name=='talisman_t' && query.is_using_item && query.player_level > 14"},
-						{"talisman_g":"query.get_equipped_item_name=='talisman_g' && query.is_using_item && query.player_level > 24"},
-						{"talisman_e_a":"query.get_equipped_item_name=='talisman_e' && variable.attack_time && !query.is_using_item && !query.is_sneaking && query.player_level > 19 && query.scoreboard('charge') >= 0"},
-						{"talisman_e_b":"query.get_equipped_item_name=='talisman_e' && !variable.attack_time && !query.is_using_item && query.is_sneaking && query.player_level > 19 && query.scoreboard('charge') >= 0"},
-						{"talisman_e_c":"query.get_equipped_item_name=='talisman_e' && !variable.attack_time && query.is_using_item && !query.is_sneaking && query.player_level > 19"},
-						{"talisman_e_d":"query.get_equipped_item_name=='talisman_e' && variable.attack_time && !query.is_using_item && query.is_sneaking && query.player_level > 19"},
-						{"lightning_wood":"query.get_equipped_item_name=='lightning_wood' && query.player_level > 19"},	
-						{"spirit":"query.get_equipped_item_name=='spirit' && query.player_level < 30 && query.scoreboard('evil') == 0"},
-						{"spirit_a":"query.is_item_name_any('slot.weapon.offhand', 0, 'items:bottle') == 0 && query.get_equipped_item_name=='spirit' && query.player_level >= 30 && query.is_using_item"},
-						{"spirit_b":"query.is_item_name_any('slot.weapon.offhand', 0, 'items:bottle') != 0 && query.get_equipped_item_name=='spirit' && query.player_level >= 20 && query.is_using_item"},
-						{"mirror_a":"query.get_equipped_item_name=='mirror_a' && variable.attack_time && query.player_level > 19"},
-						{"mirror_b":"query.get_equipped_item_name=='mirror_b' && variable.attack_time && query.player_level > 19"},
-						{"mirror_c":"query.get_equipped_item_name=='mirror_c' && variable.attack_time && query.scoreboard('charge') >= 0 && query.player_level > 19"},
-						{"mirror_d":"query.get_equipped_item_name=='mirror_d' && variable.attack_time && query.scoreboard('charge') >= 0 && query.player_level > 19"},
-						{"bell_a":"query.get_equipped_item_name=='bell_s' && !variable.attack_time && query.player_level > 19"},
-						{"bell_b":"query.get_equipped_item_name=='bell_s' && variable.attack_time && query.player_level > 19 && query.scoreboard('bell') >= 0"},
-						{"bottle":"query.get_equipped_item_name=='bottle' && query.player_level > 19"},
-						{"gourd_a":"query.get_equipped_item_name=='gourd' && variable.attack_time && !query.is_sneaking && query.player_level > 19"},
-						{"gourd_b":"query.get_equipped_item_name=='gourd' && variable.attack_time && query.is_sneaking && query.player_level > 19"},
-						{"wul":"query.get_equipped_item_name=='wul' && variable.attack_time && query.player_level > 19"},
-						{"tup_a":"query.get_equipped_item_name=='tup' && !query.is_sneaking && !query.is_jumping && variable.attack_time && query.player_level > 19"},
-						{"tup_b":"query.get_equipped_item_name=='tup' && !query.is_sneaking && query.is_jumping && !variable.attack_time && query.player_level > 19"},
-						{"tup_c":"query.get_equipped_item_name=='tup' && query.is_sneaking && !query.is_jumping && !variable.attack_time && query.player_level > 19"},
-						{"tup_d":"query.get_equipped_item_name=='tup' && !query.is_sneaking && !query.is_jumping && !variable.attack_time && query.player_level > 19"},
-						{"totem":"query.get_equipped_item_name=='totem_f' && query.is_using_item"},
-						{"shield_use_a":"query.get_equipped_item_name=='shield_q' && query.is_using_item && query.scoreboard('shieldcd') >= 0 && query.player_level > 19"},
-						{"shield_use_b":"query.get_equipped_item_name=='shield_q' && query.scoreboard('shieldcd') < 0"},
-						{"sword_ts":"query.get_equipped_item_name=='sword_ts' && variable.attack_time && query.player_level > 9"},
-						{"firegourd":"query.get_equipped_item_name=='firegourd' && query.player_level > 24 && query.scoreboard('evil') == 1"},
-						{"bella_a":"query.get_equipped_item_name=='bell_a' && variable.attack_time && query.scoreboard('charge') >= 0"},
-						{"seal":"query.get_equipped_item_name=='seal' && variable.attack_time && query.scoreboard('godmodecd') >= 0 && query.player_level > 44"},
-						{"herb":"query.get_equipped_item_name=='herb' && query.is_using_item"},
-						{"guide":"query.get_equipped_item_name=='guide' && query.is_using_item"},
-						{"seupgrade_fa":"query.get_equipped_item_name=='sebookf' && query.is_using_item && query.scoreboard('pearladdon_level') == 0"},
-						{"seupgrade_fb":"query.get_equipped_item_name=='sebookf' && query.is_using_item && query.scoreboard('pearladdon_level') == 1"},
-						{"seupgrade_fc":"query.get_equipped_item_name=='sebookf' && query.is_using_item && query.scoreboard('pearladdon_level') == 2"},
-						{"seupgrade_fd":"query.get_equipped_item_name=='sebookf' && query.is_using_item && query.scoreboard('pearladdon_level') == 3"},
-						{"seupgrade_ga":"query.get_equipped_item_name=='sebookg' && query.is_using_item && query.scoreboard('swordaddon_defence') == 0"},
-						{"seupgrade_gb":"query.get_equipped_item_name=='sebookg' && query.is_using_item && query.scoreboard('swordaddon_defence') == 1"},
-						{"seupgrade_gc":"query.get_equipped_item_name=='sebookg' && query.is_using_item && query.scoreboard('swordaddon_defence') == 2"},
-						{"seupgrade_gd":"query.get_equipped_item_name=='sebookg' && query.is_using_item && query.scoreboard('swordaddon_defence') == 3"},
-						{"seupgrade_ha":"query.get_equipped_item_name=='sebookh' && query.is_using_item && query.scoreboard('swordaddon_chargelevel') == 0"},
-						{"seupgrade_hb":"query.get_equipped_item_name=='sebookh' && query.is_using_item && query.scoreboard('swordaddon_chargelevel') == 1"},
-						{"seupgrade_hc":"query.get_equipped_item_name=='sebookh' && query.is_using_item && query.scoreboard('swordaddon_chargelevel') == 2"},
-						{"seupgrade_hd":"query.get_equipped_item_name=='sebookh' && query.is_using_item && query.scoreboard('swordaddon_chargelevel') == 3"},
-						{"seupgrade_ia":"query.get_equipped_item_name=='sebooki' && query.is_using_item && query.scoreboard('swordaddon_critical') == 0"},
-						{"seupgrade_ib":"query.get_equipped_item_name=='sebooki' && query.is_using_item && query.scoreboard('swordaddon_critical') == 1"},
-						{"seupgrade_ic":"query.get_equipped_item_name=='sebooki' && query.is_using_item && query.scoreboard('swordaddon_critical') == 2"},
-						{"seupgrade_id":"query.get_equipped_item_name=='sebooki' && query.is_using_item && query.scoreboard('swordaddon_critical') == 3"},
-						{"seupgrade_ja":"query.get_equipped_item_name=='sebookj' && query.is_using_item && query.scoreboard('seekeraddon') == 0"},
-						{"seupgrade_jb":"query.get_equipped_item_name=='sebookj' && query.is_using_item && query.scoreboard('seekeraddon') == 1"},
-						{"seupgrade_jc":"query.get_equipped_item_name=='sebookj' && query.is_using_item && query.scoreboard('seekeraddon') == 2"},
-						{"seupgrade_jd":"query.get_equipped_item_name=='sebookj' && query.is_using_item && query.scoreboard('seekeraddon') == 3"},
-						{"seupgrade_ka":"query.get_equipped_item_name=='sebookk' && query.is_using_item && query.scoreboard('adaptionaddon') == 0"},
-						{"seupgrade_kb":"query.get_equipped_item_name=='sebookk' && query.is_using_item && query.scoreboard('adaptionaddon') == 1"},
-						{"seupgrade_kc":"query.get_equipped_item_name=='sebookk' && query.is_using_item && query.scoreboard('adaptionaddon') == 2"},
-						{"seupgrade_kd":"query.get_equipped_item_name=='sebookk' && query.is_using_item && query.scoreboard('adaptionaddon') == 3"},
-						{"seupgrade_la":"query.get_equipped_item_name=='sebookl' && query.is_using_item && query.scoreboard('swordaddon_execution') == 0"},
-						{"seupgrade_lb":"query.get_equipped_item_name=='sebookl' && query.is_using_item && query.scoreboard('swordaddon_execution') == 1"},
-						{"seupgrade_lc":"query.get_equipped_item_name=='sebookl' && query.is_using_item && query.scoreboard('swordaddon_execution') == 2"},
-						{"seupgrade_ld":"query.get_equipped_item_name=='sebookl' && query.is_using_item && query.scoreboard('swordaddon_execution') == 3"}
-					]
-				},
-				"summonp": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/summon entity:partner"
-					]
-				},
-				"disk_a": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/playsound disk_taoism"
-					]
-				},
-				"disk_b": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/stopsound @s disk_taoism"
-					]
-				},
-				"cinnabar": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @e[family=undead,r=5] slowness 1 1 true"
-					]
-				},
-				"scripture_t": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/replaceitem entity @s slot.weapon.mainhand 0 items:pearl",
-						"/scoreboard objectives add invisibility dummy",
-						"/scoreboard objectives add charge dummy",
-						"/tag @s add tao",
-						"/scoreboard objectives add swordatkcd dummy",
-						"/gamerule sendcommandfeedback false",
-						"/scoreboard objectives add evil dummy"
-					]
-				},
-				"scripture_fa": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/gamerule sendcommandfeedback false",
-						"/replaceitem entity @s slot.weapon.mainhand 0 items:pearl",
-						"/scoreboard objectives add invisibility dummy",
-						"/scoreboard objectives add charge dummy",
-						"/tag @s add tao",
-						"/scoreboard objectives add swordatkcd dummy",
-						"/give @s items:acbook",
-						"/scoreboard objectives add evil dummy"
-					]
-				},
-				"scripture_fb": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/gamerule sendcommandfeedback false",
-						"/replaceitem entity @s slot.weapon.mainhand 0 items:pearl",
-						"/scoreboard objectives add invisibility dummy",
-						"/scoreboard objectives add charge dummy",
-						"/tag @s add tao",
-						"/scoreboard objectives add swordatkcd dummy",
-						"/give @s items:acbook",
-						"/scoreboard objectives add evil dummy"
-					]
-				},
-				"scripture_fc": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/summon lightning_bolt",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air"
-					]
-				},
-				"scripture_b": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/particle minecraft:totem_particle ~ ~1 ~",
-						"/tag @s add tao_ultimate",
-						"/effect @s[tag=tao_ultimate] health_boost infinite 9 true",
-						"/effect @s[tag=tao_ultimate] regeneration 20 3 true",
-						"/scoreboard objectives add spblock dummy",
-						"/scoreboard objectives add spb dummy",
-						"/scoreboard players set @s spblock 1",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air"
-					]
-				},
-				"scripture_ft": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s speed infinite 1 true",
-						"/effect @s jump_boost infinite 1 true",
-						"/tag @s add ft",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air"
-					]
-				},
-				"scripture_s_a": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard objectives add charge dummy",
-						"/scoreboard players set @s charge 0",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§0==========\"}]}"
-					]
-				},
-				"scripture_s_b": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§7=§0=========\"}]}"
-					]
-				},
-				"scripture_s_c": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§7==§0========\"}]}"
-					]
-				},
-				"scripture_s_d": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§7===§0=======\"}]}"
-					]
-				},
-				"scripture_s_e": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§6====§0======\"}]}"
-					]
-				},
-				"scripture_s_f": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§6=====§0=====\"}]}"
-					]
-				},
-				"scripture_s_g": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§6======§0====\"}]}"
-					]
-				},
-				"scripture_s_h": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§4=======§0===\"}]}"
-					]
-				},
-				"scripture_s_i": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§4========§0==\"}]}"
-					]
-				},
-				"scripture_s_j": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§4=========§0=\"}]}"
-					]
-				},
-				"scripture_s_k": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s darkness 1 1 true",
-						"/scoreboard players add @s charge 1",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§4==========§0\"}]}"
-					]
-				},
-				"scripture_s_l": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/title @s actionbar ...",
-						"/scoreboard objectives add evil dummy",
-						"/scoreboard objectives add san dummy",
-						"/scoreboard players set @s evil 1",
-						"/effect @s fire_resistance 5 1 true",
-						"/effect @s resistance 1 1 true",
-						"/summon lightning_bolt"
-					]
-				},
-				"pill": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s sleepchoice 0",
-						"/scoreboard players set @s sleep 1",
-						"/effect @s darkness 0 255 true",
-						"/particle minecraft:totem_particle ~ ~1 ~"
-					]
-				},
-				"talisman_t_a": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s speed 1 1 true",
-						"/effect @s resistance 1 1 true"
-					]
-				},
-				"talisman_t_b": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/tag @e[family=monster,r=20] add sbt",
-						"/tag @e[family=taoism_monster,r=20] add sbtx",
-						"/summon entity:sword_sa ~ ~ ~5",
-						"/summon entity:sword_sa ~2 ~ ~4",
-						"/summon entity:sword_sa ~4 ~ ~2",
-						"/summon entity:sword_sa ~5 ~ ~",
-						"/summon entity:sword_sa ~4 ~ ~-2",
-						"/summon entity:sword_sa ~2 ~ ~-4",
-						"/summon entity:sword_sa ~ ~ ~-5",
-						"/summon entity:sword_sa ~-2 ~ ~-4",
-						"/summon entity:sword_sa ~-4 ~ ~-2",
-						"/summon entity:sword_sa ~-5 ~ ~",
-						"/summon entity:sword_sa ~-4 ~ ~2",
-						"/summon entity:sword_sa ~-2 ~ ~4"
-					]
-				},
-				"talisman_a": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/effect @s speed 1 1 true"
-					]
-				},
-				"talisman_g": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/particle minecraft:totem_particle ~ ~1 ~",
-						"/effect @s fire_resistance 30 1 true",
-						"/effect @s regeneration 30 3 true",
-						"/effect @s resistance 30 1 true",
-						"/effect @s health_boost 30 9 true"
-					]
-				},
-				"talisman_e_a": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/kill @e[type=entity:tickloader_marker]",
-						"/summon entity:tickloader_marker",
-						"/summon entity:marker",
-						"/scoreboard players set @s charge -4",
-						"/effect @e[r=2,type=entity:marker] resistance infinite 255 true",
-						"/title @s actionbar 已记录此地风水"
-					]
-				},
-				"talisman_e_b": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/tp @n[rm=5,type=entity:marker]",
-						"/scoreboard players set @s charge -4",
-						"/title @s actionbar 已传送到记录地点"
-					]
-				},
-				"talisman_e_c": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/kill @e[type=entity:marker]",
-						"/tickingarea remove marker_location",
-						"/title @s actionbar 已删除所有地点"
-					]
-				},
-				"talisman_e_d": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/tp @r[rm=5]",
-						"/effect @s wither 1 255 true"
-					]
-				},
-				"lightning_wood": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/effect @e[r=5,family=!taoism] slowness 1 3 true"
-					]
-				},
-				"spirit": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/effect @s wither 1 3 true"
-					]
-				},
-				"spirit_a": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/scoreboard players add @s spirit 1"
-					]
-				},
-				"spirit_b": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/give @s items:spe"
-					]
-				},
-				"mirror_a": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/particle minecraft:totem_particle ~ ~1 ~",
-						"/scoreboard objectives add invisibility dummy",
-						"/effect @s jump_boost 30 1 true",
-						"/effect @s health_boost 30 9 true",
-						"/effect @s speed 30 1 true",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/summon entity:visible"
-					]
-				},
-				"mirror_b": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/particle minecraft:totem_particle ~ ~1 ~",
-						"/scoreboard objectives add invisibility dummy",
-						"/effect @s jump_boost 60 2 true",
-						"/effect @s health_boost 60 9 true",
-						"/effect @s speed 60 2 true",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/summon entity:visible"
-					]
-				},
-				"mirror_c": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/scoreboard players set @s charge -300",
-						"/particle minecraft:totem_particle ~ ~1 ~",
-						"/effect @e[r=7,family=monster] slowness 10 255 true",
-						"/effect @e[r=7,family=monster] wither 10 5 true"
-					]
-				},
-				"mirror_d": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/scoreboard players set @s charge -300",
-						"/particle minecraft:totem_particle ~ ~1 ~",
-						"/effect @e[type=player,r=10] regeneration 60 5 true",
-						"/effect @e[type=player,r=10] health_boost 60 9 true"
-					]
-				},
-				"bell_a": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s slowness 1 1 true",
-						"/effect @s hunger 1 1 true",
-						"/effect @s resistance 1 255 true"
-					]
-				},
-				"bell_b": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/scoreboard objectives add bell dummy",
-						"/playsound bell",
-						"/effect @e[r=15,family=!taoism] slowness 15 255 true",
-						"/scoreboard players set @s bell -500",
-						"/summon entity:bell ~ ~ ~5",
-						"/summon entity:bell ~2 ~ ~4",
-						"/summon entity:bell ~4 ~ ~2",
-						"/summon entity:bell ~5 ~ ~",
-						"/summon entity:bell ~4 ~ ~-2",
-						"/summon entity:bell ~2 ~ ~-4",
-						"/summon entity:bell ~ ~ ~-5",
-						"/summon entity:bell ~-2 ~ ~-4",
-						"/summon entity:bell ~-4 ~ ~-2",
-						"/summon entity:bell ~-5 ~ ~",
-						"/summon entity:bell ~-4 ~ ~2",
-						"/summon entity:bell ~-2 ~ ~4",
-						"/particle minecraft:totem_particle ~ ~1 ~"
-					]
-				},
-				"gourd_a": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/tp @e[rm=1,type=!item,r=5] @s",
-						"/tp @e[type=item,r=30] @s",
-						"/tp @e[type=entity:spirit] ^ ^ ^0.5"
-					]
-				},
-				"gourd_b": {
-					"transitions": [
-						{
-							"base_jeta": "(1.0)"
-						}
-					],
-					"on_entry": [
-						"/fill ^ ^2 ^2 ^ ^ ^ air destroy"
-					]
-				},
-				"wul": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/tp @r[rm=5]",
-						"/effect @s wither 1 255 true"
-					]
-				},
-				"bottle": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @e[r=3] regeneration 1 5 true",
-						"/effect @e[r=10] conduit_power 1 1 true"
-					]
-				},
-				"tup_a": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/camera @s set minecraft:free pos ~ ~40 ~ facing ~ ~ ~",
-						"/effect @s slowness infinite 254 true",
-						"/kill @e[name=()]",
-						"/summon armor_stand () ~ ~40 ~",
-						"/effect @e[name=()] invisibility infinite 255 true"
-					]
-				},
-				"tup_b": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/camera @s clear",
-						"/effect @s slowness 0 255 true",
-						"/kill @e[name=()]"
-					]
-				},
-				"tup_c": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/camera @s fade time 0 1 1",
-						"/camera @s clear",
-						"/effect @s slowness 0 255 true",
-						"/tp @n[name=()]",
-						"/effect @s resistance 3 255 true",
-						"/kill @e[name=()]"
-					]
-				},
-				"tup_d": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/particle minecraft:balloon_gas_particle ~ ~35 ~"
-					]
-				},
-				"totem": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/give @s totem_of_undying"
-					]
-				},
-				"shield_use_a": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/summon entity:shield_q",
-						"/scoreboard objectives add shieldcd dummy",
-						"/scoreboard players set @s shieldcd -300"
-					]
-				},
-				"shield_use_b": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players add @s shieldcd 1"
-					]
-				},
-				"sword_ts": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/enchant @s smite 5"
-					]
-				},
-				"firegourd": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s fire_resistance 3 1 true"
-					]
-				},
-				"bella_a": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/summon entity:attackable",
-						"/scoreboard objectives add invisibility dummy",
-						"/scoreboard players set @e[type=entity:xiao_ghost,r=15] invisibility 1",
-						"/playsound bell_a",
-						"/scoreboard players set @s charge -4"
-					]
-				},
-				"seal": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard objectives add godmode dummy",
-						"/scoreboard objectives add godmodecd dummy",
-						"/scoreboard players set @s godmode 300",
-						"/scoreboard players set @s cdr 9",
-						"/playsound seal",
-						"/scoreboard players set @s godmodecd -500",
-						"/summon entity:bell_hp_a ~ ~ ~3",
-						"/summon entity:bell_hp_a ~ ~ ~-3",
-						"/summon entity:bell_hp_b ~3 ~ ~",
-						"/summon entity:bell_hp_b ~-3 ~ ~"
-					]
-				},
-				"herb": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/effect @s poison 0 255 true",
-						"/effect @s wither 0 255 true",
-						"/scoreboard players set @s infection 0",
-						"/particle minecraft:totem_particle ~ ~1 ~",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air"
-					]
-				},
-				"guide": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/summon entity:guide",
-						"/summon entity:rebn",
-						"/tag @s add guide",
-						"/tp @n[type=entity:guide] ^ ^ ^2 facing @s",
-						"/give @s items:spe 3",
-						"/give @s items:lottery",
-						"/scoreboard objectives add lottery dummy"
-					]
-				},
-				"seupgrade_fa": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s pearladdon_level 1",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·存神 技能提升\n§4混元诀效果强化，天眼能力解锁\n§7技能进度 =§0==\"}]}"
-					]
-				},
-				"seupgrade_fb": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s pearladdon_level 2",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·存神 技能提升\n§4混元诀增加伤害吸收\n§7技能进度 ==§0=\"}]}"
-					]
-				},
-				"seupgrade_fc": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s pearladdon_level 3",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·存神 技能提升\n§4混元诀生效期间获得飞行能力\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_fd": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·存神 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_ga": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_defence 1",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"天罡护体 技能提升\n§4存在炁势时，潜行可消耗炁势格挡部分伤害并推开部分敌人\n§7技能进度 =§0==\"}]}"
-					]
-				},
-				"seupgrade_gb": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_defence 2",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"天罡护体 技能提升\n§4格挡抵消伤害量增加\n§7技能进度 ==§0=\"}]}"
-					]
-				},
-				"seupgrade_gc": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_defence 3",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"天罡护体 技能提升\n§4格挡可缴械\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_gd": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"天罡护体 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_ha": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_chargelevel 1",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"蓄炁 技能提升\n§4可积攒炁势，拥有炁势时获得攻击力加成\n§7技能进度 =§0==\"}]}"
-					]
-				},
-				"seupgrade_hb": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_chargelevel 2",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"蓄炁 技能提升\n§4炁势上限增加\n§7技能进度 ==§0=\"}]}"
-					]
-				},
-				"seupgrade_hc": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_chargelevel 3",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"蓄炁 技能提升\n§4炁势上限增加\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_hd": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"蓄炁 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_ia": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_critical 1",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"重击 技能提升\n§4存在炁势时，跳跃攻击可消耗炁势释放重击\n§7技能进度 =§0==\"}]}"
-					]
-				},
-				"seupgrade_ib": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_critical 2",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"重击 技能提升\n§4重击可击晕\n§7技能进度 ==§0=\"}]}"
-					]
-				},
-				"seupgrade_ic": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_critical 3",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"重击 技能提升\n§4重击可破甲\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_id": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"重击 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_ja": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s seekeraddon 1",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·分炁 技能提升\n§4元模式下催动内丹释放可拾取物品的炁\n§7技能进度 =§0==\"}]}"
-					]
-				},
-				"seupgrade_jb": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s seekeraddon 2",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·分炁 技能提升\n§4额外释放可追送危险生物的特殊炁\n§7技能进度 ==§0=\"}]}"
-					]
-				},
-				"seupgrade_jc": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s seekeraddon 3",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·分炁 技能提升\n§4潜行可瞬移至特殊炁\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_jd": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·分炁 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_ka": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s adaptionaddon 1",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"练体 技能提升\n§4获得水下适性\n§7技能进度 =§0==\"}]}"
-					]
-				},
-				"seupgrade_kb": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s adaptionaddon 2",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"练体 技能提升\n§4获得火焰适性\n§7技能进度 ==§0=\"}]}"
-					]
-				},
-				"seupgrade_kc": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s adaptionaddon 3",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"练体 技能提升\n§4适性进一步提升\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_kd": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"练体 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_la": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_execution 1",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"识破处决 技能提升\n§4潜行跳跃锁定最近敌对实体并释放雷击\n§7技能进度 =§0==\"}]}"
-					]
-				},
-				"seupgrade_lb": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_execution 2",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"识破处决 技能提升\n§4雷击伤害提升\n§7技能进度 ==§0=\"}]}"
-					]
-				},
-				"seupgrade_lc": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/scoreboard players set @s swordaddon_execution 3",
-						"/replaceitem entity @s slot.weapon.mainhand 0 air",
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"识破处决 技能提升\n§4雷击伤害提升\n§7技能进度 ===§0\"}]}"
-					]
-				},
-				"seupgrade_ld": {
-					"transitions": [
-							{
-								"base_jeta": "(1.0)"
-							}
-					],
-					"on_entry": [
-						"/titleraw @s actionbar {\"rawtext\":[{\"text\":\"识破处决 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
-					]
-				}
-			}
-		}
- 	}
- }
+  "format_version": "1.8.0",
+  "animation_controllers": {
+    "controller.animation.taoism": {
+      "states": {
+        "base_jeta": {
+          "transitions": [
+            {
+              "summonp": "query.get_equipped_item_name=='partner' && query.is_using_item && query.scoreboard('maxchapter') < 9"
+            },
+            {
+              "disk_a": "query.get_equipped_item_name=='disk_taoism' && query.is_using_item"
+            },
+            {
+              "disk_b": "query.get_equipped_item_name=='disk_taoism' && variable.attack_time"
+            },
+            {
+              "cinnabar": "query.get_equipped_item_name=='cinnabar_crystal' && query.player_level > 0"
+            },
+            {
+              "scripture_t": "query.get_equipped_item_name=='scripture_t' && variable.attack_time && query.player_level > 9 && query.scoreboard('evil') == 0"
+            },
+            {
+              "scripture_fa": "query.get_equipped_item_name=='scripture_f' && variable.attack_time && query.moon_phase == 1 && query.player_level > 9 && query.scoreboard('evil') == 0"
+            },
+            {
+              "scripture_fb": "query.get_equipped_item_name=='scripture_f' && variable.attack_time && query.moon_phase == 7 && query.player_level > 9 && query.scoreboard('evil') == 0"
+            },
+            {
+              "scripture_fc": "query.get_equipped_item_name=='scripture_f' && variable.attack_time && query.moon_phase != 1 && query.moon_phase != 7 && query.player_level > 9"
+            },
+            {
+              "scripture_b": "query.get_equipped_item_name=='scripture_b' && query.is_using_item && query.player_level > 9"
+            },
+            {
+              "scripture_ft": "query.get_equipped_item_name=='scripture_ft' && variable.attack_time && query.player_level > 9"
+            },
+            {
+              "scripture_s_a": "query.get_equipped_item_name=='scripture_s' && !query.is_sneaking && query.scoreboard('evil') == 0"
+            },
+            {
+              "scripture_s_b": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 0"
+            },
+            {
+              "scripture_s_c": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 1"
+            },
+            {
+              "scripture_s_d": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 2"
+            },
+            {
+              "scripture_s_e": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 3"
+            },
+            {
+              "scripture_s_f": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 4"
+            },
+            {
+              "scripture_s_g": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 5"
+            },
+            {
+              "scripture_s_h": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 6"
+            },
+            {
+              "scripture_s_i": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 7"
+            },
+            {
+              "scripture_s_j": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 8"
+            },
+            {
+              "scripture_s_k": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 9"
+            },
+            {
+              "scripture_s_l": "query.get_equipped_item_name=='scripture_s' && query.is_sneaking && query.scoreboard('evil') == 0 && query.scoreboard('charge') == 10"
+            },
+            {
+              "pill": "query.get_equipped_item_name=='pill' && query.is_using_item"
+            },
+            {
+              "talisman_t_a": "query.get_equipped_item_name=='talisman_t' && !query.is_using_item && query.player_level > 14"
+            },
+            {
+              "talisman_t_b": "query.get_equipped_item_name=='talisman_t' && query.is_using_item && query.player_level > 14"
+            },
+            {
+              "talisman_g": "query.get_equipped_item_name=='talisman_g' && query.is_using_item && query.player_level > 24"
+            },
+            {
+              "talisman_e_a": "query.get_equipped_item_name=='talisman_e' && variable.attack_time && !query.is_using_item && !query.is_sneaking && query.player_level > 19 && query.scoreboard('charge') >= 0"
+            },
+            {
+              "talisman_e_b": "query.get_equipped_item_name=='talisman_e' && !variable.attack_time && !query.is_using_item && query.is_sneaking && query.player_level > 19 && query.scoreboard('charge') >= 0"
+            },
+            {
+              "talisman_e_c": "query.get_equipped_item_name=='talisman_e' && !variable.attack_time && query.is_using_item && !query.is_sneaking && query.player_level > 19"
+            },
+            {
+              "talisman_e_d": "query.get_equipped_item_name=='talisman_e' && variable.attack_time && !query.is_using_item && query.is_sneaking && query.player_level > 19"
+            },
+            {
+              "lightning_wood": "query.get_equipped_item_name=='lightning_wood' && query.player_level > 19"
+            },
+            {
+              "spirit": "query.get_equipped_item_name=='spirit' && query.player_level < 30 && query.scoreboard('evil') == 0"
+            },
+            {
+              "spirit_a": "query.is_item_name_any('slot.weapon.offhand', 0, 'items:bottle') == 0 && query.get_equipped_item_name=='spirit' && query.player_level >= 30 && query.is_using_item"
+            },
+            {
+              "spirit_b": "query.is_item_name_any('slot.weapon.offhand', 0, 'items:bottle') != 0 && query.get_equipped_item_name=='spirit' && query.player_level >= 20 && query.is_using_item"
+            },
+            {
+              "mirror_a": "query.get_equipped_item_name=='mirror_a' && variable.attack_time && query.player_level > 19"
+            },
+            {
+              "mirror_b": "query.get_equipped_item_name=='mirror_b' && variable.attack_time && query.player_level > 19"
+            },
+            {
+              "mirror_c": "query.get_equipped_item_name=='mirror_c' && variable.attack_time && query.scoreboard('charge') >= 0 && query.player_level > 19"
+            },
+            {
+              "mirror_d": "query.get_equipped_item_name=='mirror_d' && variable.attack_time && query.scoreboard('charge') >= 0 && query.player_level > 19"
+            },
+            {
+              "bell_a": "query.get_equipped_item_name=='bell_s' && !variable.attack_time && query.player_level > 19"
+            },
+            {
+              "bell_b": "query.get_equipped_item_name=='bell_s' && variable.attack_time && query.player_level > 19 && query.scoreboard('bell') >= 0"
+            },
+            {
+              "bottle": "query.get_equipped_item_name=='bottle' && query.player_level > 19"
+            },
+            {
+              "gourd_a": "query.get_equipped_item_name=='gourd' && variable.attack_time && !query.is_sneaking && query.player_level > 19"
+            },
+            {
+              "gourd_b": "query.get_equipped_item_name=='gourd' && variable.attack_time && query.is_sneaking && query.player_level > 19"
+            },
+            {
+              "wul": "query.get_equipped_item_name=='wul' && variable.attack_time && query.player_level > 19"
+            },
+            {
+              "tup_a": "query.get_equipped_item_name=='tup' && !query.is_sneaking && !query.is_jumping && variable.attack_time && query.player_level > 19"
+            },
+            {
+              "tup_b": "query.get_equipped_item_name=='tup' && !query.is_sneaking && query.is_jumping && !variable.attack_time && query.player_level > 19"
+            },
+            {
+              "tup_c": "query.get_equipped_item_name=='tup' && query.is_sneaking && !query.is_jumping && !variable.attack_time && query.player_level > 19"
+            },
+            {
+              "tup_d": "query.get_equipped_item_name=='tup' && !query.is_sneaking && !query.is_jumping && !variable.attack_time && query.player_level > 19"
+            },
+            {
+              "totem": "query.get_equipped_item_name=='totem_f' && query.is_using_item"
+            },
+            {
+              "shield_use_a": "query.get_equipped_item_name=='shield_q' && query.is_using_item && query.scoreboard('shieldcd') >= 0 && query.player_level > 19"
+            },
+            {
+              "shield_use_b": "query.get_equipped_item_name=='shield_q' && query.scoreboard('shieldcd') < 0"
+            },
+            {
+              "sword_ts": "query.get_equipped_item_name=='sword_ts' && variable.attack_time && query.player_level > 9"
+            },
+            {
+              "firegourd": "query.get_equipped_item_name=='firegourd' && query.player_level > 24 && query.scoreboard('evil') == 1"
+            },
+            {
+              "bella_a": "query.get_equipped_item_name=='bell_a' && variable.attack_time && query.scoreboard('charge') >= 0"
+            },
+            {
+              "seal": "query.get_equipped_item_name=='seal' && variable.attack_time && query.scoreboard('godmodecd') >= 0 && query.player_level > 44"
+            },
+            {
+              "herb": "query.get_equipped_item_name=='herb' && query.is_using_item"
+            },
+            {
+              "guide": "query.get_equipped_item_name=='guide' && query.is_using_item"
+            },
+            {
+              "seupgrade_fa": "query.get_equipped_item_name=='sebookf' && query.is_using_item && query.scoreboard('pearladdon_level') == 0"
+            },
+            {
+              "seupgrade_fb": "query.get_equipped_item_name=='sebookf' && query.is_using_item && query.scoreboard('pearladdon_level') == 1"
+            },
+            {
+              "seupgrade_fc": "query.get_equipped_item_name=='sebookf' && query.is_using_item && query.scoreboard('pearladdon_level') == 2"
+            },
+            {
+              "seupgrade_fd": "query.get_equipped_item_name=='sebookf' && query.is_using_item && query.scoreboard('pearladdon_level') == 3"
+            },
+            {
+              "seupgrade_ga": "query.get_equipped_item_name=='sebookg' && query.is_using_item && query.scoreboard('swordaddon_defence') == 0"
+            },
+            {
+              "seupgrade_gb": "query.get_equipped_item_name=='sebookg' && query.is_using_item && query.scoreboard('swordaddon_defence') == 1"
+            },
+            {
+              "seupgrade_gc": "query.get_equipped_item_name=='sebookg' && query.is_using_item && query.scoreboard('swordaddon_defence') == 2"
+            },
+            {
+              "seupgrade_gd": "query.get_equipped_item_name=='sebookg' && query.is_using_item && query.scoreboard('swordaddon_defence') == 3"
+            },
+            {
+              "seupgrade_ha": "query.get_equipped_item_name=='sebookh' && query.is_using_item && query.scoreboard('swordaddon_chargelevel') == 0"
+            },
+            {
+              "seupgrade_hb": "query.get_equipped_item_name=='sebookh' && query.is_using_item && query.scoreboard('swordaddon_chargelevel') == 1"
+            },
+            {
+              "seupgrade_hc": "query.get_equipped_item_name=='sebookh' && query.is_using_item && query.scoreboard('swordaddon_chargelevel') == 2"
+            },
+            {
+              "seupgrade_hd": "query.get_equipped_item_name=='sebookh' && query.is_using_item && query.scoreboard('swordaddon_chargelevel') == 3"
+            },
+            {
+              "seupgrade_ia": "query.get_equipped_item_name=='sebooki' && query.is_using_item && query.scoreboard('swordaddon_critical') == 0"
+            },
+            {
+              "seupgrade_ib": "query.get_equipped_item_name=='sebooki' && query.is_using_item && query.scoreboard('swordaddon_critical') == 1"
+            },
+            {
+              "seupgrade_ic": "query.get_equipped_item_name=='sebooki' && query.is_using_item && query.scoreboard('swordaddon_critical') == 2"
+            },
+            {
+              "seupgrade_id": "query.get_equipped_item_name=='sebooki' && query.is_using_item && query.scoreboard('swordaddon_critical') == 3"
+            },
+            {
+              "seupgrade_ja": "query.get_equipped_item_name=='sebookj' && query.is_using_item && query.scoreboard('seekeraddon') == 0"
+            },
+            {
+              "seupgrade_jb": "query.get_equipped_item_name=='sebookj' && query.is_using_item && query.scoreboard('seekeraddon') == 1"
+            },
+            {
+              "seupgrade_jc": "query.get_equipped_item_name=='sebookj' && query.is_using_item && query.scoreboard('seekeraddon') == 2"
+            },
+            {
+              "seupgrade_jd": "query.get_equipped_item_name=='sebookj' && query.is_using_item && query.scoreboard('seekeraddon') == 3"
+            },
+            {
+              "seupgrade_ka": "query.get_equipped_item_name=='sebookk' && query.is_using_item && query.scoreboard('adaptionaddon') == 0"
+            },
+            {
+              "seupgrade_kb": "query.get_equipped_item_name=='sebookk' && query.is_using_item && query.scoreboard('adaptionaddon') == 1"
+            },
+            {
+              "seupgrade_kc": "query.get_equipped_item_name=='sebookk' && query.is_using_item && query.scoreboard('adaptionaddon') == 2"
+            },
+            {
+              "seupgrade_kd": "query.get_equipped_item_name=='sebookk' && query.is_using_item && query.scoreboard('adaptionaddon') == 3"
+            },
+            {
+              "seupgrade_la": "query.get_equipped_item_name=='sebookl' && query.is_using_item && query.scoreboard('swordaddon_execution') == 0"
+            },
+            {
+              "seupgrade_lb": "query.get_equipped_item_name=='sebookl' && query.is_using_item && query.scoreboard('swordaddon_execution') == 1"
+            },
+            {
+              "seupgrade_lc": "query.get_equipped_item_name=='sebookl' && query.is_using_item && query.scoreboard('swordaddon_execution') == 2"
+            },
+            {
+              "seupgrade_ld": "query.get_equipped_item_name=='sebookl' && query.is_using_item && query.scoreboard('swordaddon_execution') == 3"
+            },
+            {
+              "whip_hit": "query.get_equipped_item_name=='whip' && variable.attack_time"
+            }
+          ]
+        },
+        "summonp": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/summon entity:partner"
+          ]
+        },
+        "disk_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/playsound disk_taoism"
+          ]
+        },
+        "disk_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/stopsound @s disk_taoism"
+          ]
+        },
+        "cinnabar": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @e[family=undead,r=5] slowness 1 1 true"
+          ]
+        },
+        "scripture_t": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/replaceitem entity @s slot.weapon.mainhand 0 items:pearl",
+            "/scoreboard objectives add invisibility dummy",
+            "/scoreboard objectives add charge dummy",
+            "/tag @s add tao",
+            "/scoreboard objectives add swordatkcd dummy",
+            "/gamerule sendcommandfeedback false",
+            "/scoreboard objectives add evil dummy"
+          ]
+        },
+        "scripture_fa": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/gamerule sendcommandfeedback false",
+            "/replaceitem entity @s slot.weapon.mainhand 0 items:pearl",
+            "/scoreboard objectives add invisibility dummy",
+            "/scoreboard objectives add charge dummy",
+            "/tag @s add tao",
+            "/scoreboard objectives add swordatkcd dummy",
+            "/give @s items:acbook",
+            "/scoreboard objectives add evil dummy"
+          ]
+        },
+        "scripture_fb": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/gamerule sendcommandfeedback false",
+            "/replaceitem entity @s slot.weapon.mainhand 0 items:pearl",
+            "/scoreboard objectives add invisibility dummy",
+            "/scoreboard objectives add charge dummy",
+            "/tag @s add tao",
+            "/scoreboard objectives add swordatkcd dummy",
+            "/give @s items:acbook",
+            "/scoreboard objectives add evil dummy"
+          ]
+        },
+        "scripture_fc": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/summon lightning_bolt",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air"
+          ]
+        },
+        "scripture_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/particle minecraft:totem_particle ~ ~1 ~",
+            "/tag @s add tao_ultimate",
+            "/effect @s[tag=tao_ultimate] health_boost infinite 9 true",
+            "/effect @s[tag=tao_ultimate] regeneration 20 3 true",
+            "/scoreboard objectives add spblock dummy",
+            "/scoreboard objectives add spb dummy",
+            "/scoreboard players set @s spblock 1",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air"
+          ]
+        },
+        "scripture_ft": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s speed infinite 1 true",
+            "/effect @s jump_boost infinite 1 true",
+            "/tag @s add ft",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air"
+          ]
+        },
+        "scripture_s_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard objectives add charge dummy",
+            "/scoreboard players set @s charge 0",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§0==========\"}]}"
+          ]
+        },
+        "scripture_s_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§7=§0=========\"}]}"
+          ]
+        },
+        "scripture_s_c": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§7==§0========\"}]}"
+          ]
+        },
+        "scripture_s_d": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§7===§0=======\"}]}"
+          ]
+        },
+        "scripture_s_e": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§6====§0======\"}]}"
+          ]
+        },
+        "scripture_s_f": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§6=====§0=====\"}]}"
+          ]
+        },
+        "scripture_s_g": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§6======§0====\"}]}"
+          ]
+        },
+        "scripture_s_h": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§4=======§0===\"}]}"
+          ]
+        },
+        "scripture_s_i": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§4========§0==\"}]}"
+          ]
+        },
+        "scripture_s_j": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§4=========§0=\"}]}"
+          ]
+        },
+        "scripture_s_k": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s darkness 1 1 true",
+            "/scoreboard players add @s charge 1",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§4==========§0\"}]}"
+          ]
+        },
+        "scripture_s_l": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/title @s actionbar ...",
+            "/scoreboard objectives add evil dummy",
+            "/scoreboard objectives add san dummy",
+            "/scoreboard players set @s evil 1",
+            "/effect @s fire_resistance 5 1 true",
+            "/effect @s resistance 1 1 true",
+            "/summon lightning_bolt"
+          ]
+        },
+        "pill": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s sleepchoice 0",
+            "/scoreboard players set @s sleep 1",
+            "/effect @s darkness 0 255 true",
+            "/particle minecraft:totem_particle ~ ~1 ~"
+          ]
+        },
+        "talisman_t_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s speed 1 1 true",
+            "/effect @s resistance 1 1 true"
+          ]
+        },
+        "talisman_t_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/tag @e[family=monster,r=20] add sbt",
+            "/tag @e[family=taoism_monster,r=20] add sbtx",
+            "/summon entity:sword_sa ~ ~ ~5",
+            "/summon entity:sword_sa ~2 ~ ~4",
+            "/summon entity:sword_sa ~4 ~ ~2",
+            "/summon entity:sword_sa ~5 ~ ~",
+            "/summon entity:sword_sa ~4 ~ ~-2",
+            "/summon entity:sword_sa ~2 ~ ~-4",
+            "/summon entity:sword_sa ~ ~ ~-5",
+            "/summon entity:sword_sa ~-2 ~ ~-4",
+            "/summon entity:sword_sa ~-4 ~ ~-2",
+            "/summon entity:sword_sa ~-5 ~ ~",
+            "/summon entity:sword_sa ~-4 ~ ~2",
+            "/summon entity:sword_sa ~-2 ~ ~4"
+          ]
+        },
+        "talisman_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s speed 1 1 true"
+          ]
+        },
+        "talisman_g": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/particle minecraft:totem_particle ~ ~1 ~",
+            "/effect @s fire_resistance 30 1 true",
+            "/effect @s regeneration 30 3 true",
+            "/effect @s resistance 30 1 true",
+            "/effect @s health_boost 30 9 true"
+          ]
+        },
+        "talisman_e_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/kill @e[type=entity:tickloader_marker]",
+            "/summon entity:tickloader_marker",
+            "/summon entity:marker",
+            "/scoreboard players set @s charge -4",
+            "/effect @e[r=2,type=entity:marker] resistance infinite 255 true",
+            "/title @s actionbar 已记录此地风水"
+          ]
+        },
+        "talisman_e_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/tp @n[rm=5,type=entity:marker]",
+            "/scoreboard players set @s charge -4",
+            "/title @s actionbar 已传送到记录地点"
+          ]
+        },
+        "talisman_e_c": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/kill @e[type=entity:marker]",
+            "/tickingarea remove marker_location",
+            "/title @s actionbar 已删除所有地点"
+          ]
+        },
+        "talisman_e_d": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/tp @r[rm=5]",
+            "/effect @s wither 1 255 true"
+          ]
+        },
+        "lightning_wood": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @e[r=5,family=!taoism] slowness 1 3 true"
+          ]
+        },
+        "spirit": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s wither 1 3 true"
+          ]
+        },
+        "spirit_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players add @s spirit 1"
+          ]
+        },
+        "spirit_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/give @s items:spe"
+          ]
+        },
+        "mirror_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/particle minecraft:totem_particle ~ ~1 ~",
+            "/scoreboard objectives add invisibility dummy",
+            "/effect @s jump_boost 30 1 true",
+            "/effect @s health_boost 30 9 true",
+            "/effect @s speed 30 1 true",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/summon entity:visible"
+          ]
+        },
+        "mirror_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/particle minecraft:totem_particle ~ ~1 ~",
+            "/scoreboard objectives add invisibility dummy",
+            "/effect @s jump_boost 60 2 true",
+            "/effect @s health_boost 60 9 true",
+            "/effect @s speed 60 2 true",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/summon entity:visible"
+          ]
+        },
+        "mirror_c": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s charge -300",
+            "/particle minecraft:totem_particle ~ ~1 ~",
+            "/effect @e[r=7,family=monster] slowness 10 255 true",
+            "/effect @e[r=7,family=monster] wither 10 5 true"
+          ]
+        },
+        "mirror_d": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s charge -300",
+            "/particle minecraft:totem_particle ~ ~1 ~",
+            "/effect @e[type=player,r=10] regeneration 60 5 true",
+            "/effect @e[type=player,r=10] health_boost 60 9 true"
+          ]
+        },
+        "bell_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s slowness 1 1 true",
+            "/effect @s hunger 1 1 true",
+            "/effect @s resistance 1 255 true"
+          ]
+        },
+        "bell_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard objectives add bell dummy",
+            "/playsound bell",
+            "/effect @e[r=15,family=!taoism] slowness 15 255 true",
+            "/scoreboard players set @s bell -500",
+            "/summon entity:bell ~ ~ ~5",
+            "/summon entity:bell ~2 ~ ~4",
+            "/summon entity:bell ~4 ~ ~2",
+            "/summon entity:bell ~5 ~ ~",
+            "/summon entity:bell ~4 ~ ~-2",
+            "/summon entity:bell ~2 ~ ~-4",
+            "/summon entity:bell ~ ~ ~-5",
+            "/summon entity:bell ~-2 ~ ~-4",
+            "/summon entity:bell ~-4 ~ ~-2",
+            "/summon entity:bell ~-5 ~ ~",
+            "/summon entity:bell ~-4 ~ ~2",
+            "/summon entity:bell ~-2 ~ ~4",
+            "/particle minecraft:totem_particle ~ ~1 ~"
+          ]
+        },
+        "gourd_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/tp @e[rm=1,type=!item,r=5] @s",
+            "/tp @e[type=item,r=30] @s",
+            "/tp @e[type=entity:spirit] ^ ^ ^0.5"
+          ]
+        },
+        "gourd_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/fill ^ ^2 ^2 ^ ^ ^ air destroy"
+          ]
+        },
+        "wul": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/tp @r[rm=5]",
+            "/effect @s wither 1 255 true"
+          ]
+        },
+        "bottle": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @e[r=3] regeneration 1 5 true",
+            "/effect @e[r=10] conduit_power 1 1 true"
+          ]
+        },
+        "tup_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/camera @s set minecraft:free pos ~ ~40 ~ facing ~ ~ ~",
+            "/effect @s slowness infinite 254 true",
+            "/kill @e[name=()]",
+            "/summon armor_stand () ~ ~40 ~",
+            "/effect @e[name=()] invisibility infinite 255 true"
+          ]
+        },
+        "tup_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/camera @s clear",
+            "/effect @s slowness 0 255 true",
+            "/kill @e[name=()]"
+          ]
+        },
+        "tup_c": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/camera @s fade time 0 1 1",
+            "/camera @s clear",
+            "/effect @s slowness 0 255 true",
+            "/tp @n[name=()]",
+            "/effect @s resistance 3 255 true",
+            "/kill @e[name=()]"
+          ]
+        },
+        "tup_d": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/particle minecraft:balloon_gas_particle ~ ~35 ~"
+          ]
+        },
+        "totem": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/give @s totem_of_undying"
+          ]
+        },
+        "shield_use_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/summon entity:shield_q",
+            "/scoreboard objectives add shieldcd dummy",
+            "/scoreboard players set @s shieldcd -300"
+          ]
+        },
+        "shield_use_b": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players add @s shieldcd 1"
+          ]
+        },
+        "sword_ts": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/enchant @s smite 5"
+          ]
+        },
+        "firegourd": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s fire_resistance 3 1 true"
+          ]
+        },
+        "bella_a": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/summon entity:attackable",
+            "/scoreboard objectives add invisibility dummy",
+            "/scoreboard players set @e[type=entity:xiao_ghost,r=15] invisibility 1",
+            "/playsound bell_a",
+            "/scoreboard players set @s charge -4"
+          ]
+        },
+        "seal": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard objectives add godmode dummy",
+            "/scoreboard objectives add godmodecd dummy",
+            "/scoreboard players set @s godmode 300",
+            "/scoreboard players set @s cdr 9",
+            "/playsound seal",
+            "/scoreboard players set @s godmodecd -500",
+            "/summon entity:bell_hp_a ~ ~ ~3",
+            "/summon entity:bell_hp_a ~ ~ ~-3",
+            "/summon entity:bell_hp_b ~3 ~ ~",
+            "/summon entity:bell_hp_b ~-3 ~ ~"
+          ]
+        },
+        "herb": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @s poison 0 255 true",
+            "/effect @s wither 0 255 true",
+            "/scoreboard players set @s infection 0",
+            "/particle minecraft:totem_particle ~ ~1 ~",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air"
+          ]
+        },
+        "guide": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/summon entity:guide",
+            "/summon entity:rebn",
+            "/tag @s add guide",
+            "/tp @n[type=entity:guide] ^ ^ ^2 facing @s",
+            "/give @s items:spe 3",
+            "/give @s items:lottery",
+            "/scoreboard objectives add lottery dummy"
+          ]
+        },
+        "seupgrade_fa": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s pearladdon_level 1",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·存神 技能提升\n§4混元诀效果强化，天眼能力解锁\n§7技能进度 =§0==\"}]}"
+          ]
+        },
+        "seupgrade_fb": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s pearladdon_level 2",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·存神 技能提升\n§4混元诀增加伤害吸收\n§7技能进度 ==§0=\"}]}"
+          ]
+        },
+        "seupgrade_fc": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s pearladdon_level 3",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·存神 技能提升\n§4混元诀生效期间获得飞行能力\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_fd": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·存神 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_ga": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_defence 1",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"天罡护体 技能提升\n§4存在炁势时，潜行可消耗炁势格挡部分伤害并推开部分敌人\n§7技能进度 =§0==\"}]}"
+          ]
+        },
+        "seupgrade_gb": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_defence 2",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"天罡护体 技能提升\n§4格挡抵消伤害量增加\n§7技能进度 ==§0=\"}]}"
+          ]
+        },
+        "seupgrade_gc": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_defence 3",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"天罡护体 技能提升\n§4格挡可缴械\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_gd": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"天罡护体 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_ha": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_chargelevel 1",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"蓄炁 技能提升\n§4可积攒炁势，拥有炁势时获得攻击力加成\n§7技能进度 =§0==\"}]}"
+          ]
+        },
+        "seupgrade_hb": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_chargelevel 2",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"蓄炁 技能提升\n§4炁势上限增加\n§7技能进度 ==§0=\"}]}"
+          ]
+        },
+        "seupgrade_hc": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_chargelevel 3",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"蓄炁 技能提升\n§4炁势上限增加\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_hd": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"蓄炁 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_ia": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_critical 1",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"重击 技能提升\n§4存在炁势时，跳跃攻击可消耗炁势释放重击\n§7技能进度 =§0==\"}]}"
+          ]
+        },
+        "seupgrade_ib": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_critical 2",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"重击 技能提升\n§4重击可击晕\n§7技能进度 ==§0=\"}]}"
+          ]
+        },
+        "seupgrade_ic": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_critical 3",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"重击 技能提升\n§4重击可破甲\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_id": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"重击 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_ja": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s seekeraddon 1",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·分炁 技能提升\n§4元模式下催动内丹释放可拾取物品的炁\n§7技能进度 =§0==\"}]}"
+          ]
+        },
+        "seupgrade_jb": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s seekeraddon 2",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·分炁 技能提升\n§4额外释放可追送危险生物的特殊炁\n§7技能进度 ==§0=\"}]}"
+          ]
+        },
+        "seupgrade_jc": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s seekeraddon 3",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·分炁 技能提升\n§4潜行可瞬移至特殊炁\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_jd": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"内丹·分炁 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_ka": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s adaptionaddon 1",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"练体 技能提升\n§4获得水下适性\n§7技能进度 =§0==\"}]}"
+          ]
+        },
+        "seupgrade_kb": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s adaptionaddon 2",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"练体 技能提升\n§4获得火焰适性\n§7技能进度 ==§0=\"}]}"
+          ]
+        },
+        "seupgrade_kc": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s adaptionaddon 3",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"练体 技能提升\n§4适性进一步提升\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_kd": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"练体 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_la": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_execution 1",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"识破处决 技能提升\n§4潜行跳跃锁定最近敌对实体并释放雷击\n§7技能进度 =§0==\"}]}"
+          ]
+        },
+        "seupgrade_lb": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_execution 2",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"识破处决 技能提升\n§4雷击伤害提升\n§7技能进度 ==§0=\"}]}"
+          ]
+        },
+        "seupgrade_lc": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/scoreboard players set @s swordaddon_execution 3",
+            "/replaceitem entity @s slot.weapon.mainhand 0 air",
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"识破处决 技能提升\n§4雷击伤害提升\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "seupgrade_ld": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"识破处决 技能提升\n§4已满级\n§7技能进度 ===§0\"}]}"
+          ]
+        },
+        "whip_hit": {
+          "transitions": [
+            {
+              "base_jeta": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @e[family=horse,r=8,c=1] speed 10 2 true",
+            "/effect @e[family=donkey,r=8,c=1] speed 10 2 true",
+            "/effect @e[family=mule,r=8,c=1] speed 10 2 true",
+            "/particle minecraft:crit ~ ~1 ~"
+          ]
+        }
+      }
+    }
+  }
+}

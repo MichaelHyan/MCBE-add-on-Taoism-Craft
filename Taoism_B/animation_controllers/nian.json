@@ -1,0 +1,56 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.nian": {
+      "initial_state": "base",
+      "states": {
+        "base": {
+          "transitions": [
+            {
+              "dead": "query.is_alive == 0"
+            },
+            {
+              "reward_day": "query.time_of_day > 0.2 && query.time_of_day < 0.75 && query.life_time > 180"
+            },
+            {
+              "plain_day": "query.time_of_day > 0.2 && query.time_of_day < 0.75 && query.life_time <= 180"
+            }
+          ]
+        },
+        "dead": {
+          "transitions": [
+            {
+              "base": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/effect @a village_hero 8400 1 true"
+          ]
+        },
+        "reward_day": {
+          "transitions": [
+            {
+              "base": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/particle minecraft:dragon_death_explosion_emitter ~ ~ ~",
+            "/effect @a village_hero 8400 1 true",
+            "/event entity @s despawn"
+          ]
+        },
+        "plain_day": {
+          "transitions": [
+            {
+              "base": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/particle minecraft:dragon_death_explosion_emitter ~ ~ ~",
+            "/event entity @s despawn"
+          ]
+        }
+      }
+    }
+  }
+}

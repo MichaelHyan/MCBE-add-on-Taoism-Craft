@@ -1,0 +1,286 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "entity:zhang_b",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "despawn": {
+        "minecraft:instant_despawn": {}
+      },
+      "timer": {
+        "minecraft:timer": {
+          "looping": false,
+          "randomInterval": false,
+          "time": 300.0,
+          "time_down_event": {
+            "event": "despawn",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 1,
+        "max": 1
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.6
+      },
+      "minecraft:type_family": {
+        "family": [
+          "mob",
+          "taoism"
+        ]
+      },
+      "minecraft:physics": {},
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:nameable": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 4,
+        "look_distance": 8
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:wine"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "hand_wine"
+            },
+            "use_item": true,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:fermented_fish"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "hand_fermented_fish"
+            },
+            "use_item": true,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:brocade"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "hand_brocade"
+            },
+            "use_item": true,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:cured_pork"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "hand_cured_pork"
+            },
+            "use_item": true,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:inkstone"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "hand_inkstone"
+            },
+            "use_item": true,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:whip"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "hand_whip"
+            },
+            "use_item": true,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:ink_line"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "hand_ink_line"
+            },
+            "use_item": true,
+            "interact_text": "addon.get.items"
+          }
+        ]
+      }
+    },
+    "events": {
+      "hand_wine": {
+        "queue_command": {
+          "command": [
+            "say 交互成功：酒"
+          ],
+          "target": "self"
+        }
+      },
+      "hand_fermented_fish": {
+        "queue_command": {
+          "command": [
+            "say 交互成功：鱼鲊"
+          ],
+          "target": "self"
+        }
+      },
+      "hand_brocade": {
+        "queue_command": {
+          "command": [
+            "say 交互成功：绫"
+          ],
+          "target": "self"
+        }
+      },
+      "hand_cured_pork": {
+        "queue_command": {
+          "command": [
+            "say 交互成功：腊肉"
+          ],
+          "target": "self"
+        }
+      },
+      "hand_inkstone": {
+        "queue_command": {
+          "command": [
+            "say 交互成功：砚台"
+          ],
+          "target": "self"
+        }
+      },
+      "hand_whip": {
+        "queue_command": {
+          "command": [
+            "say 交互成功：马鞭"
+          ],
+          "target": "self"
+        }
+      },
+      "hand_ink_line": {
+        "queue_command": {
+          "command": [
+            "say 交互成功：墨斗"
+          ],
+          "target": "self"
+        }
+      },
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "timer"
+          ]
+        }
+      },
+      "despawn": {
+        "add": {
+          "component_groups": [
+            "despawn"
+          ]
+        }
+      }
+    }
+  }
+}

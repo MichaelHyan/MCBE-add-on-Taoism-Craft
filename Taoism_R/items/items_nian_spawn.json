@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:nian_spawn",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "nian_spawn",
+      "minecraft:render_offsets": "nian_spawn"
+    }
+  }
+}

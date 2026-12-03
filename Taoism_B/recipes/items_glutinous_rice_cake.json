@@ -1,0 +1,26 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "items:glutinous_rice_cake"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "items:glutinous_rice"
+      },
+      {
+        "item": "ny:rice"
+      },
+      {
+        "item": "ny:beanfilling"
+      }
+    ],
+    "result": {
+      "item": "items:glutinous_rice_cake",
+      "count": 1
+    }
+  }
+}

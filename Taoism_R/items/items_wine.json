@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:wine",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "wine",
+      "minecraft:render_offsets": "wine"
+    }
+  }
+}

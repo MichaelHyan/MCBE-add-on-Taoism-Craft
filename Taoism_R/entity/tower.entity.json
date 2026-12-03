@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "entity:tower",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/tower"
+      },
+      "geometry": {
+        "default": "geometry.tower"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.zhang_invul": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "on_entry": [
+            "/effect @s resistance 20000000 254 true",
+            "/effect @s invisibility 1 0 true"
+          ]
+        }
+      }
+    }
+  }
+}

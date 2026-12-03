@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:glutinous_rice_cake",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "glutinous_rice_cake",
+      "minecraft:render_offsets": "glutinous_rice_cake"
+    }
+  }
+}

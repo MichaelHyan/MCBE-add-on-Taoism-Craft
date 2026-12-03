@@ -62,7 +62,9 @@
             "damage_per_tick": 4
           },
           {
-            "filters": { "test": "in_contact_with_water" },
+            "filters": {
+              "test": "in_contact_with_water"
+            },
             "cause": "drowning",
             "damage_per_tick": 4
           }
@@ -139,7 +141,7 @@
       "minecraft:physics": {},
       "minecraft:pushable": {},
       "minecraft:underwater_movement": {
-        "value": 0.30
+        "value": 0.3
       },
       "minecraft:boss": {
         "name": "entity.entity:nian.name",
@@ -168,7 +170,7 @@
         "speed_multiplier": 1
       },
       "minecraft:knockback_resistance": {
-        "value": 0.80
+        "value": 0.8
       },
       "minecraft:break_blocks": {
         "breakable_blocks": [
@@ -196,8 +198,17 @@
           "on_interact": {
             "filters": {
               "all_of": [
-                { "test": "is_family", "subject": "other", "value": "player" },
-                { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "items:seal_e" }
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
+                {
+                  "test": "has_equipment",
+                  "subject": "other",
+                  "domain": "hand",
+                  "value": "items:seal_e"
+                }
               ]
             },
             "event": "remove_monster",
@@ -206,7 +217,11 @@
           "use_item": false,
           "interact_text": "addon.get.items"
         }
-      ]
+      ],
+      "minecraft:on_death": {
+        "event": "reward_by_kill",
+        "target": "self"
+      }
     },
     "events": {
       "despawn": {
@@ -221,6 +236,15 @@
           "component_groups": [
             "no_monster"
           ]
+        }
+      },
+      "reward_by_kill": {
+        "queue_command": {
+          "command": [
+            "particle minecraft:dragon_death_explosion_emitter ~ ~ ~",
+            "effect @a village_hero 8400 1 true"
+          ],
+          "target": "self"
         }
       }
     }

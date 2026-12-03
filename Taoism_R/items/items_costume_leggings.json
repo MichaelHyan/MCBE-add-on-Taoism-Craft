@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:costume_leggings",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "costume",
+      "minecraft:render_offsets": "costume"
+    }
+  }
+}

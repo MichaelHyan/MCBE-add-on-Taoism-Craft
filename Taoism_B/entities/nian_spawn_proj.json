@@ -1,0 +1,70 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "entity:nian_spawn_proj",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "spawned": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.4,
+        "height": 0.4
+      },
+      "minecraft:type_family": {
+        "family": [
+          "mob",
+          "taoism"
+        ]
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "definition_event": {
+            "affect_projectile": true,
+            "event_trigger": {
+              "event": "summon_nian",
+              "target": "self"
+            }
+          },
+          "stick_in_ground": {
+            "shake_time": 0.0
+          }
+        },
+        "power": 2.5,
+        "gravity": 0.045,
+        "uncertainty_base": 4,
+        "uncertainty_multiplier": 2,
+        "anchor": 1,
+        "should_bounce": false,
+        "offset": [
+          0,
+          -0.1,
+          0
+        ]
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      }
+    },
+    "events": {
+      "summon_nian": {
+        "queue_command": {
+          "command": "summon entity:nian ~ ~ ~",
+          "target": "self"
+        },
+        "add": {
+          "component_groups": [
+            "spawned"
+          ]
+        }
+      }
+    }
+  }
+}

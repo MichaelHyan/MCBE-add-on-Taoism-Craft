@@ -7,13 +7,13 @@
       "is_spawnable": true,
       "spawn_category": "monster",
       "scripts": {
-		"animate": [
-			"dragon"
-		    ]
-	    },
+        "animate": [
+          "dragon"
+        ]
+      },
       "animations": {
-		"dragon": "controller.animation.dragon"
-		}
+        "dragon": "controller.animation.dragon"
+      }
     },
     "components": {
       "minecraft:attack": {
@@ -132,6 +132,15 @@
             "dragon_sitting",
             "dragon_flying"
           ]
+        },
+        "queue_command": {
+          "command": [
+            "recipe @a items:glutinous_rice_cake",
+            "scoreboard objectives add zhang dummy",
+            "scoreboard players set @a zhang 0",
+            "function addon"
+          ],
+          "target": "self"
         }
       },
       "minecraft:start_fly": {

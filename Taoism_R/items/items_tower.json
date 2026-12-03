@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:tower",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "tower",
+      "minecraft:render_offsets": "tower"
+    }
+  }
+}

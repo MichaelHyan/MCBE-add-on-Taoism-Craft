@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:whip",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "whip",
+      "minecraft:render_offsets": "whip"
+    }
+  }
+}

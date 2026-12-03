@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:fermented_fish",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "fermented_fish",
+      "minecraft:render_offsets": "fermented_fish"
+    }
+  }
+}

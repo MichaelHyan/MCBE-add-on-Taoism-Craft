@@ -31,6 +31,9 @@
 						"/kill @e[family=relic]",
 						"/summon entity:relic",
 						"/function addon",
+						"/recipe give @a items:glutinous_rice_cake",
+						"/scoreboard objectives add zhang dummy",
+						"/scoreboard players set @a zhang 0",
 						"/scoreboard players set @s relic 0"
 					]
 				}
