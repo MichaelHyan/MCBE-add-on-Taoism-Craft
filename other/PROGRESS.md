@@ -5,10 +5,16 @@
 ## 1 魈类实体复查
 
 1. 完成山魈贴图，blockbench分别导出geo.json和贴图，置于R/models/entity和R/textures/entity，并检查模型namespace:id
-   > **[未处理]** 属模型贴图（需 Blockbench 重做模型并导出 geo），不在本次物品贴图范围内。
+   > **[已完成，待游戏内验证 2026-12-05]** `R/textures/entity/xiao_mount.png` 128×128 RGBA，
+   > 按 UV 面矩形逐面绘制（岩板分区 + 苔藓簇 + 面部符号化：黄眼/蓝鼻/口裂獠牙）。
+   > 校验：不透明像素 2906 与 UV 面总数严格相等，0 越界 / 0 漏画。
 
 2. R/entities/xiao_mount.entity.geo替换模型和贴图索引为1所述版本
-   > **[未处理]** 依赖第 1 条的山魈模型，模型未重做前无法替换。
+   > **[已完成 2026-12-05]** geo 修复两处硬伤后重排全部 12 个 cube 的 UV：
+   > - `body` 原 uv `[-1,0]` 为负值越界
+   > - `leftArmdown` 与 `leftlegdown` 同为 `[16,34]`，小臂与小腿会画成同一块
+   > 修复后 0 越界 / 0 重叠；引用核对闭合（`geometry.xiao_mount` + `textures/entity/xiao_mount`）。
+   > 石头形态 `xiao_mount_hide` 走独立模型 `geometry.shandu_hide`，未受影响。
 
 3. 测试内容，微调数值/行为
    > **[未处理]** 依赖前两条。
@@ -40,7 +46,14 @@
 
 1. 补充：爆竹物品贴图，年兽实体贴图，按照上文同样方式指定贴图
    > **[部分完成 2026-12-03]** 爆竹物品贴图已补：`R/textures/items/firecracker.png`（32x32 RGBA，已注册于 item_texture.json，`items:firecracker` 的 icon 指向 `firecracker`）。
-   > **[未处理]**年兽实体贴图属模型贴图，未处理。
+   > **[已完成，待游戏内验证 2026-12-05]** 年兽实体贴图已补：`R/textures/entity/nian.png`（128×128 RGBA）。
+   > **前置问题**：年兽模型原为 64×64 贴图，但 40 个 cube 的 box 总面积 14702 px > 4096 px，
+   > 数学上装不下；另有 32 个 cube 用负 UV、34 个越界、481 处面矩形重叠。
+   > **处理**：MaxRects 装箱重排全部 40 个 cube 的 UV（部件未合并），贴图扩至 128×128，
+   > 占用 89.7%，0 越界 / 0 重叠 / 0 负 UV。
+   > **配色**：按用户提供的外观设定图实采 —— 奶黄主体 + 青绿鳞甲 + 粉红鬃毛 + 紫蓝犄角 + 金饰。
+   > **校验**：9230 像素全覆盖，0 画到面外 / 0 漏画。
+   > **注意**：`nian.geo.json` 的 UV 已变，贴图必须与该 geo 同批更新，否则游戏内贴图错乱。
 
 2. 加入：年兽实体召唤物品，名字由用户决定。物品为通用一次性类型，使用同类发射物代码(糯米，元气弹)，原地召唤实体，不使用原版刷怪蛋行为
    > **[已完成]** 物品定为 `items:nian_spawn`（岁焰筒）。链路：
@@ -498,8 +511,8 @@ reb 靠 BP 的 `type_family` 存在但不渲染——玩家看不到实体，只
 ### 需用户提供资源
 | 资源 | 用途 |
 |---|---|
-| `textures/entity/nian.png` | 年兽实体贴图（模型动画已就绪） |
-| `xiao_mount.geo.json` + `xiao_mount.png` | 山魈模型与贴图 |
+| ~~`textures/entity/nian.png`~~ | ~~年兽实体贴图~~ 已于 2026-12-05 完成，见第 2 节 |
+| ~~`xiao_mount.geo.json` + `xiao_mount.png`~~ | ~~山魈模型与贴图~~ 已于 2026-12-05 完成，见第 1 节 |
 | 确认其他物品贴图 | 确认贴图样式，是否需要进一步修改 |
 | 交互对话*7 | 需用户自行编写对话内容 |
 

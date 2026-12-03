@@ -5,10 +5,10 @@
       "identifier": "entity:xiao_mount",
       "materials": { "default": "base", "invisible": "baseb" },
       "textures": {
-        "default": "textures/entity/shandu"
+        "default": "textures/entity/xiao_mount"
       },
       "geometry": {
-        "default": "geometry.shandu"
+        "default": "geometry.xiao_mount"
       },
       "scripts": {
         "pre_animation": [
