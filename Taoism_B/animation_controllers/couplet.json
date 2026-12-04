@@ -1,0 +1,27 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.couplet":{
+			"states":{
+				"base_jeta":{
+					"transitions":[
+						{"rotate":"query.life_time <= 3"}
+					]
+				},
+				"rotate": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/execute as @s at @s unless block ~1 ~ ~ air run tp @s ~ ~ ~ facing ~1 ~ ~",
+						"/execute as @s at @s unless block ~-1 ~ ~ air run tp @s ~ ~ ~ facing ~-1 ~ ~",
+						"/execute as @s at @s unless block ~ ~ ~1 air run tp @s ~ ~ ~ facing ~ ~ ~1",
+						"/execute as @s at @s unless block ~ ~ ~-1 air run tp @s ~ ~ ~ facing ~ ~ ~-1"
+					]
+				}
+			}
+		}
+ 	}
+ }

@@ -727,6 +727,9 @@
     },
     "tower": {
       "textures": "textures/items/tower.png"
+    },
+    "couplet_spawn_egg": {
+      "textures": "textures/items/couplet_spawn_egg"
     }
   }
 }

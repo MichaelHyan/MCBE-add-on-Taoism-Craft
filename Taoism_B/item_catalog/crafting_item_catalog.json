@@ -277,6 +277,35 @@
               "fanart:machete",
               "items:rapid_crossbow"
             ]
+          },
+          {
+            "group_identifier": {
+              "icon": "entity:couplet_01_spawn_egg",
+              "name": "items:itemGroup.name.couplet"
+            },
+            "items": [
+              "entity:couplet_01_spawn_egg",
+              "entity:couplet_02_spawn_egg",
+              "entity:couplet_03_spawn_egg",
+              "entity:couplet_04_spawn_egg",
+              "entity:couplet_05_spawn_egg",
+              "entity:couplet_06_spawn_egg",
+              "entity:couplet_07_spawn_egg",
+              "entity:couplet_08_spawn_egg",
+              "entity:couplet_09_spawn_egg",
+              "entity:couplet_10_spawn_egg",
+              "entity:couplet_11_spawn_egg",
+              "entity:couplet_12_spawn_egg",
+              "entity:couplet_13_spawn_egg",
+              "entity:couplet_14_spawn_egg",
+              "entity:couplet_15_spawn_egg",
+              "entity:couplet_16_spawn_egg",
+              "entity:couplet_17_spawn_egg",
+              "entity:couplet_18_spawn_egg",
+              "entity:couplet_19_spawn_egg",
+              "entity:couplet_20_spawn_egg",
+              "entity:couplet_21_spawn_egg"
+            ]
           }
         ]
       }

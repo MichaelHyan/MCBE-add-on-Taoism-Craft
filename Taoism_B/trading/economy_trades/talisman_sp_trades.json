@@ -283,7 +283,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -340,7 +339,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -369,7 +367,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -398,7 +395,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -427,7 +423,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -456,7 +451,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -513,7 +507,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -542,7 +535,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -571,7 +563,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -600,7 +591,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -629,7 +619,6 @@
             }
           ]
         },
-        
         {
           "num_to_select": 1,
           "trades": [
@@ -649,6 +638,594 @@
               "gives": [
                 {
                   "item": "items:tcg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_01_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_02_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_03_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_04_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_05_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_06_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_07_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_08_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_09_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_10_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_11_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_12_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_13_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_14_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_15_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_16_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_17_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_18_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_19_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_20_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            }
+          ]
+        },
+        {
+          "num_to_select": 1,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:paper",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                },
+                {
+                  "item": "items:cinnabar_powder",
+                  "quantity": 1,
+                  "price_multiplier": 0
+                }
+              ],
+              "gives": [
+                {
+                  "item": "entity:couplet_21_spawn_egg",
                   "quantity": 1
                 }
               ],
