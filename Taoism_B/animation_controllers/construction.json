@@ -8,7 +8,7 @@
 						{"constructor_target":"query.get_equipped_item_name=='constructor_target' && query.is_using_item && query.scoreboard('swordatkcd') >= 0"},
 						{"constructor_flat":"query.get_equipped_item_name=='constructor_flat' && query.is_using_item && query.scoreboard('swordatkcd') >= 0"},
 						{"constructor_vertical":"query.get_equipped_item_name=='constructor_vertical' && query.is_using_item && query.scoreboard('swordatkcd') >= 0"},
-						{"constructor_remove":"query.get_equipped_item_name=='constructor_target' || query.get_equipped_item_name=='constructor_flat' || query.get_equipped_item_name=='constructor_vertical' && variable.attack_time && query.scoreboard('swordatkcd') >= 0"},
+						{"constructor_remove":"(query.get_equipped_item_name=='constructor_target' || query.get_equipped_item_name=='constructor_flat' || query.get_equipped_item_name=='constructor_vertical') && variable.attack_time && query.scoreboard('swordatkcd') >= 0"},
 						{"constructor_rotate":"query.get_equipped_item_name=='constructor_rotate' && variable.attack_time && query.scoreboard('swordatkcd') >= 0"},
 						{"constructor_filler_remove":"query.is_item_name_any('slot.weapon.offhand', 0, 'construction:constructor_filler') && query.is_item_equipped == 0 && variable.attack_time"},
 						{"constructor_filler_wall_cobblestone":"query.is_item_name_any('slot.weapon.offhand', 0, 'construction:constructor_filler') && query.get_equipped_item_name=='cobblestone_wall' && variable.attack_time"},
