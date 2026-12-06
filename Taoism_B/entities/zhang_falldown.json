@@ -1,0 +1,110 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "entity:zhang_falldown",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "despawn": {
+        "minecraft:instant_despawn": {}
+      },
+      "transform": {
+        "minecraft:transformation": {
+          "into": "entity:zhang_b"
+        }
+      }
+    },
+    "components": {
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 1000,
+        "max": 1000
+      },
+      "minecraft:timer": {
+        "looping": true,
+        "randomInterval": false,
+        "time": 3.0,
+        "time_down_event": {
+          "event": "transform",
+          "target": "self"
+        }
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": {
+          "filters": {
+            "test": "in_lava"
+          },
+          "cause": "lava",
+          "damage_per_tick": 4
+        }
+      },
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:movement.jump": {
+        "jump_delay": [0.5, 1.5]
+      },
+      "minecraft:jump.static": {},
+      "minecraft:navigation.climb": {
+        "is_amphibious": true,
+        "can_swim": false,
+        "can_walk": true,
+        "can_sink": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:can_climb": {},
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:type_family": {
+        "family": [
+          "mob",
+          "taoism"
+        ]
+      },
+      "minecraft:collision_box": {
+        "height": 1.9,
+        "width": 0.6
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.30
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:breathable": {
+        "breathesWater": true,
+        "totalSupply": 20,
+        "suffocateTime": -1,
+        "generatesBubbles": true,
+        "breathesAir": true
+      },
+      "minecraft:follow_range": {
+        "value": 300
+      }
+    },
+    "events": {
+      "despawn": {
+        "add": {
+          "component_groups": [
+            "despawn"
+          ]
+        }
+      },
+      "transform": {
+        "add": {
+          "component_groups": [
+            "transform"
+          ]
+        }
+      }
+    }
+  }
+}

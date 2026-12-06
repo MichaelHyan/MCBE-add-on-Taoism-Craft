@@ -96,7 +96,8 @@
           "adaptionaddon",
           "seekeraddon",
           "evil_sancount",
-          "evil_effect"
+          "evil_effect",
+          "protection"
 				]
 			},
       "animations": {
@@ -189,7 +190,8 @@
         "adaptionaddon": "controller.animation.adaptionaddon",
         "seekeraddon": "controller.animation.seekeraddon",
         "evil_sancount": "controller.animation.evil_sancount",
-        "evil_effect": "controller.animation.evil_effect"
+        "evil_effect": "controller.animation.evil_effect",
+        "protection": "controller.animation.protection"
 			}
     },
 

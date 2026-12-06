@@ -1,0 +1,36 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.protection":{
+			"states":{
+				"base_jeta":{
+					"transitions":[
+						{"protection_guide":"variable.attack_time && query.scoreboard('swordatkcd') >= 0"},
+                        {"protection_mob":"query.day <= 7"}
+					]
+				},
+				"protection_guide": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/tp @e[type=entity:guide_ghost,r=3] ^-0.5 ^0.5 ^-1",
+                        "/scoreboard players set @s swordatkcd -3"
+					]
+				},
+                "protection_mob": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/event entity @e[family=taoism_monster] despawn"
+					]
+				}
+			}
+		}
+ 	}
+ }

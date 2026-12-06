@@ -17,7 +17,7 @@
     },
     "components": {
       "minecraft:collision_box": {
-        "width": 1,
+        "width": 0.2,
         "height": 1
       },
       "minecraft:type_family": {

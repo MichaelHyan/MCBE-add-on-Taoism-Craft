@@ -32,7 +32,11 @@
 						{"skillc_unlock":"query.get_equipped_item_name=='sebookc' && query.is_using_item && query.scoreboard('charge') >= 0"},
 						{"skilld_unlock":"query.get_equipped_item_name=='sebookd' && query.is_using_item && query.scoreboard('charge') >= 0"},
 						{"skille_unlock":"query.get_equipped_item_name=='sebooke' && query.is_using_item && query.scoreboard('charge') >= 0"},
-						{"skill_disengage":"query.get_equipped_item_name=='sebooka' || query.get_equipped_item_name=='sebookb' || query.get_equipped_item_name=='sebookc' || query.get_equipped_item_name=='sebookd' || query.get_equipped_item_name=='sebooke' && variable.attack_time && query.scoreboard('charge') >= 0"},
+						{"skill_disengage_a":"query.get_equipped_item_name=='sebooka' && variable.attack_time && query.scoreboard('charge') >= 0"},
+						{"skill_disengage_b":"query.get_equipped_item_name=='sebookb' && variable.attack_time && query.scoreboard('charge') >= 0"},
+						{"skill_disengage_c":"query.get_equipped_item_name=='sebookc' && variable.attack_time && query.scoreboard('charge') >= 0"},
+						{"skill_disengage_d":"query.get_equipped_item_name=='sebookd' && variable.attack_time && query.scoreboard('charge') >= 0"},
+						{"skill_disengage_e":"query.get_equipped_item_name=='sebooke' && variable.attack_time && query.scoreboard('charge') >= 0"},
 						{"skillx_a":"query.get_equipped_item_name=='pearl' && query.scoreboard('spb') == 6 && query.scoreboard('skilltype') == 0 && query.scoreboard('cdr') == 0 && query.is_using_item"},
 						{"skillx_b":"query.get_equipped_item_name=='pearl' && query.scoreboard('spb') == 6 && query.scoreboard('skilltype') == 0 && query.scoreboard('cdr') == 1 && query.is_using_item"},
 						{"skillx_c":"query.get_equipped_item_name=='pearl' && query.scoreboard('spb') == 6 && query.scoreboard('skilltype') == 0 && query.scoreboard('cdr') == 2 && query.is_using_item"},
@@ -360,7 +364,55 @@
 						"/scoreboard players set @s charge -3"
 					]
 				},
-				"skill_disengage": {
+				"skill_disengage_a": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/title @s actionbar 切换为-归元诀",
+						"/scoreboard players set @s skilltype 0",
+						"/scoreboard players set @s charge -3"
+					]
+				},
+				"skill_disengage_b": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/title @s actionbar 切换为-归元诀",
+						"/scoreboard players set @s skilltype 0",
+						"/scoreboard players set @s charge -3"
+					]
+				},
+				"skill_disengage_c": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/title @s actionbar 切换为-归元诀",
+						"/scoreboard players set @s skilltype 0",
+						"/scoreboard players set @s charge -3"
+					]
+				},
+				"skill_disengage_d": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/title @s actionbar 切换为-归元诀",
+						"/scoreboard players set @s skilltype 0",
+						"/scoreboard players set @s charge -3"
+					]
+				},
+				"skill_disengage_e": {
 					"transitions": [
 							{
 								"base_jeta": "(1.0)"
