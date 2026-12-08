@@ -13,12 +13,28 @@
             "type":"data",
             "uuid":"d219e3df-b598-4e5f-aa2a-cfffba857094",
             "version":[6,0,0]
+        },
+        {
+            "description":"道术档案查询界面",
+            "type":"script",
+            "language":"javascript",
+            "uuid":"5b1c7e42-9d3a-4f68-b0c5-2a8e6f13d7b4",
+            "entry":"scripts/main.js",
+            "version":[6,0,0]
         }
     ],
     "dependencies": [
         {
             "uuid": "43a0af9b-c74c-47ed-8972-6e79c77111d7",
             "version": [6,0,0]
+        },
+        {
+            "module_name": "@minecraft/server",
+            "version": "1.11.0"
+        },
+        {
+            "module_name": "@minecraft/server-ui",
+            "version": "1.2.0"
         }
     ],
     "metadata":{

@@ -111,6 +111,13 @@
             },
             {
               "wants": [{ "item": "minecraft:emerald", "quantity": 1, "price_multiplier": 0 }],
+              "gives": [{ "item": "entity:goose_spawn_egg", "quantity": 2 }],
+              "trader_exp": 0,
+              "max_uses": 2147483647,
+              "reward_exp": false
+            },
+            {
+              "wants": [{ "item": "minecraft:emerald", "quantity": 1, "price_multiplier": 0 }],
               "gives": [{ "item": "minecraft:lead", "quantity": 30 }],
               "trader_exp": 0,
               "max_uses": 2147483647,

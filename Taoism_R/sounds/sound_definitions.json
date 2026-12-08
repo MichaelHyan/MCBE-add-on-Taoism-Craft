@@ -1,4 +1,18 @@
 {
+  "goose.say": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "sounds/goose_1", "volume": 1.0, "pitch": 0.9 },
+      { "name": "sounds/goose_2", "volume": 1.0, "pitch": 1.0 },
+      { "name": "sounds/goose_3", "volume": 0.9, "pitch": 1.1 }
+    ]
+  },
+  "goose.hurt": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "sounds/goose_1", "volume": 0.9, "pitch": 1.3 }
+    ]
+  },
   "sw": {
     "category": "hostile",
     "min_distance": 10.0,

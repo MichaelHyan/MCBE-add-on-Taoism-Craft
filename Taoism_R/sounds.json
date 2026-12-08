@@ -1,90 +1,18 @@
 {
   "entity_sounds": {
     "entities": {
-      "entity:guide_ghost": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:xiao_ghost": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:bladewind": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:seeker": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:seeker_la": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:seeker_lb": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:detector": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:detector_a": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:spirit": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:seeker_sd": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:seeker_hfg": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
-      "entity:machete": {
-        "volume": 1.0,
-        "pitch": [0.8, 1.2],
-        "events": {
-          "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 }
-        }
-      },
+      "entity:guide_ghost": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:xiao_ghost": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:bladewind": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:seeker": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:seeker_la": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:seeker_lb": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:detector": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:detector_a": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:spirit": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:seeker_sd": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:seeker_hfg": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
+      "entity:machete": { "volume": 1.0, "pitch": [0.8, 1.2], "events": { "hurt": { "sound": "empty", "volume": 0.0, "pitch": 1.0 } } },
       "entity:zombie_mimic_n": {
         "volume": 1.0,
         "pitch": [0.8, 1.2],
@@ -103,6 +31,17 @@
           "death": { "sound": "dig.stone", "volume": 1.0, "pitch": 1.0 },
           "attack": { "sound": "dig.stone", "volume": 1.0, "pitch": 1.0 },
           "step": { "sound": "dig.stone", "volume": 0.25, "pitch": 1.0 }
+        }
+      },
+      "entity:goose": {
+        "volume": 1.0,
+        "pitch": [0.9, 1.1],
+        "events": {
+          "ambient": "goose.say",
+          "hurt": "goose.hurt",
+          "death": "goose.hurt",
+          "attack": "goose.say",
+          "step": { "sound": "mob.chicken.step", "volume": 0.3, "pitch": 1.0 }
         }
       }
     }

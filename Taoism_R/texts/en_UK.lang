@@ -313,3 +313,4 @@ items:itemGroup.name.scripture=Scriptures
 items:itemGroup.name.misc=Miscellaneous
 entity.entity:tickloader_marker.name=!
 entity.entity:tickloader_dead.name=!
+addon.guide.dossier=Taoism Dossier

@@ -65,7 +65,7 @@ none
 9
 特别更新
 节日特别更新或特辑
-Taoism_R/textures/items/ny/braised_pork.png
+Taoism_R/textures/ny/braised_pork.png
 0
 
 10

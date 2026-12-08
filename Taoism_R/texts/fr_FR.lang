@@ -313,3 +313,4 @@ items:itemGroup.name.scripture=Écritures
 items:itemGroup.name.misc=Divers
 entity.entity:tickloader_marker.name=!
 entity.entity:tickloader_dead.name=!
+addon.guide.dossier=Dossier Taoiste

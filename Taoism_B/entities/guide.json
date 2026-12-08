@@ -5817,6 +5817,446 @@
             },
             "use_item": false,
             "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:firecracker"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_firecracker"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:nian_spawn"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_nian_spawn"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:sword_qx"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_sword_qx"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:sebookf"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_sebookf"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:sebookg"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_sebookg"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:sebookh"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_sebookh"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:sebooki"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_sebooki"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:sebookj"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_sebookj"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:sebookk"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_sebookk"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:sebookl"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_sebookl"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:wine"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_wine"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:fermented_fish"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_fermented_fish"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:cured_pork"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_cured_pork"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:brocade"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_brocade"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:whip"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_whip"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:ink_line"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_ink_line"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:glutinous_rice_cake"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_glutinous_rice_cake"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:inkstone"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_inkstone"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:tower"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_tower"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "minecraft:air"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_open_dossier"
+            },
+            "use_item": false,
+            "interact_text": "addon.guide.dossier"
           }
         ]
       },
@@ -7597,6 +8037,126 @@
       "guide_say_minecraft_water_bucket": {
         "queue_command": {
           "command": "say 你说本小姐是不是可以钻进去。。。开玩笑的。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_firecracker": {
+        "queue_command": {
+          "command": "say 爆竹早在北宋时期就开始使用火药制作。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_nian_spawn": {
+        "queue_command": {
+          "command": "say 用岁焰筒召唤年兽似乎不太合适。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_sword_qx": {
+        "queue_command": {
+          "command": "say 这把剑在不同的人手里会有不同的效果。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_sebookf": {
+        "queue_command": {
+          "command": "say 增加修炼境界的秘籍，可以强化对气的运用。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_sebookg": {
+        "queue_command": {
+          "command": "say 增加修炼境界的剑谱，可以将气化为临时护盾。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_sebookh": {
+        "queue_command": {
+          "command": "say 增加修炼境界的剑谱，可以将气引至剑上。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_sebooki": {
+        "queue_command": {
+          "command": "say 增加修炼境界的剑谱，可以让重击的威力变强。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_sebookj": {
+        "queue_command": {
+          "command": "say 增加修炼境界的秘籍，可以强化对气的运用。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_sebookk": {
+        "queue_command": {
+          "command": "say 增加修炼境界的秘籍，可以强化环境适应能力。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_sebookl": {
+        "queue_command": {
+          "command": "say 增加修炼境界的秘籍，可以强化对气的爆发力。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_wine": {
+        "queue_command": {
+          "command": "say 这不是酒，这是自己酿的般若汤。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_fermented_fish": {
+        "queue_command": {
+          "command": "say 没有保鲜技术的时候就这样存鱼货。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_cured_pork": {
+        "queue_command": {
+          "command": "say 腊肉成为年货的一大原因就是熏腊后放得久。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_brocade": {
+        "queue_command": {
+          "command": "say 绫介于绸和缎之间，比绸有纹路感，比缎低调内敛。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_whip": {
+        "queue_command": {
+          "command": "say 《木兰辞》中曾有购买马和马具的记载，只不过，真实情况是大部分人根本买不起。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_ink_line": {
+        "queue_command": {
+          "command": "say 墨斗在木工中用于画直线，所以有刚正的意味，所以影视作品认为墨斗可以封印僵尸。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_glutinous_rice_cake": {
+        "queue_command": {
+          "command": "say 长得和年糕好像，但是好精致。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_inkstone": {
+        "queue_command": {
+          "command": "say 文房四宝：宣笔、徽墨、宣纸、歙砚。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_tower": {
+        "queue_command": {
+          "command": "say 文昌帝君是主管功名和考试的神仙，也是民间神话中喜欢造访人间的神仙。",
+          "target": "self"
+        }
+      },
+      "guide_open_dossier": {
+        "queue_command": {
+          "command": "scriptevent guide:touch",
           "target": "self"
         }
       }

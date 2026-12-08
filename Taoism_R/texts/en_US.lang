@@ -356,3 +356,6 @@ item.spawn_egg.entity.entity:couplet_20.name=Couplet 7\nClear the mind and few d
 entity.entity:couplet_21.name=Banner 7\nCultivate virtue, extend auspiciousness
 item.spawn_egg.entity.entity:couplet_21.name=Banner 7\nCultivate virtue, extend auspiciousness
 items:itemGroup.name.couplet=Couplets
+entity.entity:goose.name=Goose
+item.spawn_egg.entity.entity:goose.name=Goose Spawn Egg
+addon.guide.dossier=Taoism Dossier

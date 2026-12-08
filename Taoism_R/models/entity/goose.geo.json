@@ -1,0 +1,176 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.goose",
+				"texture_width": 64,
+				"texture_height": 32,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2.25,
+				"visible_bounds_offset": [0, 0.875, 0]
+			},
+			"bones": [
+				{
+					"name": "body",
+					"pivot": [0, 8, 0],
+					"cubes": [
+						{
+							"origin": [-3, 4, -3],
+							"size": [6, 8, 7],
+							"uv": {
+								"north": {"uv": [6, 15], "uv_size": [6, 8]},
+								"east": {"uv": [0, 15], "uv_size": [6, 8]},
+								"south": {"uv": [18, 15], "uv_size": [6, 8]},
+								"west": {"uv": [12, 15], "uv_size": [6, 8]},
+								"up": {"uv": [6, 9], "uv_size": [6, 6]},
+								"down": {"uv": [12, 15], "uv_size": [6, -6]}
+							}
+						},
+						{"origin": [-2, 6, -5], "size": [4, 5, 2], "uv": [3, 16]}
+					],
+					"locators": {
+						"lead_hold": [0, 28, 0]
+					}
+				},
+				{
+					"name": "necka",
+					"parent": "body",
+					"pivot": [0, 9, -3],
+					"rotation": [-10, 0, 0],
+					"cubes": [
+						{"origin": [-1, 8, -5], "size": [2, 6, 2], "uv": [6, 15]}
+					]
+				},
+				{
+					"name": "neckb",
+					"parent": "necka",
+					"pivot": [0, 9, -3],
+					"rotation": [10, 0, 0],
+					"cubes": [
+						{"origin": [-1, 13, -4], "size": [2, 7, 2], "uv": [6, 13]}
+					]
+				},
+				{
+					"name": "head",
+					"parent": "neckb",
+					"pivot": [0, 19, -4],
+					"cubes": [
+						{
+							"origin": [-2, 18, -8],
+							"size": [4, 4, 5],
+							"uv": {
+								"north": {"uv": [3, 3], "uv_size": [4, 4]},
+								"east": {"uv": [0, 3], "uv_size": [3, 4]},
+								"south": {"uv": [10, 3], "uv_size": [4, 4]},
+								"west": {"uv": [7, 3], "uv_size": [3, 4]},
+								"up": {"uv": [3, 0], "uv_size": [4, 3]},
+								"down": {"uv": [3, 3], "uv_size": [4, -3]}
+							}
+						},
+						{
+							"origin": [-1, 20, -9],
+							"size": [2, 2, 2],
+							"uv": {
+								"north": {"uv": [16, 2], "uv_size": [2, 2]},
+								"east": {"uv": [15, 2], "uv_size": [1, 2]},
+								"south": {"uv": [19, 2], "uv_size": [2, 2]},
+								"west": {"uv": [18, 2], "uv_size": [1, 2]},
+								"up": {"uv": [16, 1], "uv_size": [2, 1]},
+								"down": {"uv": [18, 2], "uv_size": [2, -1]}
+							}
+						}
+					],
+					"locators": {
+						"lead": [0, 16, -6]
+					}
+				},
+				{
+					"name": "beak",
+					"parent": "head",
+					"pivot": [0, 16, -6],
+					"cubes": [
+						{
+							"origin": [-1, 18, -11],
+							"size": [2, 2, 4],
+							"uv": {
+								"north": {"uv": [17, 2], "uv_size": [2, 2]},
+								"east": {"uv": [14, 2], "uv_size": [3, 2]},
+								"south": {"uv": [22, 2], "uv_size": [2, 2]},
+								"west": {"uv": [19, 2], "uv_size": [3, 2]},
+								"up": {"uv": [18, 1], "uv_size": [2, 3]},
+								"down": {"uv": [21, 3], "uv_size": [2, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "taila",
+					"parent": "body",
+					"pivot": [0, 8, 3],
+					"cubes": [
+						{"origin": [-2, 5, 4], "size": [4, 7, 2], "uv": [5, 14]}
+					]
+				},
+				{
+					"name": "tailb",
+					"parent": "taila",
+					"pivot": [0, 8, 4],
+					"cubes": [
+						{"origin": [-1, 6, 6], "size": [2, 5, 2], "uv": [16, 16]}
+					]
+				},
+				{
+					"name": "leg0",
+					"pivot": [-2, 5, 1],
+					"cubes": [
+						{"origin": [-3, 0, -2], "size": [3, 5, 3], "uv": [26, 0]}
+					]
+				},
+				{
+					"name": "leg1",
+					"pivot": [1, 5, 1],
+					"cubes": [
+						{"origin": [0, 0, -2], "size": [3, 5, 3], "uv": [26, 0]}
+					]
+				},
+				{
+					"name": "wing0",
+					"pivot": [-3, 11, 0],
+					"cubes": [
+						{
+							"origin": [-4, 6, -3],
+							"size": [1, 5, 8],
+							"uv": {
+								"north": {"uv": [30, 19], "uv_size": [1, 4]},
+								"east": {"uv": [24, 19], "uv_size": [6, 4]},
+								"south": {"uv": [37, 19], "uv_size": [1, 4]},
+								"west": {"uv": [31, 19], "uv_size": [6, 4]},
+								"up": {"uv": [30, 13], "uv_size": [1, 6]},
+								"down": {"uv": [31, 19], "uv_size": [1, -6]}
+							}
+						}
+					]
+				},
+				{
+					"name": "wing1",
+					"pivot": [3, 11, 0],
+					"cubes": [
+						{
+							"origin": [3, 6, -3],
+							"size": [1, 5, 8],
+							"uv": {
+								"north": {"uv": [30, 19], "uv_size": [1, 4]},
+								"east": {"uv": [24, 19], "uv_size": [6, 4]},
+								"south": {"uv": [37, 19], "uv_size": [1, 4]},
+								"west": {"uv": [31, 19], "uv_size": [6, 4]},
+								"up": {"uv": [30, 13], "uv_size": [1, 6]},
+								"down": {"uv": [31, 19], "uv_size": [1, -6]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}
