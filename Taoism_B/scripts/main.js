@@ -13,6 +13,8 @@
 //   guide:open   手动命令入口，不校验主手，便于调试
 import { world, system } from "@minecraft/server";
 import { openGuide } from "./guide_ui.js";
+// 首次进入引导：侧效应导入，注册 playerSpawn 发放逻辑
+import "./onboarding.js";
 
 // 反查最近玩家的半径（格）
 const NEAR_RADIUS = 16;
