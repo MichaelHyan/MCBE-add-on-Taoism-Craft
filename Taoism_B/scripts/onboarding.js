@@ -3,34 +3,37 @@
 // 职责：
 //   1. 房主引导物品
 //      世界创建时（initialSpawn）本世界第一个玩家获得 1 个「道术档案」items:guide。
-//      由世界动态属性 taoism:guide_given 记录，全存档只发一次；换新存档重新判定。
+//      世界动态属性 taoism:guide_given 记录，全存档只发一次。
 //   2. 欢迎书《玄门初训》
-//      玩家第一次进服时获得成书，标题/作者/34 页书页元数据与 templet.mcstructure 中
-//      发光物品展示框里的原书完全一致。
-//      由玩家动态属性 taoism:welcome_book_given 记录，每人一次；不依赖 initialSpawn，
-//      因此老存档里的玩家下次进服也会补发且不会重复。
+//      玩家首次进服时获得成书，标题/作者/34 页与 templet.mcstructure 原书一致。
+//      玩家动态属性 taoism:welcome_book_given 记录，每人一次。
 //
-// 发放方式说明：
-//   - 一律使用 give 命令，走 dimension.runCommand：
-//       写成 execute as @a[name="玩家名"] run give @s ...
-//     因为 player.runCommand 以玩家身份执行，非管理员会被权限拦下；
-//     dimension.runCommand 以世界身份执行，且不受世界「允许作弊」开关限制。
-//   - 成书用 give 的 written_book_content 组件写入书页，书页数据来自
-//     scripts/welcome_book_data.js（由 other/gen_welcome_book.py 从结构文件自动生成）。
-//     命令里的 \n 是 JSON 转义序列，解析后即为换行。
-//   - 引导物品命令失败时回退到 container.addItem，避免静默丢失。
+// 与 main.js 的关系（重要）：
+//   本模块不在加载时自动注册事件，改为导出 initOnboarding()。
+//   由 main.js 在「交互订阅都注册完之后」再显式调用，并包在 try/catch 里。
+//   原因：此前 main.js 用 import "./onboarding.js" 静默导入，
+//   一旦本模块或其依赖在加载期抛错，main.js 整个模块加载失败，
+//   连道术档案的交互订阅都一起没了。显式初始化后，发书出问题不会波及交互。
+//
+// 关键结论：书内容不能内联进命令。
+//   34 页书的内联组件命令约 2899 字符，超出单条命令长度上限。
+//   因此书内容放在命令之外，命令保持极短：
+//     1. loot 表 loot_tables/books/wb_book.json（set_book_contents）
+//     2. 结构 structures/welcome_book.mcstructure（1x1x1 箱子含书），
+//        加载到玩家位置后清掉箱子，书掉落被拾取。
+//
+// 标记语义（重要，修复死亡重发）：
+//   标记一旦置上就永不撤销。
+//   此前的写法是「标记存在但检测不到书 → 清标记重发」，
+//   结果玩家死亡时背包掉落，重生触发 playerSpawn、检测不到书，
+//   标记被清掉后又发了一本。现在改为：标记存在直接返回，不再做实物检测。
+//   实物检测只用于判断「本次首次发放是否成功」，成功才置标记；
+//   失败则不置标记，下次进服自然重试。
+//   玩家死亡后书掉在死亡点，需自行捡回，与其他物品行为一致。
 import { world, system, ItemStack } from "@minecraft/server";
-import { BOOK } from "./welcome_book_data.js";
 
-// 世界级：房主引导物品，全存档一次
 const GUIDE_KEY = "taoism:guide_given";
-// 玩家级：欢迎书，每人一次
 const BOOK_KEY = "taoism:welcome_book_given";
-
-// 把执行者转成目标玩家
-function selfSelector(player) {
-  return 'execute as @a[name="' + player.name + '"] run ';
-}
 
 function getFlag(holder, key) {
   try {
@@ -48,97 +51,176 @@ function setFlag(holder, key) {
   }
 }
 
-// 执行命令，返回 {ok, err}
-function runCmd(player, cmd) {
+function clearFlag(holder, key) {
   try {
-    player.dimension.runCommand(cmd);
-    return { ok: true };
+    holder.setDynamicProperty(key, undefined);
   } catch (err) {
-    const msg = err && err.message ? err.message : String(err);
-    return { ok: false, err: msg };
+    // 忽略
   }
+}
+
+function errText(e) {
+  return e && e.message ? e.message : String(e);
+}
+
+// 名字仅字母数字下划线时可直接作目标，避免选择器方括号
+function isPlainName(name) {
+  return /^[A-Za-z0-9_]{1,16}$/.test(name);
+}
+
+function targetOf(player) {
+  if (isPlainName(player.name)) return player.name;
+  return '@a[name="' + player.name + '"]';
+}
+
+// 玩家是否已拿到成书：背包里有，或附近 8 格有该书掉落物
+function hasBook(player) {
+  try {
+    const inv = player.getComponent("minecraft:inventory");
+    if (inv && inv.container) {
+      const c = inv.container;
+      for (let i = 0; i < c.size; i++) {
+        try {
+          const it = c.getItem(i);
+          if (it && it.typeId === "minecraft:written_book") return true;
+        } catch (e) {
+          // 空格位可能抛错，忽略
+        }
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const list = player.dimension.getEntities({
+      location: player.location,
+      maxDistance: 8,
+      type: "minecraft:item",
+    });
+    for (let i = 0; i < list.length; i++) {
+      try {
+        const ic = list[i].getComponent("minecraft:item");
+        if (ic && ic.itemStack && ic.itemStack.typeId === "minecraft:written_book") {
+          return true;
+        }
+      } catch (e) {
+        // 忽略
+      }
+    }
+  } catch (e) {}
+
+  return false;
 }
 
 // 发放「道术档案」
 function giveGuide(player) {
-  const r = runCmd(player, selfSelector(player) + "give @s items:guide");
-  if (r.ok) return { ok: true };
+  try {
+    player.runCommand("give @s items:guide");
+    return true;
+  } catch (e1) {}
 
-  // 命令不可用时退回脚本内塞背包
+  try {
+    player.dimension.runCommand("give " + targetOf(player) + " items:guide");
+    return true;
+  } catch (e2) {}
+
   try {
     const inv = player.getComponent("minecraft:inventory");
     if (inv && inv.container) {
       inv.container.addItem(new ItemStack("items:guide", 1));
-      return { ok: true };
+      return true;
     }
-  } catch (err) {
-    // 忽略
-  }
-  return { ok: false, err: r.err };
+  } catch (e3) {}
+
+  return false;
 }
 
-// 拼 written_book_content 组件文本
-// 逐字段 JSON.stringify，\n 输出为标准转义序列，由命令解析器还原为换行
-function buildBookComponent() {
-  const pages = BOOK.pages.map(function (p) {
-    return JSON.stringify(p);
-  }).join(",");
-  return "written_book_content={" +
-    "title:" + JSON.stringify(BOOK.title) + "," +
-    "author:" + JSON.stringify(BOOK.author) + "," +
-    "generation:0," +
-    "pages:[" + pages + "]" +
-    "}";
-}
-
-// 发放《玄门初训》成书
+// 发放《玄门初训》：命令必须极短，书内容在 loot 表 / 结构里
 function giveBook(player) {
-  let cmd;
-  try {
-    cmd = selfSelector(player) + "give @s written_book[" + buildBookComponent() + "]";
-  } catch (err) {
-    return { ok: false, err: "构造命令失败：" + String(err) };
+  const errs = [];
+  const dim = player.dimension;
+  const target = targetOf(player);
+
+  // 路径 1：loot 表（命令形如 loot give <目标> loot <路径>）
+  const lootPaths = [
+    "loot_tables/books/wb_book.json",
+    "loot_tables/books/wb_book",
+    "books/wb_book",
+  ];
+  for (let i = 0; i < lootPaths.length; i++) {
+    const cmd = "loot give " + target + " loot " + lootPaths[i];
+    try {
+      dim.runCommand(cmd);
+      return { ok: true, mode: "loot " + lootPaths[i], errs: errs };
+    } catch (e) {
+      errs.push(cmd + " → " + errText(e));
+    }
   }
-  return runCmd(player, cmd);
+
+  // 路径 2：结构加载到玩家位置，随后清掉箱子让书掉落
+  const loc = player.location;
+  const bx = Math.floor(loc.x);
+  const by = Math.floor(loc.y);
+  const bz = Math.floor(loc.z);
+  const structs = ["welcome_book", "mystructure:welcome_book"];
+  for (let i = 0; i < structs.length; i++) {
+    const cmd = "structure load " + structs[i] + " " + bx + " " + by + " " + bz;
+    try {
+      dim.runCommand(cmd);
+      // 延后 3 tick 再清箱子：等方块实体写入，destroy 模式必定掉落内容物
+      system.runTimeout(function () {
+        try {
+          dim.runCommand("setblock " + bx + " " + by + " " + bz + " air destroy");
+        } catch (e) {
+          // 忽略
+        }
+      }, 3);
+      return { ok: true, mode: "structure " + structs[i], errs: errs };
+    } catch (e) {
+      errs.push(cmd + " → " + errText(e));
+    }
+  }
+
+  return { ok: false, errs: errs };
 }
 
-// 仅处理首次生成（房主创建世界）与该玩家在本存档的第一次进服
 function handleSpawn(player, initialSpawn) {
   // 房主引导物品：世界级，全存档一次
   if (initialSpawn && !getFlag(world, GUIDE_KEY)) {
-    const r = giveGuide(player);
-    if (r.ok) {
-      setFlag(world, GUIDE_KEY);
-    } else {
-      player.sendMessage("§c[引导] 道术档案发放失败：" + r.err);
-    }
+    if (giveGuide(player)) setFlag(world, GUIDE_KEY);
   }
 
-  // 欢迎书：玩家级，每人一次
-  if (!getFlag(player, BOOK_KEY)) {
-    const r = giveBook(player);
-    if (r.ok) {
-      setFlag(player, BOOK_KEY);
-      return;
-    }
-    // 首次失败（实体或背包尚未就绪）时延后 20 tick 再试一次
-    system.runTimeout(function () {
-      try {
-        if (getFlag(player, BOOK_KEY)) return;
-        const r2 = giveBook(player);
-        if (r2.ok) {
-          setFlag(player, BOOK_KEY);
-        } else {
-          player.sendMessage("§c[引导] 欢迎书发放失败：" + r2.err);
-        }
-      } catch (err) {
-        // 忽略
+  // 欢迎书：标记一旦置上就永不撤销、不再发放。
+  // 死亡重生时标记仍在，因此不会重发；书掉在死亡点，需自行捡回。
+  if (getFlag(player, BOOK_KEY)) return;
+
+  const r = giveBook(player);
+
+  // 延时检测本次发放是否真的成功；成功才置标记。
+  // 失败则保持无标记，下次进服自然重试（不会因此撤销已有标记）。
+  system.runTimeout(function () {
+    try {
+      if (getFlag(player, BOOK_KEY)) return;
+      if (hasBook(player)) {
+        setFlag(player, BOOK_KEY);
+        return;
       }
-    }, 20);
-  }
+      const why = r.ok
+        ? "命令未报错但未检测到书（" + r.mode + "）"
+        : "所有命令均失败";
+      let detail = "";
+      if (r.errs && r.errs.length) {
+        detail = "\n§7" + r.errs.join("\n§7");
+      }
+      player.sendMessage("§c[引导] 欢迎书发放失败：" + why + detail);
+    } catch (e) {
+      // 忽略
+    }
+  }, 20);
 }
 
-try {
+// ---------------------------------------------------------------- 对外初始化
+// 由 main.js 在交互订阅注册完之后显式调用。
+export function initOnboarding() {
   world.afterEvents.playerSpawn.subscribe(function (ev) {
     const player = ev.player;
     if (!player) return;
@@ -152,6 +234,23 @@ try {
       }
     });
   });
-} catch (err) {
-  // 本版本若不支持 playerSpawn，忽略
+
+  // 调试入口：/scriptevent guide:book_reset
+  // 清除所有玩家的发放标记，下次进服重新发放。
+  system.afterEvents.scriptEventReceive.subscribe(function (ev) {
+    if (ev.id !== "guide:book_reset") return;
+    const all = world.getAllPlayers();
+    for (let i = 0; i < all.length; i++) {
+      clearFlag(all[i], BOOK_KEY);
+      clearFlag(all[i], GUIDE_KEY);
+    }
+    clearFlag(world, GUIDE_KEY);
+    for (let i = 0; i < all.length; i++) {
+      try {
+        all[i].sendMessage("§a[引导] 发放标记已重置，重进世界将重新发放。");
+      } catch (e) {
+        // 忽略
+      }
+    }
+  });
 }

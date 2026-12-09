@@ -65,6 +65,10 @@
     },
     "events": {
       "stand": {
+        "queue_command": {
+          "command": "scriptevent guide:touch",
+          "target": "self"
+        },
         "add": {
           "component_groups": [
             "stand"

@@ -7,13 +7,13 @@
       "is_summonable": true,
       "is_experimental": false,
       "scripts": {
-				"animate": [
-					"guide_ghost"
-				]
-			},
+        "animate": [
+          "guide_ghost"
+        ]
+      },
       "animations": {
-				"guide_ghost": "controller.animation.guide_ghost"
-			}
+        "guide_ghost": "controller.animation.guide_ghost"
+      }
     },
     "components": {
       "minecraft:collision_box": {
@@ -38,8 +38,17 @@
             "on_interact": {
               "filters": {
                 "all_of": [
-                  { "test": "is_family", "subject": "other", "value": "player" },
-                  { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "items:spe" }
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:spe"
+                  }
                 ]
               },
               "event": "resurrection",
@@ -47,6 +56,19 @@
             },
             "use_item": true,
             "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "guide_open_dossier",
+              "target": "self"
+            },
+            "use_item": false,
+            "interact_text": "addon.guide.dossier"
           }
         ]
       },
@@ -78,6 +100,12 @@
           "component_groups": [
             "resurrection"
           ]
+        }
+      },
+      "guide_open_dossier": {
+        "queue_command": {
+          "command": "scriptevent guide:touch",
+          "target": "self"
         }
       }
     }

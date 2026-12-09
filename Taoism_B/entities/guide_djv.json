@@ -51,6 +51,19 @@
             },
             "use_item": false,
             "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "guide_open_dossier",
+              "target": "self"
+            },
+            "use_item": false,
+            "interact_text": "addon.guide.dossier"
           }
         ]
       },
@@ -146,6 +159,12 @@
           "component_groups": [
             "sit"
           ]
+        }
+      },
+      "guide_open_dossier": {
+        "queue_command": {
+          "command": "scriptevent guide:touch",
+          "target": "self"
         }
       }
     }

@@ -6239,19 +6239,9 @@
           {
             "on_interact": {
               "filters": {
-                "all_of": [
-                  {
-                    "test": "has_equipment",
-                    "subject": "other",
-                    "domain": "hand",
-                    "value": "minecraft:air"
-                  },
-                  {
-                    "test": "is_family",
-                    "subject": "other",
-                    "value": "player"
-                  }
-                ]
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
               },
               "event": "guide_open_dossier"
             },
@@ -6348,7 +6338,15 @@
       "minecraft:behavior.random_look_around": {
         "priority": 5
       },
-      "minecraft:physics": {}
+      "minecraft:physics": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": false
+          }
+        ]
+      }
     },
     "events": {
       "transform": {
