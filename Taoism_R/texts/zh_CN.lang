@@ -395,3 +395,5 @@ items:itemGroup.name.couplet=对联类
 entity.entity:goose.name=家鹅
 item.spawn_egg.entity.entity:goose.name=家鹅刷怪蛋
 addon.guide.dossier=道术档案
+item.items:pack_private.name=私人背包\n§r§b存放自己的物品§r
+item.items:pack_public.name=公用背包\n§r§b所有人都能打开§r

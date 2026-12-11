@@ -730,6 +730,12 @@
     },
     "couplet_spawn_egg": {
       "textures": "textures/items/couplet_spawn_egg"
+    },
+    "pack_private": {
+      "textures": "textures/items/pack_private.png"
+    },
+    "pack_public": {
+      "textures": "textures/items/pack_public.png"
     }
   }
 }

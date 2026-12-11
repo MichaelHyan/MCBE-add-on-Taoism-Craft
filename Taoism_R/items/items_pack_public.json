@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:pack_public",
+      "category": "Equipment"
+    },
+    "components": {
+      "minecraft:icon": "pack_public",
+      "minecraft:render_offsets": "pack_public"
+    }
+  }
+}

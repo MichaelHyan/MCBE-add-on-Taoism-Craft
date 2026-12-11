@@ -1,5 +1,11 @@
 // 道术档案 · 条目查询界面
 // 由 scripts/main.js 在收到 /scriptevent guide:open 时调用
+//
+// 2.x 适配说明（@minecraft/server-ui 2.4.0）：
+//   ActionFormData / ModalFormData 的按钮与控件用法与 1.x 一致；
+//   ModalFormData.dropdown/slider/textField/toggle 移除了 defaultValue 参数，
+//   本文件原本就没用默认值，无需改。
+//   本文件只用 ActionForm、ModalForm，不涉及 CustomForm。
 import { system } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { ENTRIES } from "./guide_data.js";

@@ -1,0 +1,84 @@
+{
+  "format_version": "1.8.0",
+  "animation_controllers": {
+    "controller.animation.pack": {
+      "states": {
+        "base_jeta": {
+          "transitions": [
+            {
+              "open_priv": "query.get_equipped_item_name=='pack_private' && variable.attack_time && query.scoreboard('packcd') >= 0"
+            },
+            {
+              "open_pub": "query.get_equipped_item_name=='pack_public' && variable.attack_time && query.scoreboard('packcd') >= 0"
+            },
+            {
+              "swap_priv": "query.get_equipped_item_name=='pack_private' && query.is_using_item && query.scoreboard('packcd') >= 0"
+            },
+            {
+              "swap_pub": "query.get_equipped_item_name=='pack_public' && query.is_using_item && query.scoreboard('packcd') >= 0"
+            }
+          ]
+        },
+        "open_priv": {
+          "transitions": [
+            { "base_jeta": "(1.0)" }
+          ],
+          "on_entry": [
+            "/scoreboard objectives add packcd dummy",
+            "/scoreboard players set @s packcd -20",
+            "/scriptevent storage:private"
+          ]
+        },
+        "open_pub": {
+          "transitions": [
+            { "base_jeta": "(1.0)" }
+          ],
+          "on_entry": [
+            "/scoreboard objectives add packcd dummy",
+            "/scoreboard players set @s packcd -20",
+            "/scriptevent storage:public"
+          ]
+        },
+        "swap_priv": {
+          "transitions": [
+            { "base_jeta": "(1.0)" }
+          ],
+          "on_entry": [
+            "/scoreboard objectives add packcd dummy",
+            "/scoreboard players set @s packcd -5",
+            "/replaceitem entity @s slot.weapon.mainhand 0 items:pack_public",
+            "/playsound random.orb @s"
+          ]
+        },
+        "swap_pub": {
+          "transitions": [
+            { "base_jeta": "(1.0)" }
+          ],
+          "on_entry": [
+            "/scoreboard objectives add packcd dummy",
+            "/scoreboard players set @s packcd -5",
+            "/replaceitem entity @s slot.weapon.mainhand 0 items:pack_private",
+            "/playsound random.orb @s"
+          ]
+        }
+      }
+    },
+    "controller.animation.packcd": {
+      "states": {
+        "base_jeta": {
+          "transitions": [
+            { "cd": "query.scoreboard('packcd') < 0" }
+          ]
+        },
+        "cd": {
+          "transitions": [
+            { "base_jeta": "(1.0)" }
+          ],
+          "on_entry": [
+            "/scoreboard players add @s packcd 1"
+          ]
+        }
+      }
+    }
+  }
+}
