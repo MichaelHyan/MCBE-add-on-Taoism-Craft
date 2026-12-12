@@ -97,9 +97,7 @@
           "seekeraddon",
           "evil_sancount",
           "evil_effect",
-          "protection",
-          "pack",
-          "packcd"
+          "protection"
 				]
 			},
       "animations": {
@@ -193,9 +191,7 @@
         "seekeraddon": "controller.animation.seekeraddon",
         "evil_sancount": "controller.animation.evil_sancount",
         "evil_effect": "controller.animation.evil_effect",
-        "protection": "controller.animation.protection",
-        "pack": "controller.animation.pack",
-        "packcd": "controller.animation.packcd"
+        "protection": "controller.animation.protection"
 			}
     },
 

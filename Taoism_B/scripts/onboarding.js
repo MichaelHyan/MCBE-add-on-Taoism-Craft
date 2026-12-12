@@ -34,7 +34,6 @@ import { world, system, ItemStack } from "@minecraft/server";
 
 const GUIDE_KEY = "taoism:guide_given";
 const BOOK_KEY = "taoism:welcome_book_given";
-const PACK_KEY = "taoism:pack_given";
 
 // 发放道术档案时同步打上的玩家 tag，供 guide_ghost / guide_teleport 定位
 const GUIDE_TAG = "guide";
@@ -154,28 +153,6 @@ function giveGuide(player) {
   return ok;
 }
 
-// 发放私人背包：与 guide 同样的三级降级
-function givePack(player) {
-  try {
-    player.runCommand("give @s items:pack_private");
-    return true;
-  } catch (e1) {}
-
-  try {
-    player.dimension.runCommand("give " + targetOf(player) + " items:pack_private");
-    return true;
-  } catch (e2) {}
-
-  try {
-    const inv = player.getComponent("minecraft:inventory");
-    if (inv && inv.container) {
-      inv.container.addItem(new ItemStack("items:pack_private", 1));
-      return true;
-    }
-  } catch (e3) {}
-
-  return false;
-}
 // 发放《玄门初训》：命令必须极短，书内容在 loot 表 / 结构里
 function giveBook(player) {
   const errs = [];
@@ -229,12 +206,6 @@ function handleSpawn(player, initialSpawn) {
   // 房主引导物品：世界级，全存档一次；发放时同步打 guide tag
   if (initialSpawn && !getFlag(world, GUIDE_KEY)) {
     if (giveGuide(player)) setFlag(world, GUIDE_KEY);
-  }
-
-  // 私人背包：玩家级，每人一次。死亡重生不重发，
-  // 物品掉在死亡点自行捡回；私有储物存在动态属性，不依赖此物品。
-  if (!getFlag(player, PACK_KEY)) {
-    if (givePack(player)) setFlag(player, PACK_KEY);
   }
 
   // 欢迎书：标记一旦置上就永不撤销、不再发放。
@@ -291,7 +262,6 @@ export function initOnboarding() {
     for (let i = 0; i < all.length; i++) {
       clearFlag(all[i], BOOK_KEY);
       clearFlag(all[i], GUIDE_KEY);
-      clearFlag(all[i], PACK_KEY);
       try { all[i].removeTag(GUIDE_TAG); } catch (e) {}
     }
     clearFlag(world, GUIDE_KEY);

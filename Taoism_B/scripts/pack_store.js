@@ -1,31 +1,20 @@
-// 储物系统
+// 随身储物 · 存储与界面（整合入主包）
 //
-// 入口：
-//   /scriptevent storage:private   我的 27 格私有储物
-//   /scriptevent storage:public    公用 27 格储物
-//   /scriptevent storage:reset     清空（公用需管理员）
+// 移植自 other/Pack_B/scripts/storage.js，相对原版仅改动三处：
+//   1. 物品 ID：pack:private / pack:public → items:pack_private / items:pack_public
+//   2. 存储键前缀：pack:store* → taoism:pack:*
+//   3. NAME_MAP 键名同步
+// 其余逻辑（序列化、附魔、交换、公用去竞争）与原版保持一致。
 //
-// 界面：CustomForm 同屏显示储物区 + 背包区，3 列 × N 行。
-//   multiButtonRow 一行上限 3 个按钮，做不到原版箱子的 9 列。
-//   点一格选中（▶），再点另一格交换。
-//   同区互换 = 整理；跨区互换 = 存入 / 取出。
+// 兼容性处理（相对原版新增，均为防御性包裹，不改变行为）：
+//   - CustomForm 构造签名在 server-ui 各小版本间不一致，
+//     构造与实际写入方法均做双路尝试；若不可用则降级为 ActionForm 简版界面。
+//   - show() 参数同样双路尝试；UserBusy 判定同时兼容字符串与对象两种返回。
 //
-// 标签：CustomForm 按钮里 § 颜色码不解析，所以标签为纯文本。
-//   模组物品查 storage_names.js（由 zh_CN.lang 生成）；
-//   原版物品用 localizationKey 交给客户端翻译。
-//   名字截 LABEL_MAX 字，数量 >1 时附在名后。
-//   完整名字与数量放在 tooltip，悬停可见。
-//
-// 存储：动态属性 JSON，不占方块，死亡 / 退世界不重置。
-//   私有：key = taoism:store:<玩家名小写>，存在玩家实体上，别人读不到。
-//   公用：key = taoism:store_pub，存在 world 上，全服共用一份。
-//   公用在每次落笔前重新读取，避免覆盖其他玩家刚做的改动。
-//
-// 保真度：
-//   能存：typeId / amount / nameTag / lore / 耐久损伤 / 不可破坏 /
-//         附魔(id+等级) / canDestroy / canPlaceOn
-//   必丢：成书正文、容器内容物、旗帜图案、染色、纹饰、
-//         地图内容、告示牌文本、物品动态属性、未暴露的自定义 NBT
+// 存储层：动态属性 JSON，不占方块，死亡 / 退世界不重置。
+//   私有：key = taoism:pack:<玩家名小写>，存玩家实体，别人读不到。
+//   公用：key = taoism:pack:shared，存 world，全服共用一份。
+//   公用在每次落笔前重新读取，避免多人同开互相覆盖。
 import { world, system, ItemStack, EnchantmentTypes } from "@minecraft/server";
 import * as UI from "@minecraft/server-ui";
 import { NAMES } from "./storage_names.js";
@@ -38,26 +27,31 @@ const SLOTS = 27;
 const INV_MAX = 36;
 const LABEL_MAX = 5;
 
-const PUB_KEY = "taoism:store_pub";
-const PRIV_PREFIX = "taoism:store:";
+const SHARED_KEY = "taoism:pack:shared";
+const PRIV_PREFIX = "taoism:pack:";
 const COMP_ENCH = "minecraft:enchantable";
 const COMP_DUR = "minecraft:durability";
 
+// 兜底名字表。主名字表是 storage_names.js（由 zh_CN.lang 生成），
+// 这里只留两件储物物品，防止生成器缺失时显示为 ID。
+const NAME_MAP = {
+  "items:pack_private": "私人背包",
+  "items:pack_public": "公用背包",
+};
+
 // ------------------------------------------------------------ 基础
 
-function isPub(scope) {
-  return scope === "pub";
+function isShared(scope) {
+  return scope === "shared";
 }
 
-// 私有按玩家名分 key，公用全服一个 key
 function keyOf(player, scope) {
-  if (isPub(scope)) return PUB_KEY;
+  if (isShared(scope)) return SHARED_KEY;
   return PRIV_PREFIX + String(player.name).toLowerCase();
 }
 
-// 私有存玩家实体，公用存 world
 function holderOf(player, scope) {
-  return isPub(scope) ? world : player;
+  return isShared(scope) ? world : player;
 }
 
 function errText(e) {
@@ -79,11 +73,9 @@ function emptyList(size) {
   return arr;
 }
 
-// 公用清空只允许管理员，私有随便清自己的
 function isOperator(player) {
   try {
-    const lv = player.playerPermissionLevel;
-    if (lv === "Operator") return true;
+    if (player.playerPermissionLevel === "Operator") return true;
   } catch (e) {}
   try {
     const c = player.commandPermissionLevel;
@@ -120,7 +112,7 @@ function locKeyOf(typeId) {
   return k;
 }
 
-// 截到 LABEL_MAX 个字符：先按换行取首行，再按码点切
+// 截到 LABEL_MAX：先按换行取首行，再按码点切
 function clip(text) {
   const firstLine = String(text).split("\n")[0];
   const chars = Array.from(firstLine);
@@ -128,27 +120,37 @@ function clip(text) {
   return chars.slice(0, LABEL_MAX).join("");
 }
 
-// 按钮标签用：截断后的名字节点
+// 按钮标签节点：截断后的名字
 function nameNode(typeId, customName) {
   if (customName) return { text: clip(customName) };
   if (isVanilla(typeId)) {
     const k = locKeyOf(typeId);
     if (k) return { translate: k };
   }
-  return { text: clip(NAMES[typeId] || baseName(typeId)) };
+  const known = NAMES[typeId] || NAME_MAP[typeId];
+  if (known) return { text: clip(known) };
+  return { text: clip(baseName(typeId)) };
 }
 
-// tooltip 用：完整名字
+// tooltip 节点：完整名字
 function fullNode(typeId, customName) {
   if (customName) return customName;
   if (isVanilla(typeId)) {
     const k = locKeyOf(typeId);
     if (k) return { translate: k };
   }
-  return NAMES[typeId] || baseName(typeId);
+  return NAMES[typeId] || NAME_MAP[typeId] || baseName(typeId);
 }
 
-// 按钮内容：{ label, options }。图标方案已停用，只用文字 + tooltip。
+// 纯文本名字，简版界面用
+function plainName(typeId, customName) {
+  const n = fullNode(typeId, customName);
+  if (typeof n === "string") return n;
+  if (n && typeof n.text === "string") return n.text;
+  return baseName(typeId);
+}
+
+// 格子内容：{ label, options }
 function cellContent(typeId, count, isPending, customName) {
   const n = Number(count) || 0;
 
@@ -329,7 +331,15 @@ function setItemSafe(container, idx, item) {
   try { container.setItem(idx, item); return true; } catch (e) { return false; }
 }
 
-// ------------------------------------------------------------ 列表（清空选择用）
+function firstEmptySlot(container, limit) {
+  const size = Math.min(container.size, limit);
+  for (let i = 0; i < size; i++) {
+    if (!getItemSafe(container, i)) return i;
+  }
+  return -1;
+}
+
+// ------------------------------------------------------------ 列表
 
 async function pickList(player, title, total, labelOf, hint) {
   const form = new ActionFormData()
@@ -338,19 +348,54 @@ async function pickList(player, title, total, labelOf, hint) {
   for (let i = 0; i < total; i++) form.button((i + 1) + ". " + labelOf(i));
   form.button("关闭");
   let res;
-  try {
-    res = await form.show(player);
-  } catch (e) {
-    return undefined;
-  }
+  try { res = await form.show(player); } catch (e) { return undefined; }
   if (!res || res.canceled) return undefined;
   if (res.selection >= total) return undefined;
   return res.selection;
 }
 
+// ------------------------------------------------------------ 表单兼容层
+
+// CustomForm 构造签名与写入方法在各版本间不一致，全部防御性包裹。
+// 返回 undefined 表示该环境不可用，调用方应走简版界面。
+function newCustomForm(player, title) {
+  if (typeof CustomForm !== "function") return undefined;
+
+  let form;
+  try { form = new CustomForm(player, title); } catch (e) { form = undefined; }
+  if (!form) {
+    try { form = new CustomForm(); } catch (e2) { return undefined; }
+  }
+  if (!form) return undefined;
+
+  // 两种构造都要再试一次 title，谁生效都行
+  try { if (typeof form.title === "function") form.title(title); } catch (e) {}
+
+  // 网格界面依赖 multiButtonRow，没有就走简版
+  if (typeof form.multiButtonRow !== "function") return undefined;
+  return form;
+}
+
+function callSafe(fn) {
+  try { fn(); } catch (e) {}
+}
+
+async function showCustomForm(form, player) {
+  try { return await form.show(player); } catch (e1) {
+    try { return await form.show(); } catch (e2) { return undefined; }
+  }
+}
+
+// UserBusy：不同版本返回字符串或带 cancelationReason 的对象
+function isUserBusy(res) {
+  if (!res) return false;
+  if (res === "UserBusy") return true;
+  if (typeof res === "object" && res.cancelationReason === "UserBusy") return true;
+  return false;
+}
+
 // ------------------------------------------------------------ 网格
 
-// dataAt(i) → { typeId, n, custom } | null
 function addGrid(form, count, dataAt, area, pending, onPick) {
   const rows = Math.ceil(count / COLS);
   for (let row = 0; row < rows; row++) {
@@ -360,12 +405,7 @@ function addGrid(form, count, dataAt, area, pending, onPick) {
       if (idx >= count) continue;
       const d = dataAt(idx);
       const isP = !!pending && pending.area === area && pending.idx === idx;
-      const c = cellContent(
-        d ? d.typeId : null,
-        d ? d.n : 0,
-        isP,
-        d ? d.custom : undefined
-      );
+      const c = cellContent(d ? d.typeId : null, d ? d.n : 0, isP, d ? d.custom : undefined);
       (function (i) {
         const btn = { label: c.label, onClick: function () { onPick(area, i); } };
         if (c.options) btn.options = c.options;
@@ -376,10 +416,10 @@ function addGrid(form, count, dataAt, area, pending, onPick) {
   }
 }
 
-// ------------------------------------------------------------ 主流程
+// ------------------------------------------------------------ 主流程（网格）
 
-async function runStore(player, scope) {
-  const pub = isPub(scope);
+async function runStoreGrid(player, scope) {
+  const shared = isShared(scope);
   let pending = null;
 
   while (true) {
@@ -392,11 +432,11 @@ async function runStore(player, scope) {
     const invSize = Math.min(inv.size, INV_MAX);
 
     let picked = null;
-    let form;
-    try {
-      form = new CustomForm(player, pub ? "公用储物" : "我的储物");
-    } catch (e) {
-      msg(player, "§c无法创建界面：" + errText(e));
+
+    const form = newCustomForm(player, shared ? "公用储物" : "我的储物");
+    if (!form) {
+      // 该环境不支持网格界面，交给简版
+      await runStoreFallback(player, scope);
       return;
     }
 
@@ -407,14 +447,13 @@ async function runStore(player, scope) {
       const where = pending.area === "store" ? "储物" : "背包";
       status = "▶ 已选 " + where + " #" + (pending.idx + 1) + "，再点一格交换";
     }
-    try { form.label(status); } catch (e) {}
-    try {
-      form.label(pub ? "公用：所有玩家共享一份" : "私有：仅自己可见");
-    } catch (e) {}
-    try { form.label("注意：附魔与成书内容可能丢失"); } catch (e) {}
+    callSafe(function () { form.label(status); });
+    callSafe(function () { form.label(shared ? "公用：所有玩家共享一份" : "私有：仅自己可见"); });
+    callSafe(function () { form.label("注意：附魔与成书内容可能丢失"); });
 
+    let buildErr = false;
     try {
-      form.header((pub ? "公用储物（" : "我的储物（") + SLOTS + " 格）");
+      form.header((shared ? "公用储物（" : "我的储物（") + SLOTS + " 格）");
       addGrid(
         form, SLOTS,
         function (i) {
@@ -428,48 +467,46 @@ async function runStore(player, scope) {
         }
       );
     } catch (e) {
-      msg(player, "§c构建储物区失败：" + errText(e));
+      buildErr = true;
+    }
+
+    if (!buildErr) {
+      callSafe(function () { form.divider(); });
+
+      try {
+        form.header("背包（" + invSize + " 格）");
+        addGrid(
+          form, invSize,
+          function (i) {
+            const it = getItemSafe(inv, i);
+            return it ? { typeId: it.typeId, n: it.amount, custom: it.nameTag } : null;
+          },
+          "inv", pending,
+          function (area, i) {
+            picked = { area: area, idx: i };
+            try { form.close(); } catch (e) {}
+          }
+        );
+      } catch (e) {
+        buildErr = true;
+      }
+    }
+
+    if (buildErr) {
+      msg(player, "§e储物界面组件异常，已切换简版。");
+      await runStoreFallback(player, scope);
       return;
     }
 
-    try { form.divider(); } catch (e) {}
+    callSafe(function () { form.closeButton(); });
 
-    try {
-      form.header("背包（" + invSize + " 格）");
-      addGrid(
-        form, invSize,
-        function (i) {
-          const it = getItemSafe(inv, i);
-          return it ? { typeId: it.typeId, n: it.amount, custom: it.nameTag } : null;
-        },
-        "inv", pending,
-        function (area, i) {
-          picked = { area: area, idx: i };
-          try { form.close(); } catch (e) {}
-        }
-      );
-    } catch (e) {
-      msg(player, "§c构建背包区失败：" + errText(e));
-      return;
-    }
+    const closed = await showCustomForm(form, player);
 
-    try { form.closeButton(); } catch (e) {}
-
-    let closed;
-    try {
-      closed = await form.show();
-    } catch (e) {
-      msg(player, "§c界面显示失败：" + errText(e));
-      return;
-    }
-
-    if (closed === "UserBusy") { await wait(1); continue; }
+    if (isUserBusy(closed)) { await wait(1); continue; }
     if (!picked) return;
 
-    // 第一次点击：记下选中
     if (!pending) { pending = picked; continue; }
 
-    // 点同一格：取消选中
     if (pending.area === picked.area && pending.idx === picked.idx) {
       pending = null;
       continue;
@@ -478,11 +515,9 @@ async function runStore(player, scope) {
     const a = pending;
     pending = null;
 
-    // 落笔前重新读取。公用在多人同开时尤其重要，
-    // 直接写回旧快照会把别人刚存的覆盖掉。
+    // 落笔前重读，公用在多人同开时避免覆盖别人刚存的
     const fresh = load(player, scope);
 
-    // ---- 同区：储物 ↔ 储物
     if (a.area === "store" && picked.area === "store") {
       const tmp = fresh[a.idx];
       fresh[a.idx] = fresh[picked.idx];
@@ -491,7 +526,6 @@ async function runStore(player, scope) {
       continue;
     }
 
-    // ---- 同区：背包 ↔ 背包
     if (a.area === "inv" && picked.area === "inv") {
       const i1 = getItemSafe(inv, a.idx);
       const i2 = getItemSafe(inv, picked.idx);
@@ -503,7 +537,6 @@ async function runStore(player, scope) {
       continue;
     }
 
-    // ---- 跨区：存入 / 取出
     const storeIdx = a.area === "store" ? a.idx : picked.idx;
     const invIdx = a.area === "inv" ? a.idx : picked.idx;
 
@@ -519,7 +552,6 @@ async function runStore(player, scope) {
       }
     }
 
-    // 先写背包，成功后再写存储；写档失败则回滚背包
     if (!setItemSafe(inv, invIdx, rebuilt)) {
       msg(player, "§c写入背包失败。");
       continue;
@@ -540,6 +572,108 @@ async function runStore(player, scope) {
   }
 }
 
+// ------------------------------------------------------------ 简版界面（兼容降级）
+// 只依赖 ActionFormData，功能完整但交互更朴素：
+//   点储物条目 → 取到背包第一个空位
+//   点背包条目 → 存入储物第一个空位
+
+async function listButtons(player, title, body, buttons) {
+  const form = new ActionFormData().title(title).body(body);
+  for (let i = 0; i < buttons.length; i++) form.button(buttons[i]);
+  let res;
+  try { res = await form.show(player); } catch (e) { return undefined; }
+  if (!res || res.canceled) return undefined;
+  return res.selection;
+}
+
+async function runStoreFallback(player, scope) {
+  const shared = isShared(scope);
+
+  while (true) {
+    const store = load(player, scope);
+    const inv = containerOf(player);
+    if (!inv) {
+      msg(player, "§c读不到背包。");
+      return;
+    }
+    const invSize = Math.min(inv.size, INV_MAX);
+
+    const labels = [];
+    const actions = [];
+
+    for (let i = 0; i < SLOTS; i++) {
+      const o = store[i];
+      if (!o) continue;
+      labels.push("§7[储物 " + (i + 1) + "] §f" + plainName(o.i, o.m) + (o.n > 1 ? " ×" + o.n : ""));
+      actions.push({ kind: "take", idx: i });
+    }
+    for (let i = 0; i < invSize; i++) {
+      const it = getItemSafe(inv, i);
+      if (!it) continue;
+      labels.push("§7[背包 " + (i + 1) + "] §f" + plainName(it.typeId, it.nameTag) + (it.amount > 1 ? " ×" + it.amount : ""));
+      actions.push({ kind: "put", idx: i });
+    }
+
+    labels.push("§c关闭");
+    actions.push({ kind: "close" });
+
+    const body = (shared ? "公用：所有玩家共享一份" : "私有：仅自己可见") +
+      "\n点储物条目取出到背包，点背包条目存入储物。";
+
+    const sel = await listButtons(player, shared ? "公用储物（简版）" : "我的储物（简版）", body, labels);
+    if (sel === undefined) return;
+
+    const act = actions[sel];
+    if (!act || act.kind === "close") return;
+
+    if (act.kind === "take") {
+      const fresh = load(player, scope);
+      const obj = fresh[act.idx];
+      if (!obj) continue;
+      const slot = firstEmptySlot(inv, invSize);
+      if (slot < 0) { msg(player, "§c背包已满。"); continue; }
+      const rebuilt = deserialize(obj);
+      if (!rebuilt) { msg(player, "§c物品无法还原。"); continue; }
+      if (!setItemSafe(inv, slot, rebuilt)) { msg(player, "§c写入背包失败。"); continue; }
+      fresh[act.idx] = null;
+      if (!save(player, scope, fresh)) {
+        setItemSafe(inv, slot, undefined);
+        msg(player, "§c写档失败，已回滚。");
+        continue;
+      }
+      msg(player, "§7已取出 " + baseName(obj.i));
+      continue;
+    }
+
+    if (act.kind === "put") {
+      const it = getItemSafe(inv, act.idx);
+      if (!it) continue;
+      const fresh = load(player, scope);
+      let slot = -1;
+      for (let i = 0; i < SLOTS; i++) {
+        if (!fresh[i]) { slot = i; break; }
+      }
+      if (slot < 0) { msg(player, "§c储物已满。"); continue; }
+      fresh[slot] = serialize(it);
+      if (!save(player, scope, fresh)) { msg(player, "§c写档失败。"); continue; }
+      if (!setItemSafe(inv, act.idx, undefined)) {
+        fresh[slot] = null;
+        save(player, scope, fresh);
+        msg(player, "§c清空背包格失败，已回滚。");
+        continue;
+      }
+      msg(player, "§7已存入 " + baseName(it.typeId));
+      continue;
+    }
+  }
+}
+
+// ------------------------------------------------------------ 入口
+
+async function runStore(player, scope) {
+  return runStoreGrid(player, scope);
+}
+
 // ------------------------------------------------------------ 清空
 
 async function runReset(player) {
@@ -554,19 +688,19 @@ async function runReset(player) {
   );
   if (res === undefined) return;
 
-  const scope = res === 1 ? "pub" : "priv";
+  const scope = res === 1 ? "shared" : "private";
 
-  if (isPub(scope) && !isOperator(player)) {
+  if (isShared(scope) && !isOperator(player)) {
     msg(player, "§c公用储物只有管理员能清空。");
     return;
   }
 
-  const what = isPub(scope) ? "公用储物" : "我的私有储物";
+  const what = isShared(scope) ? "公用储物" : "我的私有储物";
   const ok = save(player, scope, emptyList(SLOTS));
 
   if (ok) {
     msg(player, "§a已清空" + what + "。");
-    if (isPub(scope)) {
+    if (isShared(scope)) {
       try {
         const all = world.getAllPlayers();
         for (let i = 0; i < all.length; i++) {
@@ -583,7 +717,7 @@ async function runReset(player) {
 // ------------------------------------------------------------ 对外接口
 
 export function openStore(player, scope) {
-  const p = runStore(player, isPub(scope) ? "pub" : "priv");
+  const p = runStore(player, isShared(scope) ? "shared" : "private");
   if (p && typeof p.catch === "function") p.catch(function () {});
 }
 

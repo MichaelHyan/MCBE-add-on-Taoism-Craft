@@ -1,3 +1,7 @@
 build.py
 voice.py
 search_string.py
+dist/
+.build_tmp/
+__pycache__/
+*.pyc

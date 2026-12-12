@@ -275,7 +275,9 @@
               "items:sword_qi_t3",
               "items:talisman_ql",
               "fanart:machete",
-              "items:rapid_crossbow"
+              "items:rapid_crossbow",
+              "items:pack_private",
+              "items:pack_public"
             ]
           },
           {
