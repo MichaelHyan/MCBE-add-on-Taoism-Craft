@@ -1,6 +1,6 @@
 // 由 Taoism_R/texts/zh_CN.lang 自动生成，勿手动改。
 // 只取名字第一行，已剥离颜色码；后续 lore 不在表里。
-// 重新生成：python gen_storage_names.py
+// 重新生成：python other/gen_storage_names.py
 export const NAMES = {
   "construction:bowgun": "弩炮",
   "construction:construction_unit_a": "建筑单元-农田",
@@ -266,6 +266,7 @@ export const NAMES = {
   "items:talisman_a": "陈旧护符",
   "items:talisman_e": "缩地符",
   "items:talisman_g": "金光符",
+  "items:talisman_k": "开光符",
   "items:talisman_ql": "封印护符",
   "items:talisman_t": "雷击符",
   "items:tb": "带有【敕令】的残符",

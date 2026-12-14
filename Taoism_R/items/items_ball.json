@@ -1,0 +1,14 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:ball",
+      "category": "Nature"
+    },
+
+    "components": {
+      "minecraft:icon": "ball",
+      "minecraft:render_offsets": "ball"
+    }
+  }
+}

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生成 Taoism_B/scripts/storage_names.js
+gen_storage_names.py —— 生成 Taoism_B/scripts/storage_names.js
 
 为什么需要这个文件
     JS 脚本读不到 .lang 文件。物品栏里的名字由引擎查 lang 显示，
-    但脚本自建的界面（随身储物）只能靠自己带的常量表。
+    但脚本自建的界面（随身储物、附魔编辑器）只能靠自己带的常量表。
     storage_names.js 就是从 zh_CN.lang 抽出来的名字表。
 
 抽取规则
@@ -14,11 +14,15 @@
     3. 剥离 § 颜色码
     4. 键名去掉 item. 前缀与 .name 后缀，得到 typeId
 
+位置
+    本脚本属于 other/ 下的生成工具，
+    产出固定写到模组内容 Taoism_B/scripts/storage_names.js。
+
 用法
-    python gen_storage_names.py
+    python other/gen_storage_names.py
 
 何时需要重跑
-    zh_CN.lang 增删改物品名之后。build_mcaddon.py 打包前会自动调用。
+    zh_CN.lang 增删改物品名之后。
 """
 
 import io
@@ -31,9 +35,10 @@ try:
 except Exception:
     pass
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-LANG = os.path.join(ROOT, "Taoism_R", "texts", "zh_CN.lang")
-OUT = os.path.join(ROOT, "Taoism_B", "scripts", "storage_names.js")
+# other/ 的上一级才是项目根
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LANG = os.path.join(BASE, "Taoism_R", "texts", "zh_CN.lang")
+OUT = os.path.join(BASE, "Taoism_B", "scripts", "storage_names.js")
 
 # § 后面跟一个字符，是 Bedrock 颜色码
 COLOR_RE = re.compile(r"\u00a7.")
@@ -111,7 +116,7 @@ def emit(names):
     lines = []
     lines.append("// 由 Taoism_R/texts/zh_CN.lang 自动生成，勿手动改。")
     lines.append("// 只取名字第一行，已剥离颜色码；后续 lore 不在表里。")
-    lines.append("// 重新生成：python gen_storage_names.py")
+    lines.append("// 重新生成：python other/gen_storage_names.py")
     lines.append("export const NAMES = {")
     for k in sorted(names):
         v = names[k].replace("\\", "\\\\").replace('"', '\\"')
@@ -138,15 +143,15 @@ def main():
     with io.open(OUT, "w", encoding="utf-8", newline="") as f:
         f.write(content.replace("\n", "\r\n"))
 
-    print("[ok] 生成 %s" % os.path.relpath(OUT, ROOT).replace("\\", "/"))
+    print("[ok] 生成 %s" % os.path.relpath(OUT, BASE).replace("\\", "/"))
     print("     条目数: %d" % len(names))
 
     # 关键项自检
-    for k in ["items:pack_private", "items:pack_public", "items:guide", "items:sword_t"]:
+    for k in ["items:pack_private", "items:pack_public", "items:guide", "items:sword_t", "items:talisman_k"]:
         print("     %-24s %s" % (k, names.get(k, "缺失")))
 
     # 未取到名字的物品，提示
-    items_dir = os.path.join(ROOT, "Taoism_B", "items")
+    items_dir = os.path.join(BASE, "Taoism_B", "items")
     if os.path.isdir(items_dir):
         missing = []
         for fn in sorted(os.listdir(items_dir)):

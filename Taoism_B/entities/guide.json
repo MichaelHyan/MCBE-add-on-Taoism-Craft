@@ -783,6 +783,18 @@
           {
             "on_interact": {
               "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "guide_open_dossier"
+            },
+            "use_item": false,
+            "interact_text": "addon.guide.dossier"
+          },
+          {
+            "on_interact": {
+              "filters": {
                 "all_of": [
                   {
                     "test": "has_equipment",
@@ -6235,18 +6247,6 @@
             },
             "use_item": false,
             "interact_text": "addon.get.items"
-          },
-          {
-            "on_interact": {
-              "filters": {
-                "test": "is_family",
-                "subject": "other",
-                "value": "player"
-              },
-              "event": "guide_open_dossier"
-            },
-            "use_item": false,
-            "interact_text": "addon.guide.dossier"
           }
         ]
       },
@@ -6661,6 +6661,12 @@
             "effect @a[r=5] regeneration 9 4 true",
             "playsound crazydiamond @a[r=5]"
           ],
+          "target": "self"
+        }
+      },
+      "guide_open_dossier": {
+        "queue_command": {
+          "command": "scriptevent guide:touch",
           "target": "self"
         }
       },
@@ -8149,12 +8155,6 @@
       "guide_say_items_tower": {
         "queue_command": {
           "command": "say 文昌帝君是主管功名和考试的神仙，也是民间神话中喜欢造访人间的神仙。",
-          "target": "self"
-        }
-      },
-      "guide_open_dossier": {
-        "queue_command": {
-          "command": "scriptevent guide:touch",
           "target": "self"
         }
       }

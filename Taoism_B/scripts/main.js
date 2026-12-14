@@ -25,6 +25,7 @@ import { initOnboarding } from "./onboarding.js";
 // >>> PACK_BEGIN
 import { initPack } from "./pack_main.js";
 // <<< PACK_END
+import { initEnchant } from "./enchant_ui.js";
 
 // 版本标记：/scriptevent guide:ping 的回复会带上它
 const BUILD_TAG = "v13";
@@ -236,5 +237,17 @@ try {
   }
 }
 // <<< PACK_END
+
+// ---------------------------------------------------------------- 附魔编辑器初始化
+// 独立 try/catch：附魔出问题不影响道术档案、引导与储物。
+try {
+  initEnchant();
+} catch (err) {
+  try {
+    console.warn("[附魔编辑器] 初始化失败：" + err);
+  } catch (e) {
+    // 忽略
+  }
+}
 
 console.warn("[道术档案] 脚本已加载 " + BUILD_TAG);

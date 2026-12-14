@@ -736,6 +736,9 @@
     },
     "pack_public": {
       "textures": "textures/items/pack_public.png"
+    },
+    "talisman_k": {
+      "textures": "textures/items/talisman_k.png"
     }
   }
 }

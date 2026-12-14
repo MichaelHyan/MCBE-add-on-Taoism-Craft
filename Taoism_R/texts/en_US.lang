@@ -12,6 +12,7 @@ item.items:talisman_t.name=Talisman Of Thunder\n§o§7level limit:15\n§r§bsumm
 item.items:talisman=normal Talisman\n§r§bturn undead?§r
 item.items:talisman_g.name=Talisman Of Resurrection\n§o§7level limit:25\n§r§bresurrection?§r
 item.items:talisman_e.name=Talisman Of Shrinking the Earth\n§o§7level limit:20\n§r§bteleport through places§r
+item.items:talisman_k.name=Talisman of Consecration\n§o§7Enchantment Editor\n§r§bTrade experience levels to consecrate your gear§r
 item.items:sword_t=Tao Mu Sword\n§o§7level limit:15\n§r§bfor the beginners§r
 item.items:sword_tg=giant Tao Mu Sword\n§o§7level limit:15\n§r§b“anything works for me”§r
 item.items:sword_ts=holy Tao Mu Sword\n§o§7level limit:10\n§r§bholy water with Tao Mu sword§r

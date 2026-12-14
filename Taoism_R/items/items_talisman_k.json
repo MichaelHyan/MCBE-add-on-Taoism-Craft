@@ -1,0 +1,14 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:talisman_k",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "talisman_k",
+      "minecraft:hover_text_color": "light_purple",
+      "minecraft:render_offsets": "talisman_k"
+    }
+  }
+}

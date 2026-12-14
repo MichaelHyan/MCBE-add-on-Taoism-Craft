@@ -12,6 +12,7 @@ item.items:talisman_t.name=雷击符\n§o§7等级限制:15\n§r§b召唤天雷�
 item.items:talisman=普通的符箓\n§r§b似乎对亡灵生物很有效?§r
 item.items:talisman_g.name=金光符\n§o§7等级限制:25\n§r§b起死回生般的力量§r
 item.items:talisman_e.name=缩地符\n§o§7等级限制:20\n§r§b缩地成寸,日行千里§r
+item.items:talisman_k.name=开光符\n§o§7等级限制:无\n§r§b附魔编辑器§r
 item.items:sword_t=桃木剑\n§o§7等级限制:15\n§r§b初学者的首选§r
 item.items:sword_tg=大型桃木剑\n§o§7等级限制:15\n§r§b“我随便就行”§r
 item.items:sword_ts=神圣桃木剑\n§o§7等级限制:10\n§r§b“中西结合”§r
