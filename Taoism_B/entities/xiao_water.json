@@ -36,6 +36,9 @@
           "can_swim": false,
           "can_walk": true
         }
+      },
+      "despawn": {
+        "minecraft:instant_despawn": {}
       }
     },
     "components": {
@@ -195,6 +198,13 @@
         "remove": {
           "component_groups": [
             "hunter_mode"
+          ]
+        }
+      },
+      "despawn": {
+        "add": {
+          "component_groups": [
+            "despawn"
           ]
         }
       }

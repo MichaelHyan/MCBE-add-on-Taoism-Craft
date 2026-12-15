@@ -22,9 +22,12 @@
     "component_groups": {
       "hide": {
         "minecraft:transformation": {
-          "into": "entity:shandu_hide",
+          "into": "entity:xiao_mount_hide",
           "delay": 10
         }
+      },
+      "despawn": {
+        "minecraft:instant_despawn": {}
       }
     },
     "components": {
@@ -162,6 +165,13 @@
         "add": {
           "component_groups": [
             "hide"
+          ]
+        }
+      },
+      "despawn": {
+        "add": {
+          "component_groups": [
+            "despawn"
           ]
         }
       }

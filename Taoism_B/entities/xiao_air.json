@@ -58,6 +58,9 @@
             "event": "xiao_air:resume_fly"
           }
         }
+      },
+      "despawn": {
+        "minecraft:instant_despawn": {}
       }
     },
     "components": {
@@ -188,6 +191,13 @@
         "add": {
           "component_groups": [
             "xiao_air:airborne"
+          ]
+        }
+      },
+      "despawn": {
+        "add": {
+          "component_groups": [
+            "despawn"
           ]
         }
       }
