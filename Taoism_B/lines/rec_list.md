@@ -1,6 +1,6 @@
 items:cinnabar_crystal 1
 items:spirit 1
-rotten_meat 2
+rotten_flesh 2
 cobblestone 2
 flint 5
 coal 20
@@ -43,6 +43,7 @@ tropical_fish 10
 salmon 5
 cod 5
 bone 3
+bone_meal 1
 chicken 3
 beef 5
 porkchop 5

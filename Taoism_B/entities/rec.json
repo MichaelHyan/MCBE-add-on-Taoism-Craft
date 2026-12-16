@@ -38,7 +38,7 @@
           "target": "self"
         }
       },
-      "rec_add_minecraft_rotten_meat": {
+      "rec_add_minecraft_rotten_flesh": {
         "queue_command": {
           "command": [
             "scoreboard players add @p rec_point 2",
@@ -420,6 +420,15 @@
         "queue_command": {
           "command": [
             "scoreboard players add @p rec_point 3",
+            "particle minecraft:totem_particle ~ ~1 ~"
+          ],
+          "target": "self"
+        }
+      },
+      "rec_add_minecraft_bone_meal": {
+        "queue_command": {
+          "command": [
+            "scoreboard players add @p rec_point 1",
             "particle minecraft:totem_particle ~ ~1 ~"
           ],
           "target": "self"
@@ -1168,7 +1177,7 @@
                     "test": "has_equipment",
                     "subject": "other",
                     "domain": "hand",
-                    "value": "minecraft:rotten_meat"
+                    "value": "minecraft:rotten_flesh"
                   },
                   {
                     "test": "is_family",
@@ -1177,7 +1186,7 @@
                   }
                 ]
               },
-              "event": "rec_add_minecraft_rotten_meat"
+              "event": "rec_add_minecraft_rotten_flesh"
             },
             "use_item": true,
             "interact_text": "addon.get.items"
@@ -2102,6 +2111,28 @@
                 ]
               },
               "event": "rec_add_minecraft_bone"
+            },
+            "use_item": true,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "minecraft:bone_meal"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "rec_add_minecraft_bone_meal"
             },
             "use_item": true,
             "interact_text": "addon.get.items"
