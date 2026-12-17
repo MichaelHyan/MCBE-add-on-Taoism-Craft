@@ -246,3 +246,6 @@ items:ink_line-墨斗在木工中用于画直线，所以有刚正的意味，�
 items:glutinous_rice_cake-长得和年糕好像，但是好精致。
 items:inkstone-文房四宝：宣笔、徽墨、宣纸、歙砚。
 items:tower-文昌帝君是主管功名和考试的神仙，也是民间神话中喜欢造访人间的神仙。
+items:pack_private-使用脚本驱动的背包工具，可以存储自己的物品。
+items:pack_public-使用脚本驱动的背包工具，可以在公共存储区存储物品。
+items:map_taoism-使用脚本驱动的地图工具，可以记录和传送指定位置。

@@ -24,6 +24,16 @@
           "weight": 1
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "items:talisman_k",
+          "weight": 1
+        }
+      ]
     }
   ]
 }

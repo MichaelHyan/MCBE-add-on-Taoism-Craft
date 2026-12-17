@@ -6,7 +6,7 @@
 				"base_jeta":{
 					"transitions":[
 						{"protection_guide":"variable.attack_time && query.scoreboard('swordatkcd') >= 0"},
-                        {"protection_mob":"query.day == 7"}
+                        {"protection_mob":"query.day <= 7 && query.player_level <= 15"}
 					]
 				},
 				"protection_guide": {

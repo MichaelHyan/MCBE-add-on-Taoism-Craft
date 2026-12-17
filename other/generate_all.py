@@ -10,6 +10,7 @@ generate_all.py —— 统一生成入口，一次跑完全部生成脚本
     4. gen_rec_interact.py      Taoism_B/lines/rec_list.md -> Taoism_B/entities/rec.json
     5. gen_welcome_book.py      templet.mcstructure -> wb_book.json + welcome_book.mcstructure
     6. gen_storage_names.py     Taoism_R/texts/zh_CN.lang -> Taoism_B/scripts/storage_names.js
+    7. gen_pack_icon.py         manifest 版本 -> Taoism_B / Taoism_R 的 pack_icon.png
 
 为什么按这个顺序
     gen_guide_data.py 默认数据源是 gen_readme_texture.py 的产出，
@@ -44,6 +45,7 @@ STEPS = [
     ("gen_rec_interact.py", "生成 rec.json 交互项与加分事件"),
     ("gen_welcome_book.py", "生成欢迎书 loot 表与结构"),
     ("gen_storage_names.py", "从语言文件生成 storage_names.js"),
+    ("gen_pack_icon.py", "读 manifest 版本生成两个包的 pack_icon.png"),
 ]
 
 

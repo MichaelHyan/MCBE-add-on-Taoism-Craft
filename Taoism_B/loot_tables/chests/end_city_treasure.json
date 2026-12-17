@@ -372,20 +372,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "item",
-          "name": "items:talisman_k",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 1
-              }
-            }
-          ]
         }
       ]
     }

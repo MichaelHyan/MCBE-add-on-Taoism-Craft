@@ -6247,6 +6247,72 @@
             },
             "use_item": false,
             "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:pack_private"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_pack_private"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:pack_public"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_pack_public"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:map_taoism"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "guide_say_items_map_taoism"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
           }
         ]
       },
@@ -8155,6 +8221,24 @@
       "guide_say_items_tower": {
         "queue_command": {
           "command": "say 文昌帝君是主管功名和考试的神仙，也是民间神话中喜欢造访人间的神仙。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_pack_private": {
+        "queue_command": {
+          "command": "say 使用脚本驱动的背包工具，可以存储自己的物品。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_pack_public": {
+        "queue_command": {
+          "command": "say 使用脚本驱动的背包工具，可以在公共存储区存储物品。",
+          "target": "self"
+        }
+      },
+      "guide_say_items_map_taoism": {
+        "queue_command": {
+          "command": "say 使用脚本驱动的地图工具，可以记录和传送指定位置。",
           "target": "self"
         }
       }
