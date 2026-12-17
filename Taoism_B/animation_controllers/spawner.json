@@ -6,7 +6,7 @@
 				"base_jeta":{
 					"transitions":[
 						{"spw_a":"query.moon_phase != 0 && query.moon_phase != 4"},
-						{"spw_b":"query.life_time == 10 && query.moon_phase == 0 || query.moon_phase == 4"}
+						{"spw_b":"query.life_time == 10 && query.moon_phase == 0"}
 					]
 				},
 				"spw_a": {

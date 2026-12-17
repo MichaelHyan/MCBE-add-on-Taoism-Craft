@@ -19,11 +19,6 @@
     "component_groups": {
       "despawn": {
         "minecraft:instant_despawn": {}
-      },
-      "no_monster": {
-        "minecraft:transformation": {
-          "into": "entity:zombie_turned"
-        }
       }
     },
     "components": {
@@ -193,31 +188,6 @@
       "minecraft:follow_range": {
         "value": 300
       },
-      "minecraft:interact": [
-        {
-          "on_interact": {
-            "filters": {
-              "all_of": [
-                {
-                  "test": "is_family",
-                  "subject": "other",
-                  "value": "player"
-                },
-                {
-                  "test": "has_equipment",
-                  "subject": "other",
-                  "domain": "hand",
-                  "value": "items:seal_e"
-                }
-              ]
-            },
-            "event": "remove_monster",
-            "target": "self"
-          },
-          "use_item": false,
-          "interact_text": "addon.get.items"
-        }
-      ],
       "minecraft:on_death": {
         "event": "reward_by_kill",
         "target": "self"
@@ -228,13 +198,6 @@
         "add": {
           "component_groups": [
             "despawn"
-          ]
-        }
-      },
-      "remove_monster": {
-        "add": {
-          "component_groups": [
-            "no_monster"
           ]
         }
       },

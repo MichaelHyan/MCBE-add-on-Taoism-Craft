@@ -1,0 +1,35 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.hanba.action": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"blend_transition": 0.2,
+					"animations": [
+						{ "idle": "1.0 - math.clamp(query.modified_move_speed * 3.0, 0.0, 1.0)" },
+						{ "move": "math.clamp(query.modified_move_speed * 3.0, 0.0, 1.0)" }
+					],
+					"transitions": [
+						{ "hurt": "query.hurt_time > 0.0" },
+						{ "attack": "variable.attack_time > 0.0" }
+					]
+				},
+				"hurt": {
+					"blend_transition": 0.1,
+					"animations": [ "hurt" ],
+					"transitions": [
+						{ "default": "query.hurt_time <= 0.0" }
+					]
+				},
+				"attack": {
+					"blend_transition": 0.1,
+					"animations": [ "attack" ],
+					"transitions": [
+						{ "default": "query.all_animations_finished" }
+					]
+				}
+			}
+		}
+	}
+}
