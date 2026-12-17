@@ -26,6 +26,7 @@ import { initOnboarding } from "./onboarding.js";
 import { initPack } from "./pack_main.js";
 // <<< PACK_END
 import { initEnchant } from "./enchant_ui.js";
+import { initMap } from "./map_main.js";
 
 // 版本标记：/scriptevent guide:ping 的回复会带上它
 const BUILD_TAG = "v13";
@@ -245,6 +246,18 @@ try {
 } catch (err) {
   try {
     console.warn("[附魔编辑器] 初始化失败：" + err);
+  } catch (e) {
+    // 忽略
+  }
+}
+
+// ---------------------------------------------------------------- 道术舆图初始化
+// 独立 try/catch：地图出问题不影响其他功能。
+try {
+  initMap();
+} catch (err) {
+  try {
+    console.warn("[道术舆图] 初始化失败：" + err);
   } catch (e) {
     // 忽略
   }

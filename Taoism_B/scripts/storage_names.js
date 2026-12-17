@@ -170,6 +170,7 @@ export const NAMES = {
   "items:longsword_wood": "木重剑",
   "items:lottery": "签筒",
   "items:lotus": "清净莲花",
+  "items:map_taoism": "活点地图",
   "items:mirror_a": "铜镜",
   "items:mirror_b": "铜镜【法】",
   "items:mirror_c": "凸八卦镜",
