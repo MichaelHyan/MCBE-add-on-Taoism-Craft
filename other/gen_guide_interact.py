@@ -47,6 +47,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT_MD = os.path.join(BASE_DIR, 'Taoism_B', 'lines', 'guide_interact.md')
 DEFAULT_JSON = os.path.join(BASE_DIR, 'Taoism_B', 'entities', 'guide.json')
+DEFAULT_JS = os.path.join(BASE_DIR, 'Taoism_B', 'scripts', 'guide_say_ids.js')
 
 EVENT_PREFIX = 'guide_say_'
 INTERACT_TEXT = 'addon.get.items'
@@ -179,6 +180,45 @@ def make_event(text):
     return {"queue_command": {"command": "say " + text, "target": "self"}}
 
 
+def _has_hand_filter(entry):
+    """判断交互项是否带 has_equipment(hand) 过滤。"""
+    if not isinstance(entry, dict):
+        return False
+    filters = (entry.get("on_interact") or {}).get("filters")
+    if not isinstance(filters, dict):
+        return False
+    if filters.get("test") == "has_equipment":
+        return True
+    for key in ("all_of", "any_of"):
+        conds = filters.get(key)
+        if isinstance(conds, list):
+            for c in conds:
+                if isinstance(c, dict) and c.get("test") == "has_equipment":
+                    return True
+    return False
+
+
+def move_fallbacks_to_end(interact):
+    """把无物品过滤的兜底项挪到最末尾（前者优先匹配，兜底必须排在最后）。"""
+    fallback = [e for e in interact if not _has_hand_filter(e)]
+    normal = [e for e in interact if _has_hand_filter(e)]
+    return normal + fallback
+
+
+def write_say_ids(path, item_ids):
+    """写出「有专属 say 台词」的物品名单，供 scripts/main.js 做界面过滤。"""
+    lines = []
+    lines.append("// 由 other/gen_guide_interact.py 自动生成，请勿手动修改。")
+    lines.append("// 数据源：Taoism_B/lines/guide_interact.md")
+    lines.append("// 名单内的物品已有专属 say 台词，交互时不弹出道术档案界面。")
+    lines.append("export const GUIDE_SAY_IDS = new Set([")
+    for item_id in item_ids:
+        lines.append("  %s," % json.dumps(item_id, ensure_ascii=False))
+    lines.append("]);")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def unique_event_name(events, base):
     name, i = base, 2
     while name in events:
@@ -298,6 +338,8 @@ def main(argv=None):
                     help='交互文本源文件 (默认: %(default)s)')
     ap.add_argument('--json', dest='json_path', default=DEFAULT_JSON,
                     help='目标实体文件 (默认: %(default)s)')
+    ap.add_argument('--js', dest='js_path', default=DEFAULT_JS,
+                    help='say 名单 JS (默认: %(default)s)')
     ap.add_argument('--dry-run', action='store_true',
                     help='只统计与预览，不写入文件')
     ap.add_argument('--backup', action='store_true',
@@ -367,6 +409,7 @@ def main(argv=None):
     occupied = collect_hand_values(interact)
     shadowed = []
     created = 0
+    created_ids = []
 
     for item_id, text, lineno in records:
         # 原有交互首匹配生效，被遮挡的物品即使生成也不会触发
@@ -383,11 +426,13 @@ def main(argv=None):
         event_name = unique_event_name(events, base)
         events[event_name] = make_event(clean_text(text))
         interact.append(make_interact(item_id, event_name))
+        created_ids.append(item_id)
         created += 1
 
     if not interact:
         components.pop('minecraft:interact', None)
     else:
+        interact = move_fallbacks_to_end(interact)
         # 1.16+ / 1.26.0 结构：{ "interactions": [...] }
         components['minecraft:interact'] = {'interactions': interact}
 
@@ -420,6 +465,10 @@ def main(argv=None):
 
     save_json(args.json_path, data, backup=args.backup)
     print('[OK] 已写入: %s' % args.json_path)
+
+    if created_ids:
+        write_say_ids(args.js_path, created_ids)
+        print('[OK] 已写入名单: %s' % args.js_path)
     return 0
 
 

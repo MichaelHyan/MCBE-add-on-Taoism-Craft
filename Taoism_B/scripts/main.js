@@ -1,7 +1,7 @@
 // 道术 Taoism Craft · 脚本入口
 //
 // 事件 id：
-//   guide:touch        实体交互触发，会二次校验主手为空
+//   guide:touch        实体交互触发，名单内物品只出字幕、不弹界面
 //   guide:open         手动命令入口，不校验主手，便于调试
 //   guide:ping         确认脚本在线
 //
@@ -21,6 +21,7 @@
 //   server-ui 2.4.0 才有 CustomForm + multiButtonRow。
 import { world, system } from "@minecraft/server";
 import { openGuide } from "./guide_ui.js";
+import { GUIDE_SAY_IDS } from "./guide_say_ids.js";
 import { initOnboarding } from "./onboarding.js";
 // >>> PACK_BEGIN
 import { initPack } from "./pack_main.js";
@@ -75,6 +76,19 @@ function isEmptyHand(player) {
     return eq.getEquipment("Mainhand") === undefined;
   } catch (err) {
     return true;
+  }
+}
+
+// 名单内的物品已有专属 say 台词，交互时不再弹出道术档案界面
+function isSayOnlyItem(player) {
+  try {
+    const eq = player.getComponent("minecraft:equippable");
+    if (!eq) return false;
+    const item = eq.getEquipment("Mainhand");
+    if (!item) return false;
+    return GUIDE_SAY_IDS.has(item.typeId);
+  } catch (err) {
+    return false;
   }
 }
 
@@ -172,9 +186,8 @@ try {
       return;
     }
 
-    // 交互触发时再核一次主手；读不到装备组件时放行
-    if (ev.id === "guide:touch" && !isEmptyHand(player)) {
-      diag("已收到 guide:touch，但主手不为空，已忽略。");
+    // 名单内物品已有专属 say 台词，交互时只出字幕、不弹档案界面
+    if (ev.id === "guide:touch" && isSayOnlyItem(player)) {
       return;
     }
 
@@ -183,24 +196,6 @@ try {
   });
 } catch (err) {
   // 本版本若不支持 scriptEventReceive，仅影响命令入口
-}
-
-// ---------------------------------------------------------------- 兜底交互入口
-// 实体 event 已直接执行命令，这里是脚本事件失效时的备份。
-// 该事件自带 ev.player，不依赖来源解析，是最可靠的入口。
-try {
-  world.afterEvents.playerInteractWithEntity.subscribe(function (ev) {
-    const player = ev.player;
-    const target = ev.target;
-    if (!player || !target) return;
-    if (!GUIDE_IDS.has(target.typeId)) return;
-    if (!isEmptyHand(player)) return;
-
-    if (inCooldown(player.id)) return;
-    push(player);
-  });
-} catch (err) {
-  // 忽略
 }
 
 // ---------------------------------------------------------------- 清理

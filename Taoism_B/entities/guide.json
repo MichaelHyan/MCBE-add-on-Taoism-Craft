@@ -612,7 +612,7 @@
                     "test": "has_equipment",
                     "subject": "other",
                     "domain": "hand",
-                    "value": "items:longsword_wooden"
+                    "value": "items:longsword_wood"
                   },
                   {
                     "test": "is_family",
@@ -779,18 +779,6 @@
             },
             "use_item": false,
             "interact_text": "addon.get.items"
-          },
-          {
-            "on_interact": {
-              "filters": {
-                "test": "is_family",
-                "subject": "other",
-                "value": "player"
-              },
-              "event": "guide_open_dossier"
-            },
-            "use_item": false,
-            "interact_text": "addon.guide.dossier"
           },
           {
             "on_interact": {
@@ -3968,7 +3956,7 @@
                     "test": "has_equipment",
                     "subject": "other",
                     "domain": "hand",
-                    "value": "items:hurb"
+                    "value": "items:herb"
                   },
                   {
                     "test": "is_family",
@@ -3977,7 +3965,7 @@
                   }
                 ]
               },
-              "event": "guide_say_items_hurb"
+              "event": "guide_say_items_herb"
             },
             "use_item": false,
             "interact_text": "addon.get.items"
@@ -6313,6 +6301,18 @@
             },
             "use_item": false,
             "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "guide_open_dossier"
+            },
+            "use_item": false,
+            "interact_text": "addon.guide.dossier"
           }
         ]
       },
@@ -7600,7 +7600,7 @@
           "target": "self"
         }
       },
-      "guide_say_items_hurb": {
+      "guide_say_items_herb": {
         "queue_command": {
           "command": "say 虽然是常见的药草，但是可以治病，也可以解尸毒。",
           "target": "self"

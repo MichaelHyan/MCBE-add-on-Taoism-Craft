@@ -142,7 +142,7 @@ minecraft:totem-能够颠倒生死的东西，原来真的存在啊。你说，�
 minecraft:ender_eye-这个看起来有点吓人。我好像在谁那里看到过这种东西，一个圆形的徽章，中间看起来有点像末影之眼？
 items:partner-欸，我见过这个东西！它是做什么用的呢？
 items:glutinous_rice-洒在地上就能阻止邪祟，我那时候好像主要是做饭用的。
-items:hurb-虽然是常见的药草，但是可以治病，也可以解尸毒。
+items:herb-虽然是常见的药草，但是可以治病，也可以解尸毒。
 items:ball-不知道为什么刚才肩膀抽了一下。
 minecraft:end_rod-你要做什么？讨厌！
 minecraft:bone_meal-我老家那里好像有两个人为了这个吵起来了，附近的卡车司机还帮忙劝架。

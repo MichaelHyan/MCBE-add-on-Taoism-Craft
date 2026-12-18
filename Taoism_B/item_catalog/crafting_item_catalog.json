@@ -86,7 +86,8 @@
               "items:seal_e",
               "items:shield_q",
               "items:fbusket",
-              "items:lotus"
+              "items:lotus",
+              "fanart:machete"
             ]
           },
           {
@@ -275,7 +276,6 @@
               "items:sword_qi_t2",
               "items:sword_qi_t3",
               "items:talisman_ql",
-              "fanart:machete",
               "items:rapid_crossbow",
               "items:pack_private",
               "items:pack_public",
