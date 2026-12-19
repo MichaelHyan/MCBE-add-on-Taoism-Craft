@@ -9,6 +9,7 @@
 //   道术档案（guide_ui.js）—— 本文件直接注册交互
 //   引导发放（onboarding.js）—— 由 initOnboarding() 显式初始化
 //   随身储物（pack_main.js）—— 由 initPack() 显式初始化
+//   回收装置（rec_main.js）—— 由 initRec() 显式初始化
 //
 // 构建期开关（非运行期）：
 //   PACK_BEGIN ~ PACK_END 之间的内容为「整合版专用」。
@@ -28,6 +29,7 @@ import { initPack } from "./pack_main.js";
 // <<< PACK_END
 import { initEnchant } from "./enchant_ui.js";
 import { initMap } from "./map_main.js";
+import { initRec } from "./rec_main.js";
 
 // 版本标记：/scriptevent guide:ping 的回复会带上它
 const BUILD_TAG = "v13";
@@ -253,6 +255,18 @@ try {
 } catch (err) {
   try {
     console.warn("[道术舆图] 初始化失败：" + err);
+  } catch (e) {
+    // 忽略
+  }
+}
+
+// ---------------------------------------------------------------- 回收装置初始化
+// 独立 try/catch：回收装置出问题不影响其他功能。
+try {
+  initRec();
+} catch (err) {
+  try {
+    console.warn("[回收装置] 初始化失败：" + err);
   } catch (e) {
     // 忽略
   }

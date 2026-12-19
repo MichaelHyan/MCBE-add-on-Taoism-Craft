@@ -80,6 +80,20 @@ def parse(text):
         key, value = s.split("=", 1)
         key = key.strip()
 
+        # item.spawn_egg.entity.<实体id>.name -> <实体id>_spawn_egg
+        # 自定义实体键带命名空间：item.spawn_egg.entity.entity:goose.name
+        # 原版实体键不带：item.spawn_egg.entity.zombie.name
+        m = re.match(r"^item\.spawn_egg\.entity\.(.+)\.name$", key)
+        if m:
+            raw_id = m.group(1)
+            if ":" not in raw_id:
+                raw_id = "minecraft:" + raw_id
+            type_id = raw_id + "_spawn_egg"
+            name = clean(value)
+            if name:
+                names[type_id] = name
+            continue
+
         # item.items:xxx.name -> items:xxx
         m = re.match(r"^item\.([^.]+(?::[^.]+)?)\.name$", key)
         if m:
