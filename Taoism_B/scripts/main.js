@@ -10,6 +10,7 @@
 //   引导发放（onboarding.js）—— 由 initOnboarding() 显式初始化
 //   随身储物（pack_main.js）—— 由 initPack() 显式初始化
 //   回收装置（rec_main.js）—— 由 initRec() 显式初始化
+//   元气弹（spb_main.js）—— 由 initSpb() 显式初始化
 //
 // 构建期开关（非运行期）：
 //   PACK_BEGIN ~ PACK_END 之间的内容为「整合版专用」。
@@ -30,6 +31,7 @@ import { initPack } from "./pack_main.js";
 import { initEnchant } from "./enchant_ui.js";
 import { initMap } from "./map_main.js";
 import { initRec } from "./rec_main.js";
+import { initSpb } from "./spb_main.js";
 
 // 版本标记：/scriptevent guide:ping 的回复会带上它
 const BUILD_TAG = "v13";
@@ -267,6 +269,18 @@ try {
 } catch (err) {
   try {
     console.warn("[回收装置] 初始化失败：" + err);
+  } catch (e) {
+    // 忽略
+  }
+}
+
+// ---------------------------------------------------------------- 元气弹初始化
+// 独立 try/catch：气弹出问题不影响其他功能。
+try {
+  initSpb();
+} catch (err) {
+  try {
+    console.warn("[气弹] 初始化失败：" + err);
   } catch (e) {
     // 忽略
   }

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "entity:spb_eff_metal",
+      "materials": { "default": "entity_alphablend" },
+      "textures": { "default": "textures/entity/spb_eff_metal" },
+      "geometry": { "default": "geometry.spb_eff_metal" },
+      "animations": {
+        "burst": "animation.spb_eff_metal.burst"
+      },
+      "scripts": {
+        "animate": ["burst"]
+      },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}

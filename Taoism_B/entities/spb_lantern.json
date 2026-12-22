@@ -71,23 +71,10 @@
         "height": 1.8,
         "width": 0.4
       },
+      "minecraft:fire_immune": {},
       "minecraft:health": {
-        "max": 4,
-        "value": 4
-      },
-      "minecraft:hurt_on_condition": {
-        "damage_conditions": [
-          {
-            "cause": "lava",
-            "damage_per_tick": 4,
-            "filters": {
-              "operator": "==",
-              "test": "in_lava",
-              "subject": "self",
-              "value": true
-            }
-          }
-        ]
+        "max": 20,
+        "value": 20
       },
       "minecraft:nameable": {},
       "minecraft:navigation.walk": {

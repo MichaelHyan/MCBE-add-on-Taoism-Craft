@@ -1,0 +1,18 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "entity:spb_eff_earth",
+      "materials": { "default": "entity_alphablend" },
+      "textures": { "default": "textures/entity/spb_eff_earth" },
+      "geometry": { "default": "geometry.spb_eff_earth" },
+      "animations": {
+        "grow": "animation.spb_eff_earth.grow"
+      },
+      "scripts": {
+        "animate": ["grow"]
+      },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}
