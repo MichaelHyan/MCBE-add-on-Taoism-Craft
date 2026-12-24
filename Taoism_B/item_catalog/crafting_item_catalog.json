@@ -87,6 +87,7 @@
               "items:shield_q",
               "items:fbusket",
               "items:lotus",
+              "items:tower",
               "fanart:machete"
             ]
           },
@@ -108,7 +109,14 @@
               "items:sebookb",
               "items:sebookc",
               "items:sebookd",
-              "items:sebooke"
+              "items:sebooke",
+              "items:sebookf",
+              "items:sebookg",
+              "items:sebookh",
+              "items:sebooki",
+              "items:sebookj",
+              "items:sebookk",
+              "items:sebookl"
             ]
           },
           {
@@ -129,7 +137,11 @@
               "items:leggings_c",
               "items:boots_a",
               "items:boots_b",
-              "items:boots_c"
+              "items:boots_c",
+              "items:costume_helmet",
+              "items:costume_chestplate",
+              "items:costume_leggings",
+              "items:costume_boots"
             ]
           },
           {
@@ -160,7 +172,12 @@
               "items:fball",
               "items:partner",
               "items:totem_f",
-              "items:lottery"
+              "items:lottery",
+              "items:brocade",
+              "items:whip",
+              "items:ink_line",
+              "items:nian_spawn",
+              "items:firecracker"
             ]
           },
           {
@@ -178,7 +195,8 @@
               "items:stoolc",
               "items:bike",
               "items:burner",
-              "items:burnera"
+              "items:burnera",
+              "items:inkstone"
             ]
           },
           {
@@ -231,7 +249,11 @@
               "ny:pigskin",
               "ny:pigoil",
               "ny:nutfilling",
-              "ny:beanfilling"
+              "ny:beanfilling",
+              "items:wine",
+              "items:fermented_fish",
+              "items:cured_pork",
+              "items:glutinous_rice_cake"
             ]
           },
           {

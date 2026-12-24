@@ -1,0 +1,74 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.reb_inkline": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"reb_inkline_a": "query.life_time == 1"
+						},
+						{
+							"reb_inkline_b": "query.life_time == 4"
+						},
+						{
+							"reb_inkline_c": "query.life_time == 9"
+						},
+						{
+							"reb_inkline_d": "query.life_time == 13"
+						},
+						{
+							"reb_inkline_end": "query.life_time >= 21"
+						}
+					]
+				},
+				"reb_inkline_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 古法营造的墨斗，"
+					]
+				},
+				"reb_inkline_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 当年七曲山修道观、建殿宇，全靠这东西弹线取直，差一厘都不行。"
+					]
+				},
+				"reb_inkline_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 老祖宗传下的营造规矩，都在这根墨线里头。"
+					]
+				},
+				"reb_inkline_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 往后你修丹炉、搭法坛、布阵法，离了它可不成。"
+					]
+				},
+				"reb_inkline_end": {
+					"transitions": [],
+					"on_entry": [
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

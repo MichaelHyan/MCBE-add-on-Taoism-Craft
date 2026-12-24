@@ -1,0 +1,87 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.reb_fish": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"reb_fish_a": "query.life_time == 1"
+						},
+						{
+							"reb_fish_b": "query.life_time == 4"
+						},
+						{
+							"reb_fish_c": "query.life_time == 8"
+						},
+						{
+							"reb_fish_d": "query.life_time == 12"
+						},
+						{
+							"reb_fish_e": "query.life_time == 16"
+						},
+						{
+							"reb_fish_end": "query.life_time >= 24"
+						}
+					]
+				},
+				"reb_fish_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 这是古法鱼鲊啊。"
+					]
+				},
+				"reb_fish_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 当年我入山采药，一走就是半个多月，"
+					]
+				},
+				"reb_fish_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 怀里揣的全是这腌鱼，就着干粮能顶一路饥寒。"
+					]
+				},
+				"reb_fish_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 本以为到了这地界，再也吃不上这口家乡味，"
+					]
+				},
+				"reb_fish_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 亏得村里人还能琢磨出这老手艺。"
+					]
+				},
+				"reb_fish_end": {
+					"transitions": [],
+					"on_entry": [
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

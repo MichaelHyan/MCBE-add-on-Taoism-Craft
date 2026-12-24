@@ -1,0 +1,74 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.reb_inkstone": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"reb_inkstone_a": "query.life_time == 1"
+						},
+						{
+							"reb_inkstone_b": "query.life_time == 5"
+						},
+						{
+							"reb_inkstone_c": "query.life_time == 10"
+						},
+						{
+							"reb_inkstone_d": "query.life_time == 14"
+						},
+						{
+							"reb_inkstone_end": "query.life_time >= 22"
+						}
+					]
+				},
+				"reb_inkstone_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 端石砚？这石匠的手艺倒是不俗。"
+					]
+				},
+				"reb_inkstone_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 早年读书习字、抄录医方，全靠这么一方砚台陪我熬灯。"
+					]
+				},
+				"reb_inkstone_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我掌人间的文运禄籍，说到底也离不得笔墨纸砚。"
+					]
+				},
+				"reb_inkstone_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 你收到起，往后画符抄方、修书立典，都用得上。"
+					]
+				},
+				"reb_inkstone_end": {
+					"transitions": [],
+					"on_entry": [
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

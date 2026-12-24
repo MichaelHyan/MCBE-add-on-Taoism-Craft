@@ -137,6 +137,8 @@
           "command": [
             "recipe @a items:glutinous_rice_cake",
             "scoreboard objectives add zhang dummy",
+            "scoreboard objectives add zhanginit dummy",
+            "scoreboard players set @a zhanginit 1",
             "scoreboard players set @a zhang 0",
             "function addon"
           ],

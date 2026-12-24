@@ -1,0 +1,87 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.reb_brocade": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"reb_brocade_a": "query.life_time == 1"
+						},
+						{
+							"reb_brocade_b": "query.life_time == 5"
+						},
+						{
+							"reb_brocade_c": "query.life_time == 9"
+						},
+						{
+							"reb_brocade_d": "query.life_time == 12"
+						},
+						{
+							"reb_brocade_e": "query.life_time == 16"
+						},
+						{
+							"reb_brocade_end": "query.life_time >= 22"
+						}
+					]
+				},
+				"reb_brocade_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 这素绫的织法……竟是晋时的旧工。"
+					]
+				},
+				"reb_brocade_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 当年我攒了大半年的诊金，才裁了这么一件长衫，"
+					]
+				},
+				"reb_brocade_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 进山挡棘、入堂见客都穿它。"
+					]
+				},
+				"reb_brocade_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 如今穿惯短打采药行医了，再看这料子，"
+					]
+				},
+				"reb_brocade_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 倒想起当年读书时的光景。"
+					]
+				},
+				"reb_brocade_end": {
+					"transitions": [],
+					"on_entry": [
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

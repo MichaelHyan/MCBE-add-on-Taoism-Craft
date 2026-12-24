@@ -1,0 +1,74 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.reb_pork": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"reb_pork_a": "query.life_time == 1"
+						},
+						{
+							"reb_pork_b": "query.life_time == 5"
+						},
+						{
+							"reb_pork_c": "query.life_time == 10"
+						},
+						{
+							"reb_pork_d": "query.life_time == 14"
+						},
+						{
+							"reb_pork_end": "query.life_time >= 22"
+						}
+					]
+				},
+				"reb_pork_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 柏枝熏的腊肉，正是蜀地的做法。"
+					]
+				},
+				"reb_pork_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 当年观里冬月熏上半扇，够全观道人吃一整个冬天。"
+					]
+				},
+				"reb_pork_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 看这熏色火候，村里人是得了真传的，"
+					]
+				},
+				"reb_pork_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 在这荒僻地界，能吃上这一口，也算难得。"
+					]
+				},
+				"reb_pork_end": {
+					"transitions": [],
+					"on_entry": [
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

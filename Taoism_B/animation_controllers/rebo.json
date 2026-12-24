@@ -1,0 +1,205 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.rebo": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"rebo_a": "query.life_time == 1"
+						},
+						{
+							"rebo_b": "query.life_time == 4"
+						},
+						{
+							"rebo_c": "query.life_time == 7"
+						},
+						{
+							"rebo_d": "query.life_time == 9"
+						},
+						{
+							"rebo_e": "query.life_time == 11"
+						},
+						{
+							"rebo_f": "query.life_time == 15"
+						},
+						{
+							"rebo_g": "query.life_time == 18"
+						},
+						{
+							"rebo_h": "query.life_time == 20"
+						},
+						{
+							"rebo_i": "query.life_time == 24"
+						},
+						{
+							"rebo_j": "query.life_time == 27"
+						},
+						{
+							"rebo_k": "query.life_time == 31"
+						},
+						{
+							"rebo_l": "query.life_time == 33"
+						},
+						{
+							"rebo_m": "query.life_time == 35"
+						},
+						{
+							"rebo_n": "query.life_time == 38"
+						},
+						{
+							"rebo_end": "query.life_time >= 44"
+						}
+					]
+				},
+				"rebo_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 啊！！！！卧槽！！！！！"
+					]
+				},
+				"rebo_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 嗯？这是啥子地方？"
+					]
+				},
+				"rebo_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 你又是哪个？"
+					]
+				},
+				"rebo_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 。。。"
+					]
+				},
+				"rebo_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 你身上这气息不对劲，我们那没得这样的。。"
+					]
+				},
+				"rebo_f": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 你问我哪来的？"
+					]
+				},
+				"rebo_g": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我哪晓得嘛？"
+					]
+				},
+				"rebo_h": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我就记得今儿一早起来，进山采药"
+					]
+				},
+				"rebo_i": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 自己咋个就跑半空里了"
+					]
+				},
+				"rebo_j": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 你莫得这么看我，我哪晓得这是啥子情况"
+					]
+				},
+				"rebo_k": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 你。。。"
+					]
+				},
+				"rebo_l": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 算了嘛"
+					]
+				},
+				"rebo_m": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我瞅瞅附近有没得卖早点的"
+					]
+				},
+				"rebo_n": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 告辞"
+					]
+				},
+				"rebo_end": {
+					"transitions": [],
+					"on_entry": [
+						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

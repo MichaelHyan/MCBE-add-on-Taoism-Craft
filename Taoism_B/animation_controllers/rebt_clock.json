@@ -1,0 +1,152 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.rebt_clock": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"rebt_clock_a": "query.life_time == 1"
+						},
+						{
+							"rebt_clock_b": "query.life_time == 2"
+						},
+						{
+							"rebt_clock_c": "query.life_time == 3"
+						},
+						{
+							"rebt_clock_d": "query.life_time == 4"
+						},
+						{
+							"rebt_clock_e": "query.life_time == 5"
+						},
+						{
+							"rebt_clock_f": "query.life_time == 6"
+						},
+						{
+							"rebt_clock_g": "query.life_time == 7"
+						},
+						{
+							"rebt_clock_h": "query.life_time == 8"
+						},
+						{
+							"rebt_clock_i": "query.life_time == 9"
+						},
+						{
+							"rebt_clock_j": "query.life_time == 10"
+						},
+						{
+							"rebt_clock_end": "query.life_time >= 12"
+						}
+					]
+				},
+				"rebt_clock_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_f": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_g": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_h": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_i": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_j": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/time add 1000"
+					]
+				},
+				"rebt_clock_end": {
+					"transitions": [],
+					"on_entry": [
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

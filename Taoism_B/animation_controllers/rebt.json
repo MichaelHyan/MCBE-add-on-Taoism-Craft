@@ -1,0 +1,522 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.rebt": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"rebt_a": "query.life_time == 1"
+						},
+						{
+							"rebt_b": "query.life_time == 4"
+						},
+						{
+							"rebt_c": "query.life_time == 8"
+						},
+						{
+							"rebt_d": "query.life_time == 12"
+						},
+						{
+							"rebt_e": "query.life_time == 15"
+						},
+						{
+							"rebt_f": "query.life_time == 19"
+						},
+						{
+							"rebt_g": "query.life_time == 23"
+						},
+						{
+							"rebt_h": "query.life_time == 27"
+						},
+						{
+							"rebt_i": "query.life_time == 32"
+						},
+						{
+							"rebt_j": "query.life_time == 36"
+						},
+						{
+							"rebt_k": "query.life_time == 40"
+						},
+						{
+							"rebt_l": "query.life_time == 43"
+						},
+						{
+							"rebt_m": "query.life_time == 46"
+						},
+						{
+							"rebt_n": "query.life_time == 50"
+						},
+						{
+							"rebt_o": "query.life_time == 53"
+						},
+						{
+							"rebt_p": "query.life_time == 57"
+						},
+						{
+							"rebt_q": "query.life_time == 61"
+						},
+						{
+							"rebt_r": "query.life_time == 64"
+						},
+						{
+							"rebt_s": "query.life_time == 67"
+						},
+						{
+							"rebt_t": "query.life_time == 71"
+						},
+						{
+							"rebt_u": "query.life_time == 75"
+						},
+						{
+							"rebt_v": "query.life_time == 78"
+						},
+						{
+							"rebt_w": "query.life_time == 82"
+						},
+						{
+							"rebt_x": "query.life_time == 85"
+						},
+						{
+							"rebt_y": "query.life_time == 88"
+						},
+						{
+							"rebt_z": "query.life_time == 91"
+						},
+						{
+							"rebt_aa": "query.life_time == 93"
+						},
+						{
+							"rebt_ab": "query.life_time == 96"
+						},
+						{
+							"rebt_ac": "query.life_time == 99"
+						},
+						{
+							"rebt_ad": "query.life_time == 103"
+						},
+						{
+							"rebt_ae": "query.life_time == 106"
+						},
+						{
+							"rebt_af": "query.life_time == 110"
+						},
+						{
+							"rebt_ag": "query.life_time == 114"
+						},
+						{
+							"rebt_ah": "query.life_time == 117"
+						},
+						{
+							"rebt_ai": "query.life_time == 120"
+						},
+						{
+							"rebt_aj": "query.life_time == 124"
+						},
+						{
+							"rebt_end": "query.life_time >= 130"
+						}
+					]
+				},
+				"rebt_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/tag @a[r=5] add zhang",
+						"/function taoism",
+						"/inputpermission set @a[tag=zhang] movement disabled",
+						"/say 朋友，我们相识很久了"
+					]
+				},
+				"rebt_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 有些事情，我觉得是时候给你说了"
+					]
+				},
+				"rebt_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 两千年前，曾有一个人看破了世间万物",
+						"/camera @a[tag=zhang] fade time 0 33 2",
+						"/effect @a[tag=zhang] blindness 35 255 true"
+					]
+				},
+				"rebt_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 似乎是得到了这世界的真理"
+					]
+				},
+				"rebt_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 道可道，非常道；名可名，非常名。"
+					]
+				},
+				"rebt_f": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 他认为，精神的常驻就是生命的永生"
+					]
+				},
+				"rebt_g": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 遵循世间万物的规律，便是于天对地同在"
+					]
+				},
+				"rebt_h": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 后来，人们将他的思想与神术结合，成为系统性宗教"
+					]
+				},
+				"rebt_i": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 在某个世界，神术不再是对神力的幻想"
+					]
+				},
+				"rebt_j": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 而是可以真实催动元气发挥力量的法术"
+					]
+				},
+				"rebt_k": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我们名之为：道术"
+					]
+				},
+				"rebt_l": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 那是我尚在修炼的时代",
+						"/structure load mystructure:ancient_village ~ 200 ~ 0_degrees",
+						"/tp @a[tag=zhang] ~14 202 ~14 facing ~14 202 ~7",
+						"/effect @a[tag=zhang] blindness 0 255 true",
+						"/execute as @e[type=entity:rebt_clock] run event entity @s despawn",
+						"/time set midnight"
+					]
+				},
+				"rebt_m": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 人们相信，他们寻求永生的诀窍就在道术之中"
+					]
+				},
+				"rebt_n": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 这条路，道阻且长"
+					]
+				},
+				"rebt_o": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 有的人，为了修行，不惜废寝忘食"
+					]
+				},
+				"rebt_p": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 有的人，虽渴望长寿，却不曾忘记耕织"
+					]
+				},
+				"rebt_q": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 长生，力量，权力，财富"
+					]
+				},
+				"rebt_r": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 永远会有人追逐这些事物"
+					]
+				},
+				"rebt_s": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 而这些矛盾，仅仅是被嫁接在修炼上"
+					]
+				},
+				"rebt_t": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 直到，他们发现，自己需要的不必是道术"
+					]
+				},
+				"rebt_u": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 如果说，献祭，真的能带来回报",
+						"/camera @a[tag=zhang] fade time 0 1 0 color 1 1 1",
+						"/structure load mystructure:ancient_village_ruined ~ 200 ~ 0_degrees"
+					]
+				},
+				"rebt_v": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 如果说，他人性命真的可以为自己延长寿命"
+					]
+				},
+				"rebt_w": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 人们会做出怎样的选择"
+					]
+				},
+				"rebt_x": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 这个世界的元气因此陷入了紊乱",
+						"/fill ~ 200 ~ ~27 215 ~27 air",
+						"/fill ~4 228 ~4 ~24 228 ~24 barrier",
+						"/tp @a[tag=zhang] ~14 229 ~14 facing ~14 229 ~7",
+						"/effect @a[tag=zhang] blindness 60 255 true",
+						"/effect @a[tag=zhang] resistance 60 255 true",
+						"/effect @a[tag=zhang] mining_fatigue 60 255 true",
+						"/camera @a[tag=zhang] fade time 0 45 2",
+						"/time set noon",
+						"/summon entity:zhang_a ~14 229 ~7"
+					]
+				},
+				"rebt_y": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 无数人的灵魂被困在虚无之中"
+					]
+				},
+				"rebt_z": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 直到你的出现"
+					]
+				},
+				"rebt_aa": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 击败了困住灵魂的最后一道封印"
+					]
+				},
+				"rebt_ab": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 让世界重新进入轮回"
+					]
+				},
+				"rebt_ac": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 从零开始，在原始中重新兴起文明"
+					]
+				},
+				"rebt_ad": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 道也得以重回和指导人们的生活"
+					]
+				},
+				"rebt_ae": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 今后，或许这里会重现当年的盛世"
+					]
+				},
+				"rebt_af": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 如今你的修炼已经离羽化成仙已经不久",
+						"/fill ~4 228 ~4 ~24 228 ~24 air",
+						"/execute as @e[type=entity:zhang_a] run event entity @s despawn",
+						"/tp @a[tag=zhang] ~ ~ ~",
+						"/inputpermission set @a movement enabled"
+					]
+				},
+				"rebt_ag": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 留在人间，继续道术的传播"
+					]
+				},
+				"rebt_ah": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 还是飞升，成为众神的一员"
+					]
+				},
+				"rebt_ai": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我是不走了，这地方还有病人等到起"
+					]
+				},
+				"rebt_aj": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 选择就在你的行动中"
+					]
+				},
+				"rebt_end": {
+					"transitions": [],
+					"on_entry": [
+						"/give @p items:tower",
+						"/fill ~ 198 ~ ~27 216 ~27 air",
+						"/fill ~4 227 ~4 ~24 229 ~24 air",
+						"/effect @a[tag=zhang] blindness 0 255 true",
+						"/effect @a[tag=zhang] resistance 0 255 true",
+						"/effect @a[tag=zhang] mining_fatigue 0 255 true",
+						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

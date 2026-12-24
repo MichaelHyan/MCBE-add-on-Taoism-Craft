@@ -1,0 +1,100 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.reb_wine": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"reb_wine_a": "query.life_time == 1"
+						},
+						{
+							"reb_wine_b": "query.life_time == 4"
+						},
+						{
+							"reb_wine_c": "query.life_time == 7"
+						},
+						{
+							"reb_wine_d": "query.life_time == 12"
+						},
+						{
+							"reb_wine_e": "query.life_time == 15"
+						},
+						{
+							"reb_wine_f": "query.life_time == 19"
+						},
+						{
+							"reb_wine_end": "query.life_time >= 25"
+						}
+					]
+				},
+				"reb_wine_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 哟，古法川芎药酒？"
+					]
+				},
+				"reb_wine_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 一闻就晓得是蜀地的老方子。"
+					]
+				},
+				"reb_wine_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 当年我在七曲山采药，山民入冬全靠这酒驱寒祛湿，"
+					]
+				},
+				"reb_wine_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 寻常人贪杯容易打脑壳，"
+					]
+				},
+				"reb_wine_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 修道的人倒能借它行气血、提劲力。"
+					]
+				},
+				"reb_wine_f": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 几千年了，这法子竟还没失传。"
+					]
+				},
+				"reb_wine_end": {
+					"transitions": [],
+					"on_entry": [
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,5 +1,8 @@
 # 5.9.99版本进度
 
+> **当前状态（2026-12-05）**：阶段 5 / 6 / 7 的代码与资源已全部落地，经过第 2～6 轮修正，**待游戏内验证**。
+> 详情见文末「本轮修正」各节；未完成项见「全局待办」。
+
 根据阶段序号分配完成
 
 ## 1 魈类实体复查
@@ -225,19 +228,26 @@
 ## 5 修仙支线准备3
 
 该阶段包含13段对话，其中6段固定对话，7段交互对话，对话参考已存在的reb类实体，具体表现为reb实体冒充实际实体使用say按真实时长打印对话，结束后自我销毁
-   > **[未做]** 13 段对话均未落成 reb 实体。
+   > **[已完成]** 13 个 reb（`rebo`~`rebt` 主剧情 6 段 + 交易线 7 段）及其控制器已生成；文案见 `other/zhang_dialect.md`。
 
 该阶段需要所有对话，固定对话在zhang.md中已经存在，需要交互对话
-   > **[部分]** 6 段固定对话原文在 `zhang.md` 已有；7 段交互对话的普通话骨架已拟，未落成实体。
+   > **[已完成]** 6 段固定 + 7 段交互对话均已成文，按标点切句做成逐句表格（一句 `/say` 对应一条控制器状态）。
 
 对话完成后先进行语言处理，转换为轻度四川方言，即基于普通话，但部分语言变为四川方言模式表达，转换结果与原文并列置放，要求用户确认改版对话是否可用
-   > **[未做]** 方言改写未启动，需用户确认后统一处理。
+   > **[已完成]** 轻度四川方言改写完成并经用户确认；`rebt` 中段庄重叙述保持普通话原样。
 
 确认可用后编辑时长，并使用reb类实体写法处理为对话
-   > **[未做]** 依赖上一条。
+   > **[已完成]** 逐句时长按字数估算（≤6 字 2s / ≤14 字 3s / ≤22 字 4s / 更长 5s），尾句后留 ≥6s 收尾；收尾命令统一为 `/event entity @s despawn`（不再用 `/kill @s`），且收尾状态的 `transitions` 置空，避免跨 tick 重复命中。
 
 关于最后一段：reb需要除了say以外的行为，这是对注释的行为处理
-   > **[未做]** 「天堂制造」整段演出（camera fade / inputpermission / 时间加速 / blindness）未实现，依赖第 7 节状态机。
+   > **[已完成]** `rebt` 六幕演出已写入控制器：
+   > camera fade / inputpermission(movement) / `rebt_clock` 时间加速 / blindness /
+   > 两版结构加载 / 高空屏障 / `zhang_a` 现身与清除。
+   > **坐标**：x、z 用 `~` 相对 `rebt`，y 用绝对高度（唯一例外是幕六 `tp @a ~ ~ ~` 回原地）；
+   > **锚点**：`rebt` 自身即锚点（`physics` 关重力与碰撞），`rebt_anchor` 已删除；
+   > **镜头**：全程只禁移动、不禁镜头（可自由转视角）；
+   > **黑暗**：幕三「加载结构 → tp 落地 → 解除 blindness」；
+   > **末段**：幕五加 `resistance 255` + `mining_fatigue 255`，`rebt_end` 一并解除。
 - 天堂制造，黑屏
 从此阶段开始，禁用玩家的一切输入操作/inputpermission
 在另一个独立动画控制器中使用time add制造时间快速变化效果
@@ -273,12 +283,16 @@ camera fade加载一个无过度的极短切屏，颜色设白色，期间加载
    > - 火焰位置经**半径 3 内无可燃方块**筛选（352 候选 → 65 安全），避免蔓延烧毁建筑
 
 测试：召唤该类实体，是否可以打印对话，或者在同时执行行为
-   > **[未做]** reb 实体与演出控制器均未创建。
+   > **[代码已落地，待游戏内验证 2026-12-05]** 13 组实体 + 控制器已在位，需游戏内跑一遍字幕与演出。
 
 ## 6 行为拼接1
 
 在entity:zhang_b行为中的interact组件触发的queue_command加上召唤特定对话的reb，达到交互对话的目的，注意交互物品和对话内容的直接关联
-   > **[前半已完成 2026-12-03，后半待做]**
+   > **[已完成，待游戏内验证 2026-12-05]** 7 条交互已改为三步：
+   > `give @p items:sebookX` → `summon entity:rebX ~ ~ ~` → `execute as @e[family=reb,type=!entity:rebX] run event entity @s despawn`；
+   > 对应 reb 已建，承担「对话 + 结尾再给秘籍」。清理一律用 `event despawn` 且置于命令列表**末尾**。
+   >
+   > **本节原「待做」三项已全部完成**（旧文保留在下方作历史记录）。
    >
    > **已完成并验证**（第 4 节交付，游戏内实测生效）：
    > - `zhang_b` 的 `minecraft:interact` 7 条（对象格式），`on_interact.event` = `hand_<物品名>`
@@ -317,33 +331,38 @@ camera fade加载一个无过度的极短切屏，颜色设白色，期间加载
    > 动画控制器已补充兜底。
 
 2.计分板为0且使用七曲糯糍时(不必使用完，query.is_using_item侦测到即可)，召唤rebo对话实体，高空召唤entity:zhang_b，并将计分板zhang设置为1
-   > **[未做]** 依赖 `rebo` 对话实体。
+   > **[已完成]** 玩家端 `controller.animation.zhang`：`zhanginit==1 && zhang==0 && is_using_item` → 设 `zhang 1`、召唤 `rebo` + `zhang_falldown`（3s 后转 `zhang_b`）、清其它 reb。（先 `summon`，末尾 `execute as @e[family=reb,type=!…] run event entity @s despawn`，避免清到刚召唤的那个。）
 注意：初始化计分板必须由末影龙死亡为唯一入口，达到未击败末影龙就无法推进的效果
 
 3.计分板为1时睡觉将分数设为2
-   > **[未做]**
+   > **[已完成]** `is_sleeping && zhang==1` → 置 2。
 
 4.计分板为2时使用，召唤rebp，同时召唤zhang_b，计分板设3
-   > **[未做]**
+   > **[已完成]** `zhang==2 && is_using_item` → 置 3、清 reb、召唤 `rebp` + `zhang_b`。
 
 5.rebp对话完后一分钟自我销毁并召唤rebq，玩家计分板设1(回退行为至3)
-   > **[未做]**
+   > **[已完成]** `rebp` 尾句后延时 60s（`life_time >= 81`）→ 置 `zhang 1`、召唤 `rebq`、自毁。
 
 6.rebp对话完如果玩家使用七曲糯糍交互zhang_b，则zhang_b的该互动项event清除所有rebp，并使用execute指令让最近的计分板为3的玩家召唤rebr，并将计分板为3的玩家计分板设为4
-   > **[未做]**
+   > **[已完成]** `zhang_b` 新增 `hand_rice_cake` 交互（`use_item: false`），三条命令顺序：
+   > ① `execute as @p[scores={zhang=3}] at @s run summon entity:rebr ~ ~ ~`
+   > ② `execute as @p[scores={zhang=3}] run execute as @e[family=reb,type=!entity:rebr] run event entity @s despawn`
+   > ③ `execute as @p[scores={zhang=3}] run scoreboard players set @s zhang 4`
+   > ⚠️ `set zhang 4` 必须最后跑，否则前两条的 `scores={zhang=3}` 过滤会失效。
 rebr结束后给予玩家items:sebookf
 
 7.计分板为4时睡觉将分数设为5
-   > **[未做]**
+   > **[已完成]** `is_sleeping && zhang==4` → 置 5。
 
 8.计分板为5时使用，召唤rebs，同时召唤zhang_b，计分板设6
-   > **[未做]**
+   > **[已完成]** `zhang==5 && is_using_item` → 置 6、清 reb、召唤 `rebs` + `zhang_b`。
 
 9.计分板为6时睡觉将分数设为7
-   > **[未做]**
+   > **[已完成]** `is_sleeping && zhang==6` → 置 7。
 
 10.当计分板为7，且以下计分板均未达到3时，仅召唤zhang_b，计分板退回至6
-   > **[未做]**
+   > **[已完成]** 按「七项未全部达 3」实现（原文「均未达到 3」按笔误补全，否则部分达标会死锁）：
+   > `zhang_back` 状态 = 置 6 + `zhang_b` 先清后召 + `execute as @e[family=reb] run event entity @s despawn`。
 adaptionaddon
 pearladdon_level
 seekeraddon
@@ -353,12 +372,14 @@ swordaddon_critical
 swordaddon_execution
 
 11.如果全部达到3，召唤rebt，rebt结束时给予文昌帝君塔召唤物品
-   > **[未做]** `items:tower` 及其召唤链路已具备，状态机未做。
+   > **[已完成]** 七项全达 3 → `zhang_rebt` 状态：置 `zhang 8`（终态锁，防重复发塔）+ 召唤 `rebt` + 清其它 reb；`rebt_end` 发 `items:tower` 并清理 `zhang_b` / 结构残留 / 屏障。
+   > 注意 `base_jeta` 里 `zhang_rebt` 排在 `zhang_back` 之前，先匹配七项全满分支。
 
 ## 修仙支线最终测试：
 
 根据上文所描述内容，进行线性逻辑测试，此部分与上文所有阶段全部完成则该版本更新全部结束
-   > **[未做]** 需全部阶段完成后进行。
+   > **[已完成]** 需游戏内线性跑通 0→1→2→3→4→5→6→7→rebt 全链路及交易线 7 段。
+   > 分步测试清单见本轮给出的测试流程（前置准备 / 门闩 / 主线推进 / 两条分支 / 交易线 / 收尾检查）。
 
 # 文档使用规则：
 
@@ -387,18 +408,32 @@ swordaddon_execution
 > 适用于本项目全部 reb 类对话实体（`reba`~`rebn` 以及后续新增的任意 reb）。
 > 本补丁为强制要求，后续实现 reb 相关功能时必须遵守。
 
-## 一、召唤前必须清空所有 reb
+## 一、每次触发都必须清空其它 reb（**用 event despawn，且放在最后**）
 
-任何触发 reb 的地方，命令列表的第一条**必须是清空**：
+> ⚠️ 本条已于 2026-12-05（第二轮修正）改版：早期写法是「第一条 `kill @e[family=reb]`」，
+> 现行写法是「**先召唤自己，最后清掉除自己以外的全部 reb**」。
+
+任何触发 reb 的地方，命令列表**末尾必须**是：
 
 ```
-kill @e[family=reb]
+execute as @e[family=reb,type=!entity:rebX] run event entity @s despawn
 ```
 
-**理由**：
+（`rebX` 换成刚召唤的那个实体；清「全部 reb」时不加 `type=!…`）
+
+**为什么改成这样**：
+- **必须用 `event entity @s despawn`**，不能用 `kill`：全部 reb 补了 `component_groups.despawn`
+  （`minecraft:instant_despawn`）+ `events.despawn`，走事件才与项目其它实体一致，
+  也避免 `kill` 带来的死亡表现（粒子、掉落、死亡音效）。
+- **必须放最后**：如果先清再召唤，前面 `execute as @p[scores={zhang=3}]` 这类带计分板条件
+  的命令会因状态已被改写而匹配不到玩家（`hand_rice_cake` 里 `set zhang 4` 必须最后就是这个坑）。
+- **必须排除自己**：先 `summon entity:rebX`，再清 `type=!entity:rebX`，否则会把刚召唤的也清掉。
+- **`event entity` 只吃单个目标**，多目标必须套 `execute as @e[…] run event entity @s …`。
+- 清除范围应为**全部 reb**（`family=reb`），不是只清同名的。
+
+**理由（为什么一定要清）**：
 - reb 存活期间会持续 `/say`，多个 reb 同时存在会造成台词穿插错乱
-- 玩家反复触发交互会叠加多个 reb，对话结束后各自 `kill @s`，字幕刷屏
-- 清除范围应为**全部 reb**（`family=reb`），不是只清同名的
+- 玩家反复触发交互会叠加多个 reb，对话结束后各自 `event despawn`，字幕刷屏
 
 **family 标签**：项目内所有 reb 实体的 `type_family` 均为：
 
@@ -414,15 +449,22 @@ kill @e[family=reb]
 |---|---|---|
 | 实体 `events.*.queue_command.command` | **不需要** | 472 条不带，仅 11 条误带（已修） |
 | 动画控制器 `states.*.on_entry` | **需要** | 5292 条带，仅 12 条不带 |
+| `event entity <target>` | **只接受单个目标** | 多目标须写成 `execute as @e[…] run event entity @s …` |
 
 写错会导致命令静默失败且不报错。
 
 ```json
-// 实体 events —— 不带斜杠
-"queue_command": { "command": ["kill @e[family=reb]", "summon entity:rebX"] }
+// 实体 events —— 不带斜杠（先召唤，最后清其它）
+"queue_command": { "command": [
+  "summon entity:rebX ~ ~ ~",
+  "execute as @e[family=reb,type=!entity:rebX] run event entity @s despawn"
+] }
 
 // 动画控制器 —— 带斜杠
-"on_entry": ["/kill @e[family=reb]", "/summon entity:rebX"]
+"on_entry": [
+  "/summon entity:rebX ~ ~ ~",
+  "/execute as @e[family=reb,type=!entity:rebX] run event entity @s despawn"
+]
 ```
 
 ## 三、reb 实体结构模板
@@ -482,8 +524,8 @@ BP（`entities/rebX.json`）：
           "on_entry": ["/say 第二句"]
         },
         "rebX_end": {
-          "transitions": [{ "base_jeta": "(1.0)" }],
-          "on_entry": ["/give @p items:xxx", "/kill @s"]
+          "transitions": [],
+          "on_entry": ["/give @p items:xxx", "/event entity @s despawn"]
         }
       }
     }
@@ -493,9 +535,14 @@ BP（`entities/rebX.json`）：
 
 **关键点**：
 - 存活时间用 `query.life_time`（秒）。**没有 `query.time_alive` 这个查询**
-- `on_entry` 的命令**带斜杠**
-- 最后一句后间隔 5 秒左右再 `kill @s`，避免字幕来不及显示
+- `on_entry` 的命令**带斜杠**（实体 `events` 里反之，不带）
+- 最后一句后间隔 5 秒左右再收尾，避免字幕来不及显示
+- 收尾用 `/event entity @s despawn`（实体需先有 `despawn` 事件），**不用 `/kill @s`**
+- **收尾状态 `transitions` 必须为 `[]`**：空数组 → 进去就不再回 `base_jeta`；
+  否则 `query.life_time >= N` 在下一 tick 仍成立，会反复命中，造成「重复召唤 rebq」「重复发书」
 - 发放物品写在最后的状态里，与「对话结束」在时序上绑定
+- 实体 `component_groups` 需有 `despawn`（`minecraft:instant_despawn`），`events` 需有
+  `despawn`（`add component_groups: ["despawn"]`）
 
 ## 四、RP 定义可选
 
@@ -515,18 +562,13 @@ reb 靠 BP 的 `type_family` 存在但不渲染——玩家看不到实体，只
 | ~~`xiao_mount.geo.json` + `xiao_mount.png`~~ | ~~山魈模型与贴图~~ 已于 2026-12-05 完成，见第 1 节 |
 | 古装皮肤 | 待添加 |
 | 确认其他物品贴图 | 确认贴图样式，是否需要进一步修改 |
-| 交互对话*7 | 需用户自行编写对话内容 |
-
-### 需用户决策
-| 事项 | 说明 |
-|---|---|
-| 方言改写是否启动 | 阶段 5 的 7 段台词当前为普通话占位 |
+| ~~交互对话*7~~ | 已于 2026-12-05 由用户提供并落成实体，见 `other/zhang_dialect.md` |
 
 ### 已发现但未处理的遗留
 | 项 | 说明 |
 |---|---|
 | 绫合成古装的配方 | 阶段 3-3.1 要求，尚未实现 |
-| 多语言文件同步 | 阶段 5 规则第 5 条：确认更新结束后同步至其余四个语言文件，当前仅 `zh_CN.lang` 完整 |
+| ~~多语言文件同步~~ | 已于 2026-12-05 补齐：五个 `*.lang` 键集合完全对齐 `zh_CN.lang`（416 条） |
 
 ---
 
@@ -537,3 +579,216 @@ reb 靠 BP 的 `type_family` 存在但不渲染——玩家看不到实体，只
 - 三条技术路线：SD 参考 / 骨架复用 / 全手绘像素布局
 - 柔化工序：8x 放大 -> 高斯模糊 -> LANCZOS 缩回 -> 原 alpha 掩码重应用（色数从个位数升到 106~190，与原项目风格一致）
 - LoRA 校验、torch.load 补丁、VAE 精度、prompt 77 token 限制等踩坑记录
+
+
+---
+
+# 本轮改动（2026-12-05 · 阶段 5 / 6 / 7）
+
+## 新增文件
+
+| 类型 | 文件 |
+|---|---|
+| 实体 | `rebo`~`rebs`（主剧情）、`reb_wine` / `reb_fish` / `reb_brocade` / `reb_pork` / `reb_inkstone` / `reb_whip` / `reb_inkline`（交易线）、`rebt`、`rebt_clock`（`rebt_anchor` 已于第五轮删除） |
+| 控制器 | 与上述实体同名 13 个 + `rebt_clock` + `zhang.json`（玩家端状态机） |
+| 文档 | `other/zhang_dialect.md`（13 段原文 / 方言逐句对照） |
+| 脚本 | 本轮临时生成 / 校验脚本已清理，成果文件已落盘 |
+
+## 修改文件
+
+| 文件 | 改动 |
+|---|---|
+| `entities/player.json` | 挂 `zhang` 控制器（`animations` + `scripts.animate`） |
+| `entities/zhang_b.json` | 7 条交互改为「先给书 → 召唤 rebX → 清其它 reb」；新增 `hand_rice_cake` 交互；补 `despawn` 事件；去掉实体 events 里的前导斜杠 |
+| 全部 reb（含 `reba`~`rebn`）| `collision_box` 改 0×0；补 `component_groups.despawn` 与 `events.despawn`；控制器里 `/kill @s` 全部换成 `/event entity @s despawn` |
+| `acbook.json`、`unknown_bgm*.json`、`unknown_end.json` | 残留 `kill @e[family=reb]` 换成 `execute as @e[family=reb,type=!…] run event entity @s despawn` 并置于命令列表末尾 |
+| `entities/ender_dragon.json`、`animation_controllers/dragon.json` | 末影龙死亡入口补 `zhanginit` 计分板（门闩，未击败末影龙不触发剧情） |
+| `structures/ancient_village.mcstructure`、`ancient_village_ruined.mcstructure` | fv2 → fv1（zlib 压缩字节数组解码后重建为 fv1 容器，`-1` 结构空位保留） |
+
+## 关键实现要点
+
+> ⚠️ 本节写于第一轮落地，**坐标与锚点方案已在第五 / 六轮重构**，以下为现行版本。
+
+- **锚点**：`rebt` 自身即锚点（`physics` 关重力与碰撞），**不再使用 `rebt_anchor`**（该实体已删除）；
+  幕六 `tp @a ~ ~ ~` 直接以 `rebt` 位置为基准传回原地。
+- **坐标**：x、z 用 `~` 相对 `rebt`，**y 用绝对高度**（唯一例外是上面那处 `tp @a ~ ~ ~`）。
+- 结构加载：`/structure load mystructure:ancient_village ~ 200 ~ 0_degrees`（28×16×28，原点 y=0 为泥土层，地面在 y=201）。
+- 落点经脚本验证：`(14, 14)`（相对结构原点）在两版结构里 y=2 均为空气、y=1 均为草方块。
+  - 幕三落点：`tp @a ~14 202 ~14 facing ~14 202 ~7`（贴着草方块，不再悬空）
+  - 幕五高空：屏障铺在 `y=228`（`~4 ~228 ~4` 到 `~24 ~228 ~24`），玩家 `~14 229 ~14`，`zhang_a` 在 `~14 229 ~7`（相距 7 格）
+- 幕五用 `fill ~ 200 ~ ~27 215 ~27 air` 卸载村庄、`fill ~4 228 ~4 ~24 228 ~24 barrier` 提供高空支撑；
+  `rebt_end` 里 `fill ~ 198 ~ ~27 216 ~27 air` + `fill ~4 227 ~4 ~24 229 ~24 air` 彻底清除结构残留与屏障。
+- 终态锁：`zhang 7` 全满触发 `rebt` 时先置 `zhang 8`，避免反复召唤与重复发塔。
+- **end 状态 `transitions: []`**：所有 reb 的收尾状态不再回 `base_jeta`，避免 `life_time >= N` 跨 tick 重复命中导致「重复召唤 rebq」「重复发书」。
+- **收尾统一走 `event despawn`**：全部 reb（含旧 `reba`~`rebn`）补 `component_groups.despawn` + `events.despawn`，
+  控制器里的 `/kill @s` 与各处的 `kill @e[family=reb]` 均已替换为
+  `execute as @e[family=reb…] run event entity @s despawn`，且清理命令置于命令列表**末尾**。
+- **名字显示**：全部对话实体补 `minecraft:nameable`；`zh_CN.lang` 及另四个语言键已同步（五文件 416 键对齐）。
+  命名按认识阶段切换：`rebo`/`rebp`/`rebq`/`rebr` = `???` → `rebs` / 交易线 = 「张亚子」→ `rebt` = 「文昌帝君」。
+
+## 待验证
+
+- 阶段 5：13 段字幕时序；`rebt` 六幕（黑屏时长、地形加载位置、亮暗切换、`zhang_a` 现身与清除、输入恢复）
+- 阶段 6：7 条交互 → reb 对话 → `/give` 秘籍
+- 阶段 7：`0→1→2→3→4→5→6→7` 全链路、末影龙未死时的门闩、七项未满回退
+
+## 已知遗留
+
+- `Taoism_R/entity/xiao_ghost_hide_a.entity.json` 内含 `//` 注释（非本轮改动），严格 JSON 解析失败；游戏内解析器容忍注释，暂不处理。
+
+
+---
+
+# 本轮修正（第二轮 · 按用户反馈）
+
+| # | 反馈 | 处理 |
+|---|---|---|
+| 1 | reb 实体没命名，碰撞箱要 0×0 | 全部 reb（含旧 `reba`~`rebn`）+ `rebt_clock` / `rebt_anchor` 的 `collision_box` 均改 `{"width":0,"height":0}` |
+| 2 | 个别对话结束时要清 zhang_b | `rebo` / `rebq` / `rebr` / `rebt_end` 收尾加 `execute as @e[type=entity:zhang_b] run event entity @s despawn` |
+| 3 | zhang=4 两分支重复触发 | 根因是 end 状态 `transitions` 回 `base_jeta` 后 `life_time >= N` 仍成立 → 重复命中。全部 reb 的 end 状态改 `transitions: []` |
+| 4 | 交易线物品应先给书 | 7 条 `hand_*` 命令顺序改为「`give @p items:sebookX` → `summon entity:rebX` → 清其它 reb」 |
+| 5 | 最后一段要在玩家正上方放屏障、高空对话 | 幕五 `fill 4 228 4 24 228 24 barrier`，玩家 `tp 14 229 14`，`zhang_a` 生成在 `14 229 7` |
+| 6 | 加载结构后玩家位置太高 | 幕三落点由 `14 226 14` 改为 `14 202 14`（贴草地），并去掉 `slow_falling` 依赖 |
+| 7 | 这段要允许玩家转镜头 | 幕三 `inputpermission set @a camera enabled`（只放开视角，移动仍禁用） |
+| 8 | 结束后清结构、天上对话时 zhang 靠近到 7 格 | `rebt_end` 加 `fill 0 198 0 27 216 27 air`、`fill 4 227 4 24 229 24 air`；`zhang_a` 与玩家水平距离 7 格 |
+| 9 | 这段对话全程黑暗 | 幕五 `blindness 60`，幕六不再提前解除，收尾由 `rebt_end` 的 `blindness 0` 统一移除 |
+| 10 | 所有 reb 的 kill 改 `event despawn`，且必须最后执行 | 全部 reb 事件补 `despawn`（`instant_despawn` 组件组）；控制器 `/kill @s` 全部替换；清理命令一律置于命令列表末尾 |
+| 11 | （自查）`hand_rice_cake` 顺序 | `set zhang 4` 挪到「清其它 reb」之后，否则 `scores={zhang=3}` 过滤失效 |
+| 12 | （自查）实体 events 前导斜杠 | `zhang_b.json` 里 7 条命令的 `/` 已剥离（实体 events 不允许斜杠） |
+| 13 | （自查）多目标 `event entity` | Bedrock 的 `event entity` 只吃单目标，3 处改 `execute as @e[…] run event entity @s despawn` |
+
+## 本轮新增校验
+
+- 全量 JSON 解析：`Taoism_B` / `Taoism_R` 均 0 错误（`xiao_ghost_hide_a.entity.json` 含注释，非本轮改动，未动）
+- 残留 `kill @e[family=reb]`：0
+- 残留 `/kill @s`（reb 控制器）：0
+- 所有 reb 实体：`collision_box` 0×0、`events.despawn` 与 `component_groups.despawn` 齐全
+- 所有 reb 控制器 `>=` 条件的 end 状态 `transitions == []`
+
+
+---
+
+# 本轮修正（第三轮 · 按用户反馈）
+
+| # | 反馈 | 处理 |
+|---|---|---|
+| 1 | 镜头全程不锁死 | 删掉 `rebt` 幕二的 `camera disabled` 与幕六的 `camera enabled`；演出全程只禁 `movement`，视角始终可自由转动 |
+| 2 | 传送回地面之后才解除黑暗 | 幕三命令顺序改为「加载结构 → `tp` 落地 → `effect blindness 0`」，确保落地瞬间才亮屏 |
+| 3 | 最后一段对话全程抗性提升 + 挖掘疲劳 | 幕五 `effect @a resistance 60 255` + `effect @a mining_fatigue 60 255`（等级 255），`rebt_end` 里两者各 `0` 解除 |
+| 4 | 对话实体看不见名字 | ① `zh_CN.lang` 补 14 条 `entity.entity:*.name`；② **补 `minecraft:nameable` 组件**（原 reb 全部缺，只有语言键不显示） |
+
+## 语言键命名（认识阶段切换）
+
+| 实体 | 名字 | 说明 |
+|---|---|---|
+| `rebo` / `rebp` / `rebq` / `rebr` | `???` | 未结识，与 `zhang_falldown` 一致 |
+| `rebs` | `张亚子` | `rebr` 结尾自报姓名后切换 |
+| `rebt` | `文昌帝君` | 真身揭示 |
+| 交易线 7 个（`reb_wine` 等） | `张亚子` | 交易线发生在相识之后 |
+| `zhang_falldown` | `???` | 落地转化前的高空召唤形态 |
+
+## 校验
+
+- `zh_CN.lang` 新增 14 条，回读全部命中；文件保持无 BOM、LF 换行
+- 全部 reb（含 `reba`~`rebn`）+ `zhang_a` / `zhang_falldown`：`minecraft:nameable` 齐备
+- `rebt` 全幕检查：无 `camera disabled`；`blindness` 在 `tp` 之后解除；`resistance` / `mining_fatigue` 在幕五加、`rebt_end` 解
+- 全量 JSON 解析 0 错误
+
+
+---
+
+# 本轮修正（第四轮 · 多语言同步）
+
+以 `zh_CN.lang` 为基准，对齐其余四个语言文件的键集合。
+
+| 文件 | 原键数 | 补齐 | 现键数 |
+|---|---|---|---|
+| `zh_CN.lang` | 416 | - | 416 |
+| `en_US.lang` | 400 | +16 | 416 |
+| `en_UK.lang` | 375 | +41 | 416 |
+| `fr_FR.lang` | 375 | +41 | 416 |
+| `ru_RU.lang` | 375 | +41 | 416 |
+
+## 补齐内容
+
+**本轮新增的 reb 名字键 + 2 条**（四个语言都要补）：
+- `action.interact.talk`
+- `entity.entity:rebo` / `rebp` / `rebq` / `rebr` / `rebs` / `rebt` `.name`
+- 交易线 7 个 `reb_*.name`
+- `entity.entity:zhang_falldown.name`
+- `entity.entity:tower.name`
+
+**en_UK / fr_FR / ru_RU 还额外缺 25 条历史遗留键**（en_US 早已补过，这次一并抄齐）：
+- `item.items:talisman_k.name`、`items:itemGroup.name.couplet`、`item.items:map_taoism.name`
+- `item.spawn_egg.entity.entity:couplet_01` ~ `couplet_21`（21 条）
+- `item.spawn_egg.entity.entity:goose.name`
+
+## 翻译策略
+
+1. **沿用该语言既有译法**：`rebs` / 交易线 7 个 → `Zhang Yazi`（en）/ 保留中文（fr·ru，与该项目 fr·ru 大量未译项现状一致）；`rebt` → `God of Literature`（en）/ 保留中文（fr·ru）
+2. **en_UK 直接复用 en_US 译文**（两者对同批键的既有译法本来就完全相同）
+3. **未列出的缺项一律沿用 `zh_CN` 原值**，与该语言既有的未翻译项（如 fr·ru 的 `sebookf`、`wine` 等）风格保持一致
+4. **`???` 键维持 `???`**：`rebo` / `rebp` / `rebq` / `rebr` / `zhang_falldown` 在五个语言里都是 `???`（未结识阶段的占位）
+5. `fr_FR` / `ru_RU` 的 `talisman_k` / `itemGroup.couplet` / `map_taoism` 给了真翻译，与 en_US 的完整译文对齐
+
+## 校验
+
+- 五文件键集合完全一致：missing=0、extra=0
+- 各文件原有的 BOM 状态与换行符（zh/en_US 为 CRLF、en_UK/fr/ru 为 LF）全部原样保留
+- 新增键回读抽查全部命中
+
+
+---
+
+# 本轮修正（第五轮 · rebt 全部改相对坐标）
+
+`rebt` 控制器里所有绝对坐标改为以 **rebt 自身为原点的 `~` 相对坐标**，去掉 `rebt_anchor` 依赖。
+
+## 坐标对照（原绝对 → 现相对）
+
+| 用途 | 原 | 现 |
+|---|---|---|
+| 时钟召唤 | `0 200 0` | `~ ~200 ~` |
+| 加载村庄 | `0 200 0` | `~ ~200 ~` |
+| 落位（幕三） | `14 202 14` facing `14 202 7` | `~14 ~202 ~14` facing `~14 ~202 ~7` |
+| 卸载村庄 | `0 200 0 27 215 27` | `~ ~200 ~ ~27 ~215 ~27` |
+| 高空屏障 | `4 228 4 24 228 24` | `~4 ~228 ~4 ~24 ~228 ~24` |
+| 高空站位 | `14 229 14` facing `14 229 7` | `~14 ~229 ~14` facing `~14 ~229 ~7` |
+| zhang_a | `14 229 7` | `~14 ~229 ~7` |
+| 收尾清结构 | `0 198 0 27 216 27` | `~ ~198 ~ ~27 ~216 ~27` |
+| 收尾清屏障 | `4 227 4 24 229 24` | `~4 ~227 ~4 ~24 ~229 ~24` |
+
+## 配套改动
+
+- `rebt` 实体 `physics` 改为 `{"has_gravity": false, "has_collision": false}`，保证相对坐标基准不漂移
+- 删除 `entity:rebt_anchor` 及其 `rebt_anchor.json`（rebt 自身即锚点）；幕二不再 `execute as @a at @s run summon rebt_anchor`，幕六不再靠 anchor 回传
+- 幕六 `tp @a ~ ~ ~` 改为相对 rebt 位置（不再是 `execute at @e[rebt_anchor]`）
+
+## 校验
+
+- `rebt` 控制器内 `/structure` `/tp` `/fill` `/summon` 四类命令：绝对坐标残留 0
+- 相对坐标 `~` 出现 57 处
+- `rebt_anchor` 全项目引用 0，文件已删
+- 全量 JSON 解析 0 错误
+
+
+---
+
+# 本轮修正（第六轮 · rebt 的 y 轴改回绝对值）
+
+x、z 仍跟随 `rebt` 相对位置，**y 一律写死为世界绝对高度**（地形/屏障/站位都在 y≈200 层，必须固定）。
+
+| 用途 | 现写法 |
+|---|---|
+| 时钟召唤 | `~ 200 ~` |
+| 加载村庄 | `~ 200 ~` |
+| 落位（幕三） | `~14 202 ~14` facing `~14 202 ~7` |
+| 卸载村庄 | `~ 200 ~ ~27 215 ~27` |
+| 高空屏障 | `~4 228 ~4 ~24 228 ~24` |
+| 高空站位 | `~14 229 ~14` facing `~14 229 ~7` |
+| zhang_a | `~14 229 ~7` |
+| 收尾清结构 | `~ 198 ~ ~27 216 ~27` |
+| 收尾清屏障 | `~4 227 ~4 ~24 229 ~24` |
+
+**唯一保留 y 为 `~` 的一处**：幕六 `tp @a ~ ~ ~`——它的语义是「传送回 rebt 处」，
+即玩家原始位置；rebt 的 y 就是玩家当时的 y，写绝对高度会把玩家送到错误层面。

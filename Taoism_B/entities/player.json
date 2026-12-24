@@ -96,10 +96,12 @@
           "seekeraddon",
           "evil_sancount",
           "evil_effect",
-          "protection"
+          "protection",
+          "zhang"
 				]
 			},
       "animations": {
+				"zhang": "controller.animation.zhang",
 				"taoism": "controller.animation.taoism",
         "swordatkcd": "controller.animation.swordatkcd",
 				"sword": "controller.animation.sword",

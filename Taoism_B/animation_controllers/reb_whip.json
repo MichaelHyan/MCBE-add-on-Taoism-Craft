@@ -1,0 +1,87 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.reb_whip": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"reb_whip_a": "query.life_time == 1"
+						},
+						{
+							"reb_whip_b": "query.life_time == 5"
+						},
+						{
+							"reb_whip_c": "query.life_time == 9"
+						},
+						{
+							"reb_whip_d": "query.life_time == 12"
+						},
+						{
+							"reb_whip_e": "query.life_time == 16"
+						},
+						{
+							"reb_whip_end": "query.life_time >= 24"
+						}
+					]
+				},
+				"reb_whip_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 九股皮编的马鞭，这编法讲究得很。"
+					]
+				},
+				"reb_whip_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 当年我走州过县行医，赶一头驴翻山越岭，"
+					]
+				},
+				"reb_whip_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 就靠这么一根鞭子省脚力。"
+					]
+				},
+				"reb_whip_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 看着不起眼，长路之上，能省半条命。"
+					]
+				},
+				"reb_whip_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 真要腾云驾雾，我也不至于被你从半空头拽下来。"
+					]
+				},
+				"reb_whip_end": {
+					"transitions": [],
+					"on_entry": [
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,133 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.zhang": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"zhang_rebt": "query.scoreboard('zhang') == 7 && query.get_equipped_item_name=='glutinous_rice_cake' && query.is_using_item && query.scoreboard('adaptionaddon') >= 3 && query.scoreboard('pearladdon_level') >= 3 && query.scoreboard('seekeraddon') >= 3 && query.scoreboard('swordaddon_defence') >= 3 && query.scoreboard('swordaddon_chargelevel') >= 3 && query.scoreboard('swordaddon_critical') >= 3 && query.scoreboard('swordaddon_execution') >= 3"
+						},
+						{
+							"zhang_back": "query.scoreboard('zhang') == 7 && query.get_equipped_item_name=='glutinous_rice_cake' && query.is_using_item"
+						},
+						{
+							"zhang_use_0": "query.scoreboard('zhanginit') == 1 && query.scoreboard('zhang') == 0 && query.get_equipped_item_name=='glutinous_rice_cake' && query.is_using_item"
+						},
+						{
+							"zhang_sleep_1": "query.is_sleeping && query.scoreboard('zhang') == 1"
+						},
+						{
+							"zhang_use_2": "query.scoreboard('zhang') == 2 && query.get_equipped_item_name=='glutinous_rice_cake' && query.is_using_item"
+						},
+						{
+							"zhang_sleep_4": "query.is_sleeping && query.scoreboard('zhang') == 4"
+						},
+						{
+							"zhang_use_5": "query.scoreboard('zhang') == 5 && query.get_equipped_item_name=='glutinous_rice_cake' && query.is_using_item"
+						},
+						{
+							"zhang_sleep_6": "query.is_sleeping && query.scoreboard('zhang') == 6"
+						}
+					]
+				},
+				"zhang_use_0": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s zhang 1",
+						"/summon entity:rebo ~ ~ ~",
+						"/summon entity:zhang_falldown ~ ~24 ~",
+						"/execute as @e[family=reb,type=!entity:rebo] run event entity @s despawn"
+					]
+				},
+				"zhang_sleep_1": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s zhang 2"
+					]
+				},
+				"zhang_use_2": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s zhang 3",
+						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
+						"/summon entity:zhang_b ~ ~ ~",
+						"/summon entity:rebp ~ ~ ~",
+						"/execute as @e[family=reb,type=!entity:rebp] run event entity @s despawn"
+					]
+				},
+				"zhang_sleep_4": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s zhang 5"
+					]
+				},
+				"zhang_use_5": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s zhang 6",
+						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
+						"/summon entity:zhang_b ~ ~ ~",
+						"/summon entity:rebs ~ ~ ~",
+						"/execute as @e[family=reb,type=!entity:rebs] run event entity @s despawn"
+					]
+				},
+				"zhang_sleep_6": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s zhang 7"
+					]
+				},
+				"zhang_back": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s zhang 6",
+						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
+						"/summon entity:zhang_b ~ ~ ~",
+						"/execute as @e[family=reb] run event entity @s despawn"
+					]
+				},
+				"zhang_rebt": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s zhang 8",
+						"/summon entity:rebt ~ ~ ~",
+						"/execute as @e[family=reb,type=!entity:rebt] run event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

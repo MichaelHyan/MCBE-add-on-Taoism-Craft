@@ -1,0 +1,230 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.rebs": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"rebs_a": "query.life_time == 1"
+						},
+						{
+							"rebs_b": "query.life_time == 4"
+						},
+						{
+							"rebs_c": "query.life_time == 7"
+						},
+						{
+							"rebs_d": "query.life_time == 10"
+						},
+						{
+							"rebs_e": "query.life_time == 13"
+						},
+						{
+							"rebs_f": "query.life_time == 16"
+						},
+						{
+							"rebs_g": "query.life_time == 19"
+						},
+						{
+							"rebs_h": "query.life_time == 22"
+						},
+						{
+							"rebs_i": "query.life_time == 25"
+						},
+						{
+							"rebs_j": "query.life_time == 28"
+						},
+						{
+							"rebs_k": "query.life_time == 31"
+						},
+						{
+							"rebs_l": "query.life_time == 34"
+						},
+						{
+							"rebs_m": "query.life_time == 38"
+						},
+						{
+							"rebs_n": "query.life_time == 41"
+						},
+						{
+							"rebs_o": "query.life_time == 45"
+						},
+						{
+							"rebs_p": "query.life_time == 48"
+						},
+						{
+							"rebs_end": "query.life_time >= 54"
+						}
+					]
+				},
+				"rebs_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 哎，还是你会吃哦"
+					]
+				},
+				"rebs_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我上野地里咋个弄吃的"
+					]
+				},
+				"rebs_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 那帮人卖东西要绿宝石"
+					]
+				},
+				"rebs_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 现在人不认钱蛮？"
+					]
+				},
+				"rebs_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我在外头找了个没得人的道观"
+					]
+				},
+				"rebs_f": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 好像是个老道士的"
+					]
+				},
+				"rebs_g": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 没得了，好几千年了"
+					]
+				},
+				"rebs_h": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 那道观的样式，是我那时候的"
+					]
+				},
+				"rebs_i": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我咋个就到几千年后头了"
+					]
+				},
+				"rebs_j": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 不瞒你说，我之前是郎中"
+					]
+				},
+				"rebs_k": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 经常帮老百姓看病"
+					]
+				},
+				"rebs_l": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 这是出了啥事，现在咋个落后成这个样子。。"
+					]
+				},
+				"rebs_m": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 不行，都得想办法把生产搞起来"
+					]
+				},
+				"rebs_n": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我看村里的老匠人还是有点本事的"
+					]
+				},
+				"rebs_o": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 说不定你稍微帮忙推一把。。"
+					]
+				},
+				"rebs_p": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 哎，莫看我啊，我买不起"
+					]
+				},
+				"rebs_end": {
+					"transitions": [],
+					"on_entry": [
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

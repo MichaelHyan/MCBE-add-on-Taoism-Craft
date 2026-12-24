@@ -206,6 +206,28 @@
             },
             "use_item": true,
             "interact_text": "addon.get.items"
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:glutinous_rice_cake"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "hand_rice_cake"
+            },
+            "use_item": false,
+            "interact_text": "addon.get.items"
           }
         ]
       }
@@ -214,7 +236,9 @@
       "hand_wine": {
         "queue_command": {
           "command": [
-            "say 交互成功：酒"
+            "give @p items:sebookf",
+            "summon entity:reb_wine ~ ~ ~",
+            "execute as @e[family=reb,type=!entity:reb_wine] run event entity @s despawn"
           ],
           "target": "self"
         }
@@ -222,7 +246,9 @@
       "hand_fermented_fish": {
         "queue_command": {
           "command": [
-            "say 交互成功：鱼鲊"
+            "give @p items:sebookg",
+            "summon entity:reb_fish ~ ~ ~",
+            "execute as @e[family=reb,type=!entity:reb_fish] run event entity @s despawn"
           ],
           "target": "self"
         }
@@ -230,7 +256,9 @@
       "hand_brocade": {
         "queue_command": {
           "command": [
-            "say 交互成功：绫"
+            "give @p items:sebookh",
+            "summon entity:reb_brocade ~ ~ ~",
+            "execute as @e[family=reb,type=!entity:reb_brocade] run event entity @s despawn"
           ],
           "target": "self"
         }
@@ -238,7 +266,9 @@
       "hand_cured_pork": {
         "queue_command": {
           "command": [
-            "say 交互成功：腊肉"
+            "give @p items:sebooki",
+            "summon entity:reb_pork ~ ~ ~",
+            "execute as @e[family=reb,type=!entity:reb_pork] run event entity @s despawn"
           ],
           "target": "self"
         }
@@ -246,7 +276,9 @@
       "hand_inkstone": {
         "queue_command": {
           "command": [
-            "say 交互成功：砚台"
+            "give @p items:sebookj",
+            "summon entity:reb_inkstone ~ ~ ~",
+            "execute as @e[family=reb,type=!entity:reb_inkstone] run event entity @s despawn"
           ],
           "target": "self"
         }
@@ -254,7 +286,9 @@
       "hand_whip": {
         "queue_command": {
           "command": [
-            "say 交互成功：马鞭"
+            "give @p items:sebookk",
+            "summon entity:reb_whip ~ ~ ~",
+            "execute as @e[family=reb,type=!entity:reb_whip] run event entity @s despawn"
           ],
           "target": "self"
         }
@@ -262,7 +296,9 @@
       "hand_ink_line": {
         "queue_command": {
           "command": [
-            "say 交互成功：墨斗"
+            "give @p items:sebookl",
+            "summon entity:reb_inkline ~ ~ ~",
+            "execute as @e[family=reb,type=!entity:reb_inkline] run event entity @s despawn"
           ],
           "target": "self"
         }
@@ -279,6 +315,16 @@
           "component_groups": [
             "despawn"
           ]
+        }
+      },
+      "hand_rice_cake": {
+        "queue_command": {
+          "command": [
+            "execute as @p[scores={zhang=3}] at @s run summon entity:rebr ~ ~ ~",
+            "execute as @p[scores={zhang=3}] run execute as @e[family=reb,type=!entity:rebr] run event entity @s despawn",
+            "execute as @p[scores={zhang=3}] run scoreboard players set @s zhang 4"
+          ],
+          "target": "self"
         }
       }
     }

@@ -1,0 +1,89 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.rebp": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"rebp_a": "query.life_time == 1"
+						},
+						{
+							"rebp_b": "query.life_time == 4"
+						},
+						{
+							"rebp_c": "query.life_time == 7"
+						},
+						{
+							"rebp_d": "query.life_time == 12"
+						},
+						{
+							"rebp_e": "query.life_time == 15"
+						},
+						{
+							"rebp_end": "query.life_time >= 81"
+						}
+					]
+				},
+				"rebp_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 耶？你这哪来的糯糍？"
+					]
+				},
+				"rebp_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我们那儿上供才做这个"
+					]
+				},
+				"rebp_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 老子找了半天，这地方前不着村后不着店的，你这哪买的？"
+					]
+				},
+				"rebp_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 自己做的嘛，了不得哦"
+					]
+				},
+				"rebp_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 能不能分我一个嘛，我馋得慌"
+					]
+				},
+				"rebp_end": {
+					"transitions": [],
+					"on_entry": [
+						"/execute as @p[scores={zhang=3}] at @s run summon entity:rebq ~ ~ ~",
+						"/execute as @p[scores={zhang=3}] run scoreboard players set @s zhang 1",
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

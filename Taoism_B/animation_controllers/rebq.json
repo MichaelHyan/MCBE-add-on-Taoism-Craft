@@ -1,0 +1,49 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.rebq": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"rebq_a": "query.life_time == 1"
+						},
+						{
+							"rebq_b": "query.life_time == 5"
+						},
+						{
+							"rebq_end": "query.life_time >= 11"
+						}
+					]
+				},
+				"rebq_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 你这人咋个这么抠嘛，一个糯糍都舍不得"
+					]
+				},
+				"rebq_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 算咯，我另找地方去"
+					]
+				},
+				"rebq_end": {
+					"transitions": [],
+					"on_entry": [
+						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}

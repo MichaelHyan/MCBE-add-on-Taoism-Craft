@@ -1,12 +1,16 @@
 {
 	"format_version": "1.8.0",
 	"animation_controllers": {
-		"controller.animation.dragon":{
-			"states":{
-				"base_jeta":{
-					"transitions":[
-						{"notdie":"query.is_alive != 0"},
-						{"die":"query.is_alive == 0 && query.scoreboard('relic') == 1"}
+		"controller.animation.dragon": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"notdie": "query.is_alive != 0"
+						},
+						{
+							"die": "query.is_alive == 0 && query.scoreboard('relic') == 1"
+						}
 					]
 				},
 				"notdie": {
@@ -33,11 +37,13 @@
 						"/function addon",
 						"/recipe give @a items:glutinous_rice_cake",
 						"/scoreboard objectives add zhang dummy",
+						"/scoreboard objectives add zhanginit dummy",
+						"/scoreboard players set @a zhanginit 1",
 						"/scoreboard players set @a zhang 0",
 						"/scoreboard players set @s relic 0"
 					]
 				}
 			}
 		}
- 	}
- }
+	}
+}

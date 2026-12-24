@@ -1,0 +1,206 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.rebr": {
+			"states": {
+				"base_jeta": {
+					"transitions": [
+						{
+							"rebr_a": "query.life_time == 1"
+						},
+						{
+							"rebr_b": "query.life_time == 3"
+						},
+						{
+							"rebr_c": "query.life_time == 6"
+						},
+						{
+							"rebr_d": "query.life_time == 9"
+						},
+						{
+							"rebr_e": "query.life_time == 11"
+						},
+						{
+							"rebr_f": "query.life_time == 14"
+						},
+						{
+							"rebr_g": "query.life_time == 16"
+						},
+						{
+							"rebr_h": "query.life_time == 19"
+						},
+						{
+							"rebr_i": "query.life_time == 21"
+						},
+						{
+							"rebr_j": "query.life_time == 24"
+						},
+						{
+							"rebr_k": "query.life_time == 28"
+						},
+						{
+							"rebr_l": "query.life_time == 31"
+						},
+						{
+							"rebr_m": "query.life_time == 34"
+						},
+						{
+							"rebr_n": "query.life_time == 37"
+						},
+						{
+							"rebr_end": "query.life_time >= 43"
+						}
+					]
+				},
+				"rebr_a": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 这才对嘛"
+					]
+				},
+				"rebr_b": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 哎我问你，现在是啥时候咯"
+					]
+				},
+				"rebr_c": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 那帮人讲的啥子我也听不懂"
+					]
+				},
+				"rebr_d": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 穿的也不认得"
+					]
+				},
+				"rebr_e": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 现在管事（皇帝）的轮到哪个了"
+					]
+				},
+				"rebr_f": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 没得？怪了"
+					]
+				},
+				"rebr_g": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 话说我问你个事"
+					]
+				},
+				"rebr_h": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 你像是修道的"
+					]
+				},
+				"rebr_i": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 不怕被逮去杀头蛮？"
+					]
+				},
+				"rebr_j": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 那是很久之前的事了？不晓得隔了好久了？"
+					]
+				},
+				"rebr_k": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 好了好了，这下坏了"
+					]
+				},
+				"rebr_l": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 我还上哪弄饭吃"
+					]
+				},
+				"rebr_m": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 对了，我叫张亚子"
+					]
+				},
+				"rebr_n": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/say 之后还来找你哈"
+					]
+				},
+				"rebr_end": {
+					"transitions": [],
+					"on_entry": [
+						"/give @p items:sebookf",
+						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
+						"/event entity @s despawn"
+					]
+				}
+			}
+		}
+	}
+}
