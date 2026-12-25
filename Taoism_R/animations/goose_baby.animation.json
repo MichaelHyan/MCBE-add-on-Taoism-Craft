@@ -1,0 +1,37 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.goose.baby_transform": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "scale": 2.0
+        }
+      }
+    },
+    "animation.goose.baby_move": {
+      "anim_time_update": "query.modified_distance_moved",
+      "loop": true,
+      "bones": {
+        "leg0": {
+          "rotation": [ "math.cos(query.anim_time * 38.17) * 80.0", 0.0, 0.0 ]
+        },
+        "leg1": {
+          "rotation": [ "math.cos(query.anim_time * 38.17) * -80.0", 0.0, 0.0 ]
+        }
+      }
+    },
+    "animation.goose.baby_look_at_target": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "query.target_x_rotation * 0.4",
+            "query.target_y_rotation * 0.4",
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

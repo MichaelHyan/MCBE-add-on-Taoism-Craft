@@ -1,0 +1,18 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.goose": {
+      "arrays": {
+        "geometries": {
+          "Array.geo": ["Geometry.default", "Geometry.baby"]
+        },
+        "textures": {
+          "Array.tex": ["Texture.default", "Texture.baby"]
+        }
+      },
+      "geometry": "Array.geo[query.is_baby]",
+      "materials": [ { "*": "Material.default" } ],
+      "textures": [ "Array.tex[query.is_baby]" ]
+    }
+  }
+}

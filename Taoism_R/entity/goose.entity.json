@@ -7,10 +7,12 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/chicken"
+        "default": "textures/entity/goose",
+        "baby": "textures/entity/goose_baby"
       },
       "geometry": {
-        "default": "geometry.goose"
+        "default": "geometry.goose",
+        "baby": "geometry.goose_baby"
       },
       "animations": {
         "idle": "animation.goose.idle",
@@ -19,12 +21,20 @@
         "sit": "animation.goose.sit",
         "hurt": "animation.goose.hurt",
         "attack": "animation.goose.attack",
-        "general": "controller.animation.goose.general"
+        "general": "controller.animation.goose.general",
+        "baby_move": "animation.goose.baby_move",
+        "baby_transform": "animation.goose.baby_transform",
+        "baby_look_at_target": "animation.goose.baby_look_at_target"
       },
       "scripts": {
-        "animate": ["general"]
+        "animate": [
+          { "general": "!query.is_baby" },
+          { "baby_move": "query.is_baby ? query.modified_move_speed : 0.0" },
+          { "baby_transform": "query.is_baby" },
+          { "baby_look_at_target": "query.is_baby" }
+        ]
       },
-      "render_controllers": ["controller.render.default"],
+      "render_controllers": ["controller.render.goose"],
       "spawn_egg": {
         "base_color": "#e2e2e2",
         "overlay_color": "#c96f2e"

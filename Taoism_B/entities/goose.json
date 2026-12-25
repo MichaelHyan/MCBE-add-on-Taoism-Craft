@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.0",
+  "format_version": "1.21.0",
   "minecraft:entity": {
     "description": {
       "identifier": "entity:goose",
@@ -9,46 +9,80 @@
     },
     "component_groups": {
       "goose:free": {
+        "minecraft:behavior.random_swim": { "priority": 9, "speed_multiplier": 1.0, "interval": 40, "xz_dist": 10 },
+        "minecraft:behavior.random_stroll": { "priority": 10, "speed_multiplier": 1.0 },
+        "minecraft:behavior.look_at_player": { "priority": 11, "look_distance": 8 },
+        "minecraft:behavior.random_look_around": { "priority": 12, "look_distance": 8 }
+      },
+      "goose:tempt": {
+        "minecraft:behavior.tempt": {
+          "priority": 5,
+          "speed_multiplier": 1.0,
+          "items": [
+            "cod", "salmon", "tropical_fish", "pufferfish",
+            "wheat_seeds", "beetroot_seeds", "melon_seeds", "pumpkin_seeds", "torchflower_seeds", "pitcher_pod"
+          ]
+        }
+      },
+      "goose:attacker": {
         "minecraft:behavior.hurt_by_target": { "priority": 1 },
         "minecraft:behavior.melee_attack": {
-          "priority": 4,
+          "priority": 5,
           "speed_multiplier": 1.2,
           "track_target": true,
           "target_dist": 0,
           "max_dist": 2
-        },
-        "minecraft:behavior.random_swim": { "priority": 6, "speed_multiplier": 1.0, "interval": 40, "xz_dist": 10 },
-        "minecraft:behavior.random_stroll": { "priority": 7, "speed_multiplier": 1.0 },
-        "minecraft:behavior.look_at_player": { "priority": 8, "look_distance": 8 },
-        "minecraft:behavior.random_look_around": { "priority": 9, "look_distance": 8 }
-      },
-      "goose:sitting": {
-        "minecraft:is_sitting": {},
-        "minecraft:behavior.stay_while_sitting": { "priority": 0 }
-      },
-      "goose:hurt_state": {
-        "minecraft:variant": { "value": 1 },
-        "minecraft:timer": {
-          "looping": false,
-          "time": 0.5,
-          "time_down_event": { "event": "goose:hurt_end", "target": "self" }
         }
       },
-      "goose:attack_state": {
-        "minecraft:variant": { "value": 2 },
-        "minecraft:timer": {
-          "looping": false,
-          "time": 0.8,
-          "time_down_event": { "event": "goose:attack_end", "target": "self" }
+      "goose:wild": {
+        "minecraft:tameable": {
+          "probability": 1.0,
+          "tame_items": [
+            "cod", "salmon", "tropical_fish", "pufferfish",
+            "wheat_seeds", "beetroot_seeds", "melon_seeds", "pumpkin_seeds", "torchflower_seeds", "pitcher_pod"
+          ],
+          "tame_event": { "event": "goose:on_tamed", "target": "self" }
+        }
+      },
+      "goose:adult": {
+        "minecraft:breedable": {
+          "require_tame": true,
+          "allow_sitting": true,
+          "breeds_with": {
+            "mate_type": "entity:goose",
+            "baby_type": "entity:goose",
+            "breed_event": {
+              "event": "minecraft:entity_born",
+              "target": "baby"
+            }
+          },
+          "breed_items": [
+            "cod", "salmon", "tropical_fish", "pufferfish",
+            "wheat_seeds", "beetroot_seeds", "melon_seeds", "pumpkin_seeds", "torchflower_seeds", "pitcher_pod"
+          ]
+        },
+        "minecraft:behavior.breed": {
+          "priority": 2,
+          "speed_multiplier": 1.0
         }
       },
       "goose:tamed": {
         "minecraft:is_tamed": {},
-        "minecraft:behavior.follow_owner": { "priority": 6, "speed_multiplier": 1.0, "start_distance": 10, "stop_distance": 2 },
+        "minecraft:sittable": {}
+      },
+      "goose:tamed_follow": {
+        "minecraft:behavior.follow_owner": {
+          "priority": 4,
+          "speed_multiplier": 1.0,
+          "start_distance": 10,
+          "stop_distance": 2
+        }
+      },
+      "goose:tamed_attacker": {
         "minecraft:behavior.owner_hurt_by_target": { "priority": 1 },
         "minecraft:behavior.owner_hurt_target": { "priority": 2 },
         "minecraft:behavior.nearest_attackable_target": {
-          "priority": 3,
+          "priority": 6,
           "reselect_targets": true,
           "within_radius": 16,
           "must_see": true,
@@ -63,39 +97,20 @@
               "max_dist": 16
             }
           ]
-        },
-        "minecraft:interact": {
-          "interactions": [
-            {
-              "on_interact": {
-                "filters": {
-                  "all_of": [
-                    { "test": "is_family", "subject": "other", "value": "player" },
-                    { "test": "is_sitting", "subject": "self", "operator": "==", "value": false },
-                    { "test": "has_equipment", "subject": "other", "domain": "hand", "operator": "==", "value": "minecraft:air" }
-                  ]
-                },
-                "event": "goose:sit",
-                "target": "self"
-              },
-              "interact_text": "action.interact.sit"
-            },
-            {
-              "on_interact": {
-                "filters": {
-                  "all_of": [
-                    { "test": "is_family", "subject": "other", "value": "player" },
-                    { "test": "is_sitting", "subject": "self", "operator": "==", "value": true },
-                    { "test": "has_equipment", "subject": "other", "domain": "hand", "operator": "==", "value": "minecraft:air" }
-                  ]
-                },
-                "event": "goose:stand",
-                "target": "self"
-              },
-              "interact_text": "action.interact.stand"
-            }
-          ]
         }
+      },
+      "goose:baby": {
+        "minecraft:is_baby": {},
+        "minecraft:scale": { "value": 0.5 },
+        "minecraft:ageable": {
+          "duration": 1200,
+          "feed_items": [
+            "cod", "salmon", "tropical_fish", "pufferfish",
+            "wheat_seeds", "beetroot_seeds", "melon_seeds", "pumpkin_seeds", "torchflower_seeds", "pitcher_pod"
+          ],
+          "grow_up": { "event": "goose:grow_up", "target": "self" }
+        },
+        "minecraft:behavior.follow_parent": { "priority": 8, "speed_multiplier": 1.1 }
       }
     },
     "components": {
@@ -119,6 +134,7 @@
       "minecraft:jump.static": { "jump_power": 0.6 },
       "minecraft:can_climb": {},
       "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:behavior.stay_while_sitting": { "priority": 3 },
       "minecraft:buoyant": {
         "apply_gravity": true,
         "base_buoyancy": 1.0,
@@ -138,7 +154,6 @@
       "minecraft:nameable": {},
       "minecraft:leashable": {},
       "minecraft:leashable_to": {},
-      "minecraft:sittable": {},
       "minecraft:follow_range": { "value": 16, "max": 32 },
       "minecraft:loot": { "table": "loot_tables/entities/goose.json" },
       "minecraft:hurt_on_condition": {
@@ -155,17 +170,6 @@
         "range": 3.0,
         "event_name": "ambient"
       },
-      "minecraft:timer": {
-        "looping": true,
-        "time": 1.3,
-        "time_down_event": { "event": "goose:try_attack", "target": "self" },
-        "filters": { "test": "has_target", "subject": "self", "operator": "==", "value": true }
-      },
-      "minecraft:tameable": {
-        "probability": 1.0,
-        "tame_items": ["minecraft:cod", "minecraft:salmon", "minecraft:tropical_fish", "minecraft:pufferfish"],
-        "tame_event": { "event": "goose:on_tamed", "target": "self" }
-      },
       "minecraft:damage_sensor": {
         "triggers": [
           {
@@ -177,28 +181,57 @@
       }
     },
     "events": {
-      "minecraft:entity_spawned": { "add": { "component_groups": ["goose:free"] } },
-      "goose:on_tamed": { "add": { "component_groups": ["goose:tamed"] } },
-      "goose:sit": {
-        "remove": { "component_groups": ["goose:free"] },
-        "add": { "component_groups": ["goose:sitting"] }
+      "minecraft:entity_spawned": {
+        "randomize": [
+          {
+            "weight": 9,
+            "add": { "component_groups": ["goose:free", "goose:tempt", "goose:attacker", "goose:adult", "goose:wild"] }
+          },
+          {
+            "weight": 1,
+            "add": { "component_groups": ["goose:free", "goose:baby", "goose:wild"] }
+          }
+        ]
       },
-      "goose:stand": {
-        "remove": { "component_groups": ["goose:sitting"] },
-        "add": { "component_groups": ["goose:free"] }
+      "minecraft:entity_born": {
+        "sequence": [
+          {
+            "filters": { "test": "is_tamed" },
+            "add": { "component_groups": ["goose:free", "goose:baby", "goose:tamed", "goose:tamed_follow"] }
+          },
+          {
+            "filters": { "test": "is_tamed", "value": false },
+            "add": { "component_groups": ["goose:free", "goose:baby", "goose:wild"] }
+          }
+        ]
       },
-      "goose:try_attack": {
-        "add": { "component_groups": ["goose:attack_state"] },
-        "remove": { "component_groups": ["goose:hurt_state"] },
-        "play_sound": { "sound": "goose.say" }
+      "goose:grow_up": {
+        "sequence": [
+          { "remove": { "component_groups": ["goose:baby"] } },
+          { "add": { "component_groups": ["goose:adult", "goose:tempt", "goose:free", "goose:attacker"] } },
+          {
+            "filters": { "test": "has_component", "subject": "self", "operator": "==", "value": "minecraft:is_tamed" },
+            "add": { "component_groups": ["goose:tamed_attacker", "goose:tamed_follow"] }
+          }
+        ]
       },
-      "goose:attack_end": { "remove": { "component_groups": ["goose:attack_state"] } },
+      "goose:on_tamed": {
+        "sequence": [
+          { "remove": { "component_groups": ["goose:wild"] } },
+          { "add": { "component_groups": ["goose:tamed"] } },
+          {
+            "filters": { "test": "has_component", "subject": "self", "operator": "!=", "value": "minecraft:is_baby" },
+            "add": { "component_groups": ["goose:tamed_follow", "goose:tamed_attacker", "goose:attacker", "goose:adult", "goose:tempt", "goose:free"] }
+          },
+          {
+            "filters": { "test": "has_component", "subject": "self", "operator": "==", "value": "minecraft:is_baby" },
+            "add": { "component_groups": ["goose:tamed_follow"] }
+          }
+        ]
+      },
       "goose:on_hurt": {
-        "add": { "component_groups": ["goose:hurt_state"] },
-        "remove": { "component_groups": ["goose:attack_state"] },
         "play_sound": { "sound": "goose.hurt" }
-      },
-      "goose:hurt_end": { "remove": { "component_groups": ["goose:hurt_state"] } }
+      }
     }
   }
 }

@@ -8,9 +8,9 @@
           "animations": ["idle"],
           "blend_transition": 0.2,
           "transitions": [
-            { "hurt": "query.variant == 1" },
-            { "attack": "query.variant == 2 && !query.is_in_water" },
             { "sit": "query.is_sitting" },
+            { "hurt": "query.hurt_time > 0.0 && !query.is_sitting" },
+            { "attack": "variable.attack_time > 0.0 && !query.is_in_water && !query.is_sitting" },
             { "swim": "query.is_in_water" },
             { "walk": "query.is_moving" }
           ]
@@ -19,9 +19,9 @@
           "animations": ["walk"],
           "blend_transition": 0.2,
           "transitions": [
-            { "hurt": "query.variant == 1" },
-            { "attack": "query.variant == 2 && !query.is_in_water" },
             { "sit": "query.is_sitting" },
+            { "hurt": "query.hurt_time > 0.0 && !query.is_sitting" },
+            { "attack": "variable.attack_time > 0.0 && !query.is_in_water && !query.is_sitting" },
             { "swim": "query.is_in_water" },
             { "idle": "!query.is_moving" }
           ]
@@ -30,8 +30,8 @@
           "animations": ["swim"],
           "blend_transition": 0.2,
           "transitions": [
-            { "hurt": "query.variant == 1" },
             { "sit": "query.is_sitting && !query.is_in_water" },
+            { "hurt": "query.hurt_time > 0.0 && !query.is_sitting" },
             { "idle": "!query.is_in_water && !query.is_moving" },
             { "walk": "!query.is_in_water && query.is_moving" }
           ]
@@ -40,28 +40,25 @@
           "animations": ["sit"],
           "blend_transition": 0.2,
           "transitions": [
-            { "hurt": "query.variant == 1" },
             { "idle": "!query.is_sitting" }
           ]
         },
         "hurt": {
-          "animations": [
-            "hurt",
-            { "walk": "query.is_moving && !query.is_in_water ? 1.0 : 0.0" }
-          ],
+          "animations": ["hurt"],
           "blend_transition": 0.1,
           "transitions": [
-            { "idle": "query.variant != 1" }
+            { "sit": "query.is_sitting" },
+            { "attack": "query.hurt_time <= 0.0 && variable.attack_time > 0.0 && !query.is_in_water" },
+            { "idle": "query.hurt_time <= 0.0" }
           ]
         },
         "attack": {
-          "animations": [
-            "attack",
-            { "walk": "query.is_moving ? 1.0 : 0.0" }
-          ],
+          "animations": ["attack"],
           "blend_transition": 0.1,
           "transitions": [
-            { "idle": "query.variant != 2 || query.is_in_water" }
+            { "sit": "query.is_sitting" },
+            { "hurt": "query.hurt_time > 0.0" },
+            { "idle": "query.all_animations_finished" }
           ]
         }
       }
