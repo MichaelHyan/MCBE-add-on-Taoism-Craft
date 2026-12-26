@@ -5,6 +5,7 @@
 			"states":{
 				"base_jeta":{
 					"transitions":[
+						{"shield_dash":"query.get_equipped_item_name=='shield' && variable.attack_time && query.scoreboard('shieldch') >= 0"},
 						{"shield_sprint":"query.get_equipped_item_name=='shield' && query.is_sprinting"},
 						{"shield_defra":"query.get_equipped_item_name=='shield' && query.is_sneaking && query.scoreboard('shieldch') < 1"},
 						{"shield_defrb":"query.get_equipped_item_name=='shield' && query.is_sneaking && query.scoreboard('shieldch') < 5 && query.scoreboard('shieldch') >= 1"},
@@ -20,7 +21,22 @@
 						{"shield_defj":"query.get_equipped_item_name=='shield' && query.is_sneaking && query.scoreboard('shieldch') == 14"},
 						{"shield_defk":"query.get_equipped_item_name=='shield' && query.is_sneaking && query.scoreboard('shieldch') == 15"},
 						{"shield_defl":"query.get_equipped_item_name=='shield' && query.is_sneaking && query.scoreboard('shieldch') == 16"},
-						{"shield_release":"query.get_equipped_item_name=='shield' && !query.is_sneaking && query.scoreboard('shieldch') >= 15"}
+						{"shield_release":"query.get_equipped_item_name=='shield' && !query.is_sneaking && query.scoreboard('shieldch') >= 15"},
+						{"shield_reset":"query.get_equipped_item_name=='shield' && !query.is_sneaking && query.scoreboard('shieldch') > 0 && query.scoreboard('shieldch') < 15"},
+						{"shield_cd":"query.scoreboard('shieldch') < 0"}
+					]
+				},
+				"shield_dash": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+                        "/scriptevent taoism:dash",
+						"/scriptevent taoism:dash",
+						"/scriptevent taoism:push",
+						"/scoreboard players set @s shieldch -20"
 					]
 				},
 				"shield_sprint": {
@@ -31,7 +47,8 @@
 					],
 					"on_entry": [
                         "/particle minecraft:cauldron_explosion_emitter ~ ~ ~",
-						"/damage @e[type=!player,family=!taoism,type=!item,r=2] 4",
+						"/scriptevent taoism:push",
+						"/damage @e[type=!player,family=!taoism,type=!item,r=2] 4 entity_attack entity @s",
 						"/effect @s resistance 1 3 true"
 					]
 				},
@@ -210,11 +227,32 @@
 					"on_entry": [
 						"/particle minecraft:smash_ground_particle ~~~",
 						"/damage @e[type=!player,family=!taoism,type=!item,r=3] 5",
+						"/scriptevent taoism:push",
 						"/summon wind_charge_projectile",
 						"/effect @s strength 3 3 true",
-						"/effect @s resistance 1 3 true",
+						"/effect @s resistance 3 5 true",
 						"/scoreboard players set @s shieldch 0",
 						"/title @s actionbar §7§0||||||||||"
+					]
+				},
+				"shield_reset": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s shieldch 0"
+					]
+				},
+				"shield_cd": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players add @s shieldch 1"
 					]
 				}
 			}

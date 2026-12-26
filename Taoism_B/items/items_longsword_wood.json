@@ -28,9 +28,9 @@
           "default":"longsword_wood"
         }
       },
-      "minecraft:damage":4,
+      "minecraft:damage":5,
       "minecraft:durability":{
-        "max_durability":59
+        "max_durability":89
       },
       "minecraft:repairable": {
   "repair_items": [

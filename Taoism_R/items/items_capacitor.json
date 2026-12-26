@@ -1,0 +1,14 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:capacitor",
+      "category": "Nature"
+    },
+
+    "components": {
+      "minecraft:icon": "capacitor",
+      "minecraft:render_offsets": "gourd"
+    }
+  }
+}

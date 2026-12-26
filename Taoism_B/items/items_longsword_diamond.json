@@ -28,9 +28,9 @@
           "default":"longsword_diamond"
         }
       },
-      "minecraft:damage":7,
+      "minecraft:damage":8,
       "minecraft:durability":{
-        "max_durability":1561
+        "max_durability":2342
       },
       "minecraft:repairable":{
         "repair_items":[

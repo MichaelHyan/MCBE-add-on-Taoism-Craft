@@ -3,9 +3,12 @@
 // 调试指令：
 //   /scriptevent taoism:push   把身边 3 格内的生物向外推开
 //   /scriptevent taoism:dash   把自己朝视线方向推出去
+//   /scriptevent taoism:up     把自己垂直向上推出去
+//   /scriptevent taoism:down   把自己垂直向下压下去
 //
 // 推开用 applyImpulse，某些实体不支持时退化为 teleport 微移；
-// 玩家自身用 applyKnockback（2.0 签名），失败再走 applyImpulse。
+// 玩家自身不吃 applyImpulse，一律走 applyKnockback（2.0 签名）。
+// 三个方向（水平 + 垂直）都参与计算，抬头能往上冲、脚下也能被掀起来。
 import { world, system } from "@minecraft/server";
 
 // 推开的范围（格）
@@ -13,10 +16,18 @@ const PUSH_RADIUS = 3;
 // 基础推力
 const PUSH_FORCE = 1.2;
 // 附加的向上分量，让实体离地一点更好看
-const PUSH_LIFT = 0.15;
+// （重力约 0.08/tick²，0.15 只升 0.14 格，调到 0.4 才有明显离地感）
+const PUSH_LIFT = 0.4;
 // 把自己往前推的力度
-const DASH_FORCE = 2.8;
-const DASH_LIFT = 0.12;
+const DASH_FORCE = 1;
+const DASH_LIFT = 0.5;
+// 把自己往上抬的力度
+const UP_FORCE = 0.8;
+// 把自己往下压的力度
+const DOWN_FORCE = 1.8;
+// 垂直推时附带的水平分力：applyKnockback 水平为 0 时容易被引擎吞掉，
+// 给一点点分力才能真的吃到垂直速度。
+const VERTICAL_SIDE = 0.2;
 // 从来源实体反查最近玩家的范围（格）
 const NEAR_RADIUS = 16;
 
@@ -106,17 +117,39 @@ function notifyNoPlayer(id) {
   }
 }
 
-// 对单个实体施加向外推力；applyImpulse 不支持的实体退化为 teleport 微移
-function pushEntity(e, nx, nz, force, lift) {
+// 对单个实体施加三维推力（nx/ny/nz 为单位方向，可含垂直分量）
+function pushEntity(e, nx, ny, nz, force, lift) {
+  const vy = ny * force + lift;
+
+  // 玩家不吃 applyImpulse，必须走 applyKnockback
+  // 2.0 签名：applyKnockback(水平力度, 垂直力度, 方向X, 方向Z)
+  if (isPlayer(e)) {
+    const h = Math.sqrt(nx * nx + nz * nz);
+    try {
+      if (h > 0.001) {
+        e.applyKnockback(force * h, vy, nx / h, nz / h);
+      } else {
+        e.applyKnockback(0, vy, 1, 0);
+      }
+      return;
+    } catch (err) {
+      // 旧签名或不可用 → 继续走下面的兜底
+    }
+  }
+
   try {
-    e.applyImpulse({ x: nx * force, y: lift, z: nz * force });
+    e.applyImpulse({ x: nx * force, y: vy, z: nz * force });
     return;
   } catch (err) {
     // 某些实体不支持 applyImpulse → 兜底微移
   }
   try {
     const loc = e.location;
-    e.teleport({ x: loc.x + nx * 0.3, y: loc.y, z: loc.z + nz * 0.3 });
+    e.teleport({
+      x: loc.x + nx * 0.3,
+      y: loc.y + ny * 0.3,
+      z: loc.z + nz * 0.3,
+    });
   } catch (err2) {}
 }
 
@@ -142,20 +175,22 @@ function pushAway(player) {
 
     const loc = e.location;
     const dx = loc.x - center.x;
+    const dy = loc.y - center.y;
     const dz = loc.z - center.z;
-    const d = Math.sqrt(dx * dx + dz * dz);
+    const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
     // 与圆心重合时随便挑个方向，避免除零
     const nx = d < 0.001 ? 1 : dx / d;
+    const ny = d < 0.001 ? 0 : dy / d;
     const nz = d < 0.001 ? 0 : dz / d;
 
     // 越靠近圆心推得越猛（上限 1.4 倍）
     const k = PUSH_FORCE * Math.min(1.4, 0.7 + (PUSH_RADIUS - d) / PUSH_RADIUS);
-    pushEntity(e, nx, nz, k, PUSH_LIFT);
+    pushEntity(e, nx, ny, nz, k, PUSH_LIFT);
   }
 }
 
-// 把自己朝视线方向推出去
+// 把自己朝视线方向推出去（含俯仰）
 function dashForward(player) {
   let dir;
   try {
@@ -165,15 +200,23 @@ function dashForward(player) {
   }
   if (!dir) return;
 
-  const len = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
+  const len = Math.sqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
   if (len < 0.001) return;
   const nx = dir.x / len;
+  const ny = dir.y / len;
   const nz = dir.z / len;
+
+  const vy = ny * DASH_FORCE + DASH_LIFT;
+  const h = Math.sqrt(nx * nx + nz * nz);
 
   // 2.0 签名：applyKnockback(水平力度, 垂直力度, 方向X, 方向Z)
   try {
     if (typeof player.applyKnockback === "function") {
-      player.applyKnockback(DASH_FORCE, DASH_LIFT, nx, nz);
+      if (h > 0.001) {
+        player.applyKnockback(DASH_FORCE * h, vy, nx / h, nz / h);
+      } else {
+        player.applyKnockback(0, vy, 1, 0);
+      }
       return;
     }
   } catch (err) {
@@ -181,8 +224,67 @@ function dashForward(player) {
   }
 
   try {
-    player.applyImpulse({ x: nx * DASH_FORCE, y: DASH_LIFT, z: nz * DASH_FORCE });
+    player.applyImpulse({ x: nx * DASH_FORCE, y: vy, z: nz * DASH_FORCE });
   } catch (err2) {}
+}
+
+// 取玩家朝向的水平单位向量（朝向近乎竖直时回落到 +X）
+function viewHorizontal(player) {
+  let dx = 1;
+  let dz = 0;
+  try {
+    const dir = player.getViewDirection();
+    const h = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
+    if (h > 0.001) {
+      dx = dir.x / h;
+      dz = dir.z / h;
+    }
+  } catch (err) {
+    // 忽略
+  }
+  return { x: dx, z: dz };
+}
+
+// 垂直方向施力：附带极小水平分力，让 applyKnockback 的垂直分量真正生效
+function applyVertical(player, vy) {
+  // 先清掉当前垂直速度，再施加新动量，避免被旧速度抵消
+  try {
+    if (typeof player.clearVelocity === "function") player.clearVelocity();
+  } catch (err) {}
+  const dir = viewHorizontal(player);
+
+  // 2.0 签名：applyKnockback(水平力度, 垂直力度, 方向X, 方向Z)
+  try {
+    if (typeof player.applyKnockback === "function") {
+      player.applyKnockback(VERTICAL_SIDE, vy, dir.x, dir.z);
+      return;
+    }
+  } catch (err) {
+    // 旧签名或不可用 → 兜底
+  }
+
+  try {
+    player.applyImpulse({ x: dir.x * VERTICAL_SIDE, y: vy, z: dir.z * VERTICAL_SIDE });
+    return;
+  } catch (err2) {}
+  try {
+    const loc = player.location;
+    player.teleport({
+      x: loc.x,
+      y: loc.y + (vy > 0 ? 0.5 : -0.5),
+      z: loc.z,
+    });
+  } catch (err3) {}
+}
+
+// 把自己垂直向上推出去
+function pushUp(player) {
+  applyVertical(player, UP_FORCE);
+}
+
+// 把自己垂直向下压下去
+function pushDown(player) {
+  applyVertical(player, -DOWN_FORCE);
 }
 
 // ------------------------------------------------------------ 初始化
@@ -190,7 +292,12 @@ function dashForward(player) {
 export function initPush() {
   try {
     system.afterEvents.scriptEventReceive.subscribe(function (ev) {
-      if (ev.id !== "taoism:push" && ev.id !== "taoism:dash") return;
+      if (
+        ev.id !== "taoism:push" &&
+        ev.id !== "taoism:dash" &&
+        ev.id !== "taoism:up" &&
+        ev.id !== "taoism:down"
+      ) return;
 
       const player = resolvePlayer(ev);
       if (!player) {
@@ -204,6 +311,10 @@ export function initPush() {
             pushAway(player);
           } else if (ev.id === "taoism:dash") {
             dashForward(player);
+          } else if (ev.id === "taoism:up") {
+            pushUp(player);
+          } else if (ev.id === "taoism:down") {
+            pushDown(player);
           }
         } catch (err) {
           // 玩家可能已离线

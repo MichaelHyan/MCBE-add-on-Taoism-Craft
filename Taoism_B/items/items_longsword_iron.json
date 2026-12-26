@@ -28,9 +28,9 @@
           "default":"longsword_iron"
         }
       },
-      "minecraft:damage":6,
+      "minecraft:damage":7,
       "minecraft:durability":{
-        "max_durability":250
+        "max_durability":375
       },
       "minecraft:repairable":{
         "repair_items":[

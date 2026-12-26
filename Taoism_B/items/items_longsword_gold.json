@@ -28,9 +28,9 @@
           "default":"longsword_gold"
         }
       },
-      "minecraft:damage":4,
+      "minecraft:damage":5,
       "minecraft:durability":{
-        "max_durability":32
+        "max_durability":48
       },
       "minecraft:repairable":{
         "repair_items":[

@@ -1,0 +1,49 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.tool":{
+			"states":{
+				"base_jeta":{
+					"transitions":[
+						{"spear":"query.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_spear') && query.is_sprinting"},
+						{"shovel":"(query.get_equipped_item_name=='wooden_shovel' || query.get_equipped_item_name=='stone_shovel' || query.get_equipped_item_name=='copper_shovel' || query.get_equipped_item_name=='iron_shovel' || query.get_equipped_item_name=='golden_shovel' || query.get_equipped_item_name=='diamond_shovel' || query.get_equipped_item_name=='netherite_shovel') && query.scoreboard('shieldch') >= 0 && query.vertical_speed <= -1 && variable.attack_time"},
+						{"axe":"(query.get_equipped_item_name=='wooden_axe' || query.get_equipped_item_name=='stone_axe' || query.get_equipped_item_name=='copper_axe' || query.get_equipped_item_name=='iron_axe' || query.get_equipped_item_name=='golden_axe' || query.get_equipped_item_name=='diamond_axe' || query.get_equipped_item_name=='netherite_axe') && query.vertical_speed <= -1 && variable.attack_time"}
+					]
+				},
+				"spear": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/effect @s speed 1 1 true"
+					]
+				},
+				"shovel": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard objectives add shieldch dummy",
+						"/scoreboard players set @s shieldch -10",
+						"/scriptevent taoism:up"
+					]
+				},
+				"axe": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/effect @s strength 1 2 true",
+						"/scriptevent taoism:down"
+					]
+				}
+			}
+		}
+ 	}
+ }

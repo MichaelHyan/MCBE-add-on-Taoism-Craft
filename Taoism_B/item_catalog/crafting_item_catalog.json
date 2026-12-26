@@ -301,7 +301,8 @@
               "items:rapid_crossbow",
               "items:pack_private",
               "items:pack_public",
-              "items:map_taoism"
+              "items:map_taoism",
+              "items:capacitor"
             ]
           },
           {

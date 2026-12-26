@@ -739,6 +739,9 @@
     },
     "talisman_k": {
       "textures": "textures/items/talisman_k.png"
+    },
+    "capacitor": {
+      "textures": "textures/items/capacitor.png"
     }
   }
 }

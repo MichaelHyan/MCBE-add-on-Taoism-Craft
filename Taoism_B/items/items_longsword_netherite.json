@@ -28,9 +28,9 @@
           "default":"longsword_netherite"
         }
       },
-      "minecraft:damage":8,
+      "minecraft:damage":9,
       "minecraft:durability":{
-        "max_durability":2031
+        "max_durability":3046
       },
       "minecraft:repairable":{
         "repair_items":[
