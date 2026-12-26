@@ -7,7 +7,7 @@ generate_all.py —— 统一生成入口，一次跑完全部生成脚本
     1. gen_readme_texture.py    other/readme_modify.md -> other/readme_modify_texture.md
     2. gen_guide_data.py        other/readme_modify_texture.md -> Taoism_B/scripts/guide_data.js
     3. gen_guide_interact.py    Taoism_B/lines/guide_interact.md -> Taoism_B/entities/guide.json
-    4. gen_rec_interact.py      Taoism_B/lines/rec_list.md -> Taoism_B/entities/rec.json
+    4. gen_rec_data.py          Taoism_B/lines/rec_list.md (+rec_exchange.md) -> Taoism_B/scripts/rec_data.js
     5. gen_welcome_book.py      templet.mcstructure -> wb_book.json + welcome_book.mcstructure
     6. gen_storage_names.py     Taoism_R/texts/zh_CN.lang -> Taoism_B/scripts/storage_names.js
     7. gen_pack_icon.py         manifest 版本 -> Taoism_B / Taoism_R 的 pack_icon.png
@@ -42,7 +42,7 @@ STEPS = [
     ("gen_readme_texture.py", "生成 readme 特殊备份（合成表图换资源包贴图）"),
     ("gen_guide_data.py", "解析 md 生成 guide_data.js"),
     ("gen_guide_interact.py", "生成 guide.json 交互项与 say 事件"),
-    ("gen_rec_interact.py", "生成 rec.json 交互项与加分事件"),
+    ("gen_rec_data.py", "解析 md 生成 rec_data.js"),
     ("gen_welcome_book.py", "生成欢迎书 loot 表与结构"),
     ("gen_storage_names.py", "从语言文件生成 storage_names.js"),
     ("gen_pack_icon.py", "读 manifest 版本生成两个包的 pack_icon.png"),
