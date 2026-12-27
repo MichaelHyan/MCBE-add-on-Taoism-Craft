@@ -1,0 +1,35 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "items:costume_hanfu_3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SBS",
+      "SDS"
+    ],
+    "key": {
+      "S": {
+        "item": "string"
+      },
+      "B": {
+        "item": "items:brocade"
+      },
+      "D": {
+        "item": "minecraft:yellow_dye"
+      }
+    },
+    "unlock": [
+      {
+        "item": "items:brocade"
+      }
+    ],
+    "result": {
+      "item": "items:costume_hanfu_3",
+      "count": 1
+    }
+  }
+}

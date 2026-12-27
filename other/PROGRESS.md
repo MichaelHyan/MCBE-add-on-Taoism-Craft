@@ -127,20 +127,23 @@
 2.3 绫：items:brocade，通用物品，没有使用效果
    > **[已完成]** 通用物品，无使用效果。贴图为斜向布卷 + 散开布尾。
 2.3.1 古装：id自行决定，套用已有饰品代码，分部位，使用绫合成，需要物品和皮肤贴图
-   > **[部分完成]** 4 部位全部完成（已核对代码）：
-   >
-   > | 部位 | id | attachable | 护甲槽 | 防御 | 堆叠 |
-   > |---|---|---|---|---|---|
-   > | 首服 | `items:costume_helmet` | `costume_helmet.entity.json` | `slot.armor.head` | 1 | 1 |
-   > | 上衣 | `items:costume_chestplate` | `costume_chestplate.entity.json` | `slot.armor.chest` | 1 | 1 |
-   > | 下裳 | `items:costume_leggings` | `costume_leggings.entity.json` | `slot.armor.legs` | 1 | 1 |
-   > | 足衣 | `items:costume_boots` | `costume_boots.entity.json` | `slot.armor.feet` | 1 | 1 |
-   >
-   > 共用资源：物品图标 `textures/items/costume.png`（32×32）、
-   > 实体贴图 `textures/entity/costume.png`（64×64）、几何 `geometry.accessory_*`（复用项目原有）、
-   > 语言键双格式，类型标签沿用项目已有的「头部饰品/胸部饰品/腿部饰品/足部饰品」。
-   >
-   > **未做**：绫合成古装的配方。
+   > **[已完成 2026-12-05 · 皮肤套装 7 件]** 按用户提供的 7 张皮肤新增 7 件古装（均挂 `slot.armor.chest`，防御 4，堆叠 1）：
+   > - `items:costume_hanfu_1` / `costume_hanfu_2` / `costume_hanfu_3` / `costume_ruqun_1` / `costume_ruqun_2` / `costume_ruqun_3` / `costume_elder`
+   > - 贴图 `textures/entity/costume_*.png`（7 张，均 64×64）：统一剔除头部层（base `0,0-32,16` + overlay `32,0-64,16`），
+   >   按 `costume_marks.json` 标注的 3 张（襦裙1/2/3）补全（原透明保持透明）
+   > - **补色算法（最终版）**：同一 UV 面内从洞边缘向内扩散取均值；整面被剔除时回采对应 base 面（overlay 用），
+   >   再退到该 cube 中位数。早期版本跨面采样导致襦裙1 背/腿出现红色杂色，已修正（校验 0 异常像素）
+   > - 几何两套（均 5 骨：body / 左右臂 / 左右腿，UV 走 **base 层**，inflate 0.35）：
+   >   - `models/entity/accessory_costume_base.geo.json`（手臂 4 宽）→ 汉服 1~3、长老汉服
+   >   - `models/entity/accessory_costume_slim.geo.json`（手臂 3 宽，襦裙皮肤是纤细版）→ 襦裙 1~3
+   > - 每件：BP `items/items_costume_*.json` + RP `items/items_costume_*.json` + attachable `costume_*.entity.json`
+   > - 同步：5 个 lang（各 +7 条）、`scripts/storage_names.js`、`item_catalog/crafting_item_catalog.json`
+   > - 标注工具 / 临时对比图（`D:/新建文件夹/`）验收后已删除，标记数据仅保留在本次记录中
+   > - **旧古装已删**：`items:costume`（四件合并那版）的 BP / RP / attachable / `accessory_costume.geo.json` 及语言键、清单项全部移除；
+   >   `textures/entity/costume.png` 已于 2026-12-05 一并删除（无引用）；`textures/items/costume.png`（图标，7 件共用）保留
+   > - **合成配方（已完成 2026-12-05）**：7 张 shaped 配方 `recipes/costume_*.json`，pattern `["SBS","SDS"]`，
+   >   S = `string`（4 个线）、B = `items:brocade`（1 个绫）、D = 染料（1 个），`unlock` = `items:brocade`。
+   >   染料按服装主色：汉服1 蓝 / 汉服2 白 / 汉服3 黄 / 襦裙1 紫 / 襦裙2 浅绿 / 襦裙3 绿 / 长老汉服 灰。
 
 2.4 腊肉：items:cured_pork同鱼鲊
    > **[已完成]** `nutrition 8` / `good` + `absorption` 300s。
@@ -560,14 +563,13 @@ reb 靠 BP 的 `type_family` 存在但不渲染——玩家看不到实体，只
 |---|---|
 | ~~`textures/entity/nian.png`~~ | ~~年兽实体贴图~~ 已于 2026-12-05 完成，见第 2 节 |
 | ~~`xiao_mount.geo.json` + `xiao_mount.png`~~ | ~~山魈模型与贴图~~ 已于 2026-12-05 完成，见第 1 节 |
-| 古装皮肤 | 待添加 |
+| ~~古装皮肤~~ | ~~7 张皮肤~~ 已于 2026-12-05 完成，见第 3 节 2.3.1 |
 | 确认其他物品贴图 | 确认贴图样式，是否需要进一步修改 |
 | ~~交互对话*7~~ | 已于 2026-12-05 由用户提供并落成实体，见 `other/zhang_dialect.md` |
 
 ### 已发现但未处理的遗留
 | 项 | 说明 |
 |---|---|
-| 绫合成古装的配方 | 阶段 3-3.1 要求，尚未实现 |
 | ~~多语言文件同步~~ | 已于 2026-12-05 补齐：五个 `*.lang` 键集合完全对齐 `zh_CN.lang`（416 条） |
 
 ---

@@ -2,7 +2,7 @@
   "format_version": "1.10",
   "minecraft:item": {
     "description": {
-      "identifier": "items:costume_chestplate",
+      "identifier": "items:costume_hanfu_1",
       "category": "Nature"
     },
     "components": {

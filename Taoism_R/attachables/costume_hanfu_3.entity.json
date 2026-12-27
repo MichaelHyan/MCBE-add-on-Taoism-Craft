@@ -2,17 +2,17 @@
   "format_version": "1.10.0",
   "minecraft:attachable": {
     "description": {
-      "identifier": "items:costume_leggings",
+      "identifier": "items:costume_hanfu_3",
       "materials": {
         "default": "entity_alphatest",
         "enchanted": "entity_alphatest_glint"
       },
       "textures": {
-        "default": "textures/entity/costume",
+        "default": "textures/entity/costume_hanfu_3",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.accessory_leggings"
+        "default": "geometry.accessory_costume_base"
       },
       "render_controllers": [
         "controller.render.armor"

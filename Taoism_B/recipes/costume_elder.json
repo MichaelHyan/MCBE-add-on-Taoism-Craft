@@ -1,0 +1,35 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "items:costume_elder"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SBS",
+      "SDS"
+    ],
+    "key": {
+      "S": {
+        "item": "string"
+      },
+      "B": {
+        "item": "items:brocade"
+      },
+      "D": {
+        "item": "minecraft:gray_dye"
+      }
+    },
+    "unlock": [
+      {
+        "item": "items:brocade"
+      }
+    ],
+    "result": {
+      "item": "items:costume_elder",
+      "count": 1
+    }
+  }
+}

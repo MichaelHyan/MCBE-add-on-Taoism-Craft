@@ -2,7 +2,7 @@
   "format_version": "1.21.50",
   "minecraft:item": {
     "description": {
-      "identifier": "items:costume_helmet"
+      "identifier": "items:costume_hanfu_3"
     },
     "components": {
       "minecraft:max_stack_size": 1,
@@ -13,11 +13,11 @@
       },
       "minecraft:enchantable": {
         "value": 10,
-        "slot": "armor_head"
+        "slot": "armor_torso"
       },
       "minecraft:wearable": {
-        "slot": "slot.armor.head",
-        "protection": 1
+        "slot": "slot.armor.chest",
+        "protection": 4
       },
       "minecraft:tags": {
         "tags": [

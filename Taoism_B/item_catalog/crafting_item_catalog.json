@@ -138,10 +138,13 @@
               "items:boots_a",
               "items:boots_b",
               "items:boots_c",
-              "items:costume_helmet",
-              "items:costume_chestplate",
-              "items:costume_leggings",
-              "items:costume_boots"
+              "items:costume_hanfu_1",
+              "items:costume_hanfu_2",
+              "items:costume_hanfu_3",
+              "items:costume_ruqun_1",
+              "items:costume_ruqun_2",
+              "items:costume_ruqun_3",
+              "items:costume_elder"
             ]
           },
           {
