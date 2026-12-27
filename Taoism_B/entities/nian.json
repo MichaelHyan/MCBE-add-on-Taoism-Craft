@@ -111,6 +111,26 @@
                   "test": "is_family",
                   "subject": "other",
                   "value": "villager"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "cow"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "sheep"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "chicken"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "pig"
                 }
               ]
             },
@@ -134,14 +154,17 @@
         "width": 0.6
       },
       "minecraft:physics": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          }
+        ]
+      },
       "minecraft:pushable": {},
       "minecraft:underwater_movement": {
         "value": 0.3
-      },
-      "minecraft:boss": {
-        "name": "entity.entity:nian.name",
-        "should_darken_sky": true,
-        "hud_range": 55
       },
       "minecraft:attack": {
         "damage": 10,
@@ -187,10 +210,6 @@
       "minecraft:fire_immune": {},
       "minecraft:follow_range": {
         "value": 300
-      },
-      "minecraft:on_death": {
-        "event": "reward_by_kill",
-        "target": "self"
       }
     },
     "events": {
@@ -199,15 +218,6 @@
           "component_groups": [
             "despawn"
           ]
-        }
-      },
-      "reward_by_kill": {
-        "queue_command": {
-          "command": [
-            "particle minecraft:dragon_death_explosion_emitter ~ ~ ~",
-            "effect @a village_hero 8400 1 true"
-          ],
-          "target": "self"
         }
       }
     }

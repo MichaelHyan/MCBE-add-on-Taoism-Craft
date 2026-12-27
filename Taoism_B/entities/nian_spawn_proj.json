@@ -56,7 +56,7 @@
     "events": {
       "summon_nian": {
         "queue_command": {
-          "command": "summon entity:nian ~ ~ ~",
+          "command": "summon entity:nian_box ~ ~ ~",
           "target": "self"
         },
         "add": {

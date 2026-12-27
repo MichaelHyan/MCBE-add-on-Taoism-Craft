@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "entity:nian_box",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/nian_box"
+      },
+      "geometry": {
+        "default": "geometry.nian_box"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

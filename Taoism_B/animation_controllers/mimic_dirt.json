@@ -1,0 +1,24 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.mimic_dirt":{
+			"states":{
+				"base_jeta":{
+					"transitions":[
+						{"dirt":"1==1"}
+					]
+				},
+				"dirt": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/fill ~-1 ~-1 ~-1 ~1 ~1 ~1 dirt replace grass_block"
+					]
+				}
+			}
+		}
+ 	}
+ }

@@ -1,9 +1,10 @@
 // 随身储物 · 存储与界面（整合入主包）
 //
-// 移植自 other/Pack_B/scripts/storage.js，相对原版仅改动三处：
+// 移植自 other/Pack_B/scripts/storage.js，相对原版仅改动四处：
 //   1. 物品 ID：pack:private / pack:public → items:pack_private / items:pack_public
 //   2. 存储键前缀：pack:store* → taoism:pack:*
 //   3. NAME_MAP 键名同步
+//   4. 禁止把背包类物品（items:pack_private / items:pack_public）存入储物
 // 其余逻辑（序列化、附魔、交换、公用去竞争）与原版保持一致。
 //
 // 兼容性处理（相对原版新增，均为防御性包裹，不改变行为）：
@@ -82,6 +83,18 @@ function isOperator(player) {
     if (typeof c === "number" && c >= 2) return true;
   } catch (e) {}
   return false;
+}
+
+// ------------------------------------------------------------ 背包禁入
+
+// 储物里不允许放的物品：会产生「套娃背包」，且能借公用储物复制背包。
+const PACK_BLACKLIST = {
+  "items:pack_private": true,
+  "items:pack_public": true,
+};
+
+function isPackItem(typeId) {
+  return typeof typeId === "string" && PACK_BLACKLIST[typeId] === true;
 }
 
 // ------------------------------------------------------------ 名称
@@ -543,6 +556,12 @@ async function runStoreGrid(player, scope) {
     const storeObj = fresh[storeIdx];
     const invItem = getItemSafe(inv, invIdx);
 
+    // 禁止把背包类物品存入储物（无论私有还是公用）
+    if (invItem && isPackItem(invItem.typeId)) {
+      msg(player, "§c背包不能再放进储物里。");
+      continue;
+    }
+
     let rebuilt;
     if (storeObj) {
       rebuilt = deserialize(storeObj);
@@ -648,6 +667,10 @@ async function runStoreFallback(player, scope) {
     if (act.kind === "put") {
       const it = getItemSafe(inv, act.idx);
       if (!it) continue;
+      if (isPackItem(it.typeId)) {
+        msg(player, "§c背包不能再放进储物里。");
+        continue;
+      }
       const fresh = load(player, scope);
       let slot = -1;
       for (let i = 0; i < SLOTS; i++) {

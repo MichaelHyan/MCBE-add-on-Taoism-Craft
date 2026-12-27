@@ -794,3 +794,88 @@ x、z 仍跟随 `rebt` 相对位置，**y 一律写死为世界绝对高度**（
 
 **唯一保留 y 为 `~` 的一处**：幕六 `tp @a ~ ~ ~`——它的语义是「传送回 rebt 处」，
 即玩家原始位置；rebt 的 y 就是玩家当时的 y，写绝对高度会把玩家送到错误层面。
+
+
+---
+
+# 本轮修正（第七轮 · 背包禁入 / 女魃独立 / 水魈拉人 / 年兽事件重做）
+
+## 1. 随身储物禁止背包塞背包
+
+- `pack_store.js` 新增 `PACK_BLACKLIST` + `isPackItem(typeId)`，名单为 `items:pack_private` / `items:pack_public`
+- 两处界面都做了拦截并提示「背包不能再放进储物里」：
+  - `runStoreGrid`：在 `inv ↔ store` 交换落笔前判断 `invItem.typeId`
+  - `runStoreFallback`：在 `put` 分支判断 `it.typeId`
+- 只拦「存」，不影响取出；背包互相套娃会借公用储物复制背包，故禁止
+
+## 2. 旱魃回退 / 女魃独立
+
+**旱魃 `entity:zombie_mimic` 回退 V5**
+- 还原回旧版 `entities/zombie_mimic.json`、`animation_controllers/mimic.json`、`mimic_b.json`、`R/entity/zombie_mimic.entity.json`
+- 旧版行为：目标含玩家与村民；控制器里 `enchant` 带 `@n[type=player] wither`；`mimic_b` 无火焰 `attack` 状态
+
+**女魃 `entity:nvba` 另存**
+- 服务端实体 `entities/nvba.json`，标识符 `entity:nvba`，沿用当前形态的组件与 ai（仅攻击村民）
+- 独立控制器 `animation_controllers/nvba.json` / `nvba_b.json`，改名 `controller.animation.nvba` / `nvba_b`
+- 客户端实体 `R/entity/nvba.entity.json`、模型 `R/models/entity/nvba.geo.json`（`geometry.nvba`）、贴图 `R/textures/entity/nvba.png`
+- 语言键 `entity.entity:nvba.name`（zh 女魃 / en Nvba / ru Нюйба）
+- 删掉女魃的 `minecraft:interact`（开光符封印）、`no_monster` 组与 `remove_monster` 事件
+- 不做旧存档实体替换：女魃作为新实体存在
+
+## 3. 水魈拉人（xiao_water）
+
+- 新增 `/scriptevent taoism:pull [半径]`（`push_main.js`）
+- 实现要点：
+  - `findPullCenters`：来源非玩家则直接用；玩家手动执行则扫所在维度的 `xiao_water` / `xiao_water_hu`；无来源则扫三个维度
+  - `pullNearestPlayer`：`dimension.getPlayers()` 全取后按 `r²` 自筛，规避参数版本差异
+  - 拉到玩家后改为「先 `faceTo` 转向，下一 tick `dashToward` 冲刺」，与 `/scriptevent taoism:dash` 手感一致（`applyKnockback` 优先、`applyImpulse` 兜底）
+- `xiao_water.json` 的 `pull` 状态：`/scriptevent taoism:pull 15`，触发条件 `math.mod(query.life_time,15)==0`（游戏秒），已去掉 `charge==0` 限制
+
+## 4. 旱魃旱地（控制器）
+
+- 新增独立控制器 `animation_controllers/mimic_dirt.json`，`controller.animation.mimic_dirt`
+- 状态机 `base_jeta → dirt → base_jeta`，条件 `1==1`（每游戏刻），`on_entry` 执行
+  `/fill ~-1 ~-1 ~-1 ~1 ~1 ~1 dirt replace grass_block`
+- 注册到 `entities/zombie_mimic.json` 的 `scripts.animate` 与 `animations`
+- 未改动 `mimic.json`（避免影响旧版行为）
+
+## 5. 年兽事件重做
+
+**年兽 `entity:nian`**
+- 删除 `minecraft:boss`、删除 `on_death → reward_by_kill`
+- `nearest_attackable_target` 增加 `cow` / `sheep` / `chicken` / `pig`
+- 新增 `damage_sensor`：`cause: fall, deals_damage: no`
+- 控制器 `nian.json`：保留 `dead`（击杀仍发 `village_hero`）、`reward_day`、`plain_day`
+
+**新实体 `entity:nian_box`（爆竹箱）**
+- 用于承载事件的状态机：`charge` 计分板 0/1 防重复触发
+- `idle → start`（`time_of_day ∈ [0.75, 0.76] 且 charge==0`）——播报「年兽袭来」、`charge=1`
+- `start → spawn0..spawn7` 每 5 秒轮转，8 个方向 `(±15,0)/(±8,±8)/(0,±15)`、高度 `~50`
+- `spawn* → ending`（`time_of_day ∈ (0.2, 0.5)`）：年兽粒子 + `event despawn`、清 `charge`、播报「年兽退散」、给 `village_hero`、箱体自身 `despawn`
+- 一次性播报放进 `start` 状态，避免 `spawn7 → spawn0` 循环时重复播报 / 重置 `charge`
+- 交互给 `items:firecracker`
+- 模型 `geometry.nian_box`（16³ 方块），贴图 64×32：木板底（复用原版 `planks_oak`）+ 顶面中间 TNT + 左右两面红菱形金边福字（取自 `textures/painting/kz.png` 的 600×600 菱形裁切缩到 14×14）
+
+**岁焰筒 `items:nian_spawn`**
+- 回到投射物：`projectile_entity: entity:nian_spawn_proj`
+- `nian_spawn_proj` 的 `summon_nian` 事件改为 `summon entity:nian_box ~ ~ ~`
+- 移除脚本版（`scripts/nian_main.js` 已删，`main.js` 不再 `initNian`）
+
+**爆竹 `entity:firecracker`**
+- 补回 `minecraft:projectile`（扔得出去），落地 `stick_in_ground`，`hit_ground` 空事件占位
+- `minecraft:entity_spawned` 直接进入 `fire`（`charge=1`），即「点燃状态」而非爆炸状态
+- 3 秒后 `explode`，11 秒后 `despawn`
+- 控制器 `firecracker.json` 爆炸段：`/damage @e[family=monster,rm=1,r=3]`（仅怪物），并对同范围 `entity:nian` 做消失粒子 + `event despawn`
+
+## 6. 语言文件对齐
+
+- 五份 `.lang` 的 `item.items:nian_spawn` 描述改为「落地生成爆竹箱」语义（zh / en_US / en_UK / fr_FR / ru_RU）
+- 保留 `entity.entity:zombie_mimic` = 旱魃、新增 `entity.entity:nvba` = 女魃、`entity.entity:nian_box` = 爆竹箱
+- 各文件原有 BOM 状态与换行符原样保留
+
+## 校验
+
+- 全量 JSON 解析 0 错误
+- `mimic.json` 未残留 `dirt` 状态；`zombie_mimic.json` 已注册 `mimic_dirt`
+- `nian_main.js` 全项目引用 0，文件已删
+- 五份 lang 键集合一致，`nian_spawn` 五语言均已更新

@@ -243,7 +243,6 @@
 						"/say 那是我尚在修炼的时代",
 						"/structure load mystructure:ancient_village ~ 200 ~ 0_degrees",
 						"/tp @a[tag=zhang] ~14 202 ~14 facing ~14 202 ~7",
-						"/effect @a[tag=zhang] blindness 0 255 true",
 						"/execute as @e[type=entity:rebt_clock] run event entity @s despawn",
 						"/time set midnight"
 					]

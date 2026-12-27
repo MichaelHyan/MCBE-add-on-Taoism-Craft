@@ -1,0 +1,149 @@
+{
+  "format_version": "1.8.0",
+  "animation_controllers": {
+    "controller.animation.nian_box": {
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "start": "query.time_of_day >= 0.75 && query.time_of_day <= 0.76 && query.scoreboard('charge') == 0"
+            }
+          ]
+        },
+        "start": {
+          "on_entry": [
+            "/scoreboard players set @s charge 1",
+            "/title @a title §c年兽袭来！",
+            "/title @a subtitle §7你感到凶煞之气正在逼近……",
+            "/playsound mob.wither.spawn @a ~ ~ ~ 1 0.6"
+          ],
+          "transitions": [
+            {
+              "spawn0": "(1.0)"
+            }
+          ]
+        },
+        "spawn0": {
+          "on_entry": [
+            "/summon entity:nian ~15 ~50 ~"
+          ],
+          "transitions": [
+            {
+              "spawn1": "math.mod(query.life_time, 5) == 0"
+            },
+            {
+              "ending": "query.time_of_day > 0.2 && query.time_of_day < 0.5"
+            }
+          ]
+        },
+        "spawn1": {
+          "on_entry": [
+            "/summon entity:nian ~8 ~50 ~8"
+          ],
+          "transitions": [
+            {
+              "spawn2": "math.mod(query.life_time, 5) == 0"
+            },
+            {
+              "ending": "query.time_of_day > 0.2 && query.time_of_day < 0.5"
+            }
+          ]
+        },
+        "spawn2": {
+          "on_entry": [
+            "/summon entity:nian ~ ~50 ~15"
+          ],
+          "transitions": [
+            {
+              "spawn3": "math.mod(query.life_time, 5) == 0"
+            },
+            {
+              "ending": "query.time_of_day > 0.2 && query.time_of_day < 0.5"
+            }
+          ]
+        },
+        "spawn3": {
+          "on_entry": [
+            "/summon entity:nian ~-8 ~50 ~8"
+          ],
+          "transitions": [
+            {
+              "spawn4": "math.mod(query.life_time, 5) == 0"
+            },
+            {
+              "ending": "query.time_of_day > 0.2 && query.time_of_day < 0.5"
+            }
+          ]
+        },
+        "spawn4": {
+          "on_entry": [
+            "/summon entity:nian ~-15 ~50 ~"
+          ],
+          "transitions": [
+            {
+              "spawn5": "math.mod(query.life_time, 5) == 0"
+            },
+            {
+              "ending": "query.time_of_day > 0.2 && query.time_of_day < 0.5"
+            }
+          ]
+        },
+        "spawn5": {
+          "on_entry": [
+            "/summon entity:nian ~-8 ~50 ~-8"
+          ],
+          "transitions": [
+            {
+              "spawn6": "math.mod(query.life_time, 5) == 0"
+            },
+            {
+              "ending": "query.time_of_day > 0.2 && query.time_of_day < 0.5"
+            }
+          ]
+        },
+        "spawn6": {
+          "on_entry": [
+            "/summon entity:nian ~ ~50 ~-15"
+          ],
+          "transitions": [
+            {
+              "spawn7": "math.mod(query.life_time, 5) == 0"
+            },
+            {
+              "ending": "query.time_of_day > 0.2 && query.time_of_day < 0.5"
+            }
+          ]
+        },
+        "spawn7": {
+          "on_entry": [
+            "/summon entity:nian ~8 ~50 ~-8"
+          ],
+          "transitions": [
+            {
+              "spawn0": "math.mod(query.life_time, 5) == 0"
+            },
+            {
+              "ending": "query.time_of_day > 0.2 && query.time_of_day < 0.5"
+            }
+          ]
+        },
+        "ending": {
+          "on_entry": [
+            "/execute as @e[type=entity:nian] at @s run particle minecraft:dragon_death_explosion_emitter ~ ~ ~",
+            "/execute as @e[type=entity:nian] run event entity @s despawn",
+            "/scoreboard players set @s charge 0",
+            "/title @a title §a年兽退散……",
+            "/title @a subtitle §7大地重归安宁。",
+            "/effect @a village_hero 8400 1 true",
+            "/event entity @s despawn"
+          ],
+          "transitions": [
+            {
+              "idle": "(1.0)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

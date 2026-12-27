@@ -1,0 +1,63 @@
+{
+	"format_version": "1.8.0",
+	"animation_controllers": {
+		"controller.animation.nvba":{
+			"states":{
+				"base_jeta":{
+					"transitions":[
+						{"despawn":"query.moon_phase != 0 && query.moon_phase != 4"},
+						{"enchant":"(query.moon_phase == 0) && math.mod(query.life_time,5) == 0"},
+						{"restore":"(query.moon_phase == 0) && math.mod(query.life_time,61) == 0"},
+						{"damage":"query.is_in_water_or_rain && math.mod(query.life_time,1) == 0"}
+					]
+				},
+				"despawn": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/kill @s",
+						"/kill @e[r=2,type=item]"
+					]
+				},
+				"damage": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/damage @s 2"
+					]
+				},
+				"enchant": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/weather clear",
+						"/effect @s slowness 0 255 true",
+						"/effect @s weakness 0 255 true",
+						"/effect @s fire_resistance 10 1 true",
+						"/effect @e[family=undead,r=20] resistance 1 1",
+						"/effect @e[family=undead,r=20] strength 1 1"
+					]
+				},
+				"restore": {
+					"transitions": [
+							{
+								"base_jeta": "(1.0)"
+							}
+					],
+					"on_entry": [
+						"/effect @s instant_health 1 1 true"
+					]
+				}
+			}
+		}
+ 	}
+ }

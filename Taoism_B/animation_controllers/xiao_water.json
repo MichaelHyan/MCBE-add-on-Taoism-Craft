@@ -5,7 +5,7 @@
 			"states":{
 				"base_jeta":{
 					"transitions":[
-						{"pull":"query.is_in_water && math.mod(query.life_time,60) == 0 && query.scoreboard('charge') == 0"},
+						{"pull":"query.is_in_water && math.mod(query.life_time,15) == 0"},
 						{"transform_count":"!query.is_in_water && query.scoreboard('charge') < 10"},
 						{"transform":"!query.is_in_water && query.scoreboard('charge') == 10"},
 						{"transform_reset":"query.is_in_water"}
@@ -18,7 +18,7 @@
 							}
 					],
 					"on_entry": [
-						"/tp @p[r=10] @s"
+						"/scriptevent taoism:pull 15"
 					]
 				},
 				"transform_count": {

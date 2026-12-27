@@ -1,0 +1,27 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "entity:nvba",
+			"materials": { "default": "base", "invisible": "baseb" },
+			"textures": {
+				"default": "textures/entity/nvba"
+			},
+			"geometry": {
+				"default": "geometry.nvba"
+			},
+			"animations": {
+				"idle": "animation.hanba.idle",
+				"move": "animation.hanba.move",
+				"attack": "animation.hanba.attack",
+				"hurt": "animation.hanba.hurt",
+				"action_ctrl": "controller.animation.hanba.action"
+			},
+			"scripts": {
+				"animate": [ "action_ctrl" ]
+			},
+			"render_controllers": [ "controller.render.zombie" ],
+			"enable_attachables": true
+		}
+	}
+}

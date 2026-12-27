@@ -27,7 +27,9 @@
 					],
 					"on_entry": [
 						"/particle minecraft:knockback_roar_particle ~ ~0.2 ~",
-						"/damage @e[type=!item,rm=1,r=3] 1 entity_attack entity @p"
+						"/damage @e[family=monster,rm=1,r=3] 1 entity_attack entity @p",
+						"/execute as @e[type=entity:nian,rm=1,r=3] at @s run particle minecraft:dragon_death_explosion_emitter ~ ~ ~",
+						"/execute as @e[type=entity:nian,rm=1,r=3] run event entity @s despawn"
 					]
 				}
 			}

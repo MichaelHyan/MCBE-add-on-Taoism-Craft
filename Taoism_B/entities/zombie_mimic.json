@@ -9,13 +9,15 @@
         "animate": [
           "mimic",
           "mimic_b",
-          "detectre"
+          "detectre",
+          "mimic_dirt"
         ]
       },
       "animations": {
         "mimic": "controller.animation.mimic",
         "mimic_b": "controller.animation.mimic_b",
-        "detectre": "controller.animation.detectre"
+        "detectre": "controller.animation.detectre",
+        "mimic_dirt": "controller.animation.mimic_dirt"
       }
     },
     "component_groups": {
@@ -91,6 +93,11 @@
           {
             "filters": {
               "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
                 {
                   "test": "is_family",
                   "subject": "other",
