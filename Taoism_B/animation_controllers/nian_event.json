@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animation_controllers": {
-    "controller.animation.nian_box": {
+    "controller.animation.nian_event": {
       "states": {
         "idle": {
           "transitions": [
@@ -131,9 +131,10 @@
           "on_entry": [
             "/execute as @e[type=entity:nian] at @s run particle minecraft:dragon_death_explosion_emitter ~ ~ ~",
             "/execute as @e[type=entity:nian] run event entity @s despawn",
+            "/execute as @e[type=entity:nian_box] run event entity @s despawn",
+            "/execute as @e[type=entity:nian_box_b] run event entity @s despawn",
+            "/execute as @e[type=entity:nian_firework_box] run event entity @s despawn",
             "/scoreboard players set @s charge 0",
-            "/title @a title §a年兽退散……",
-            "/title @a subtitle §7大地重归安宁。",
             "/effect @a village_hero 8400 1 true",
             "/event entity @s despawn"
           ],

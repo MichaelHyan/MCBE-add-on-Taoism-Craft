@@ -180,7 +180,9 @@
               "items:whip",
               "items:ink_line",
               "items:nian_spawn",
-              "items:firecracker"
+              "items:firecracker",
+              "items:shuaipao",
+              "items:nian_firework"
             ]
           },
           {

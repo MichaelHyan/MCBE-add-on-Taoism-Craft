@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:shuaipao",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "shuaipao",
+      "minecraft:render_offsets": "firecracker"
+    }
+  }
+}

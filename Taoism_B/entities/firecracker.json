@@ -7,13 +7,13 @@
       "is_summonable": true,
       "is_experimental": false,
       "scripts": {
-				"animate": [
-					"firecracker"
-				]
-			},
+        "animate": [
+          "firecracker"
+        ]
+      },
       "animations": {
-				"firecracker": "controller.animation.firecracker"
-			}
+        "firecracker": "controller.animation.firecracker"
+      }
     },
     "component_groups": {
       "despawn": {
@@ -92,28 +92,7 @@
           "taoism"
         ]
       },
-      "minecraft:physics": {},
-      "minecraft:projectile": {
-        "on_hit": {
-          "definition_event": {
-            "affect_projectile": true,
-            "event_trigger": {
-              "event": "hit_ground",
-              "target": "self"
-            }
-          },
-          "stick_in_ground": {
-            "shake_time": 0.0
-          }
-        },
-        "power": 2.5,
-        "gravity": 0.045,
-        "uncertainty_base": 4,
-        "uncertainty_multiplier": 2,
-        "anchor": 1,
-        "should_bounce": false,
-        "offset": [0, -0.1, 0]
-      }
+      "minecraft:physics": {}
     },
     "events": {
       "minecraft:entity_spawned": {
@@ -146,7 +125,7 @@
           "command": [
             "scoreboard players set @s charge 2",
             "playsound firecracker @a[r=50] ~~~"
-        ],
+          ],
           "target": "self"
         },
         "add": {
@@ -155,7 +134,6 @@
           ]
         }
       },
-      "hit_ground": {},
       "despawn": {
         "add": {
           "component_groups": [

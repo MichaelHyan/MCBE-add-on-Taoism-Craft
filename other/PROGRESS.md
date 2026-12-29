@@ -59,12 +59,13 @@
    > **注意**：`nian.geo.json` 的 UV 已变，贴图必须与该 geo 同批更新，否则游戏内贴图错乱。
 
 2. 加入：年兽实体召唤物品，名字由用户决定。物品为通用一次性类型，使用同类发射物代码(糯米，元气弹)，原地召唤实体，不使用原版刷怪蛋行为
-   > **[已完成]** 物品定为 `items:nian_spawn`（岁焰筒）。链路：
-   > 投射物 `items:nian_spawn` → `entity:nian_spawn_proj`（落地 `definition_event`）
-   > → `summon entity:nian` → 自身 `instant_despawn`。
-   > 贴图 `textures/items/nian_spawn.png`，注册 + 语言键双格式 + 堆叠 1。
+   > **[已完成 · 现状见第八轮]** 物品定为 `items:nian_spawn`（岁焰筒），堆叠 1，
+   > 贴图 `textures/items/nian_spawn.png` 已注册。
+   > **现行设计**：使用后在玩家左右两侧各生成一个箱子（爆竹箱 / 摔炮箱），
+   > 同时发放 `items:nian_firework` 并生成事件控制体 `entity:nian_event`；
+   > 原投射物 `entity:nian_spawn_proj` 已废弃。
 2.1 方案备选：使用辅助实体，在远处高空召唤，自身血量设置足够高，拥有timer触发transform组件，达到地表精准采样-落地后转换的目的
-   > **[未采用]** 改用投射物 `on_hit.definition_event`，无需辅助实体与 timer，链路更短。
+   > **[未采用 · 链路已再改]** 无需辅助实体与 timer；现行方案为原地生成两侧箱子，见上条与第八轮。
 
 3. 年兽加入动画控制器，满足query.time_of_day > 0.2 && query.time_of_day < 0.75 && query.lift_time > 180时，触发指令，/particle minecraft:dragon_death_explosion_emitter ~~~，/effect @a hero_of_the_village 8400 1 true，/event entity @s daspawn
    > **[已完成，已验证]** `animation_controllers/nian.json`。
@@ -841,6 +842,8 @@ x、z 仍跟随 `rebt` 相对位置，**y 一律写死为世界绝对高度**（
 
 ## 5. 年兽事件重做
 
+> ⚠️ 本节为第七轮落地记录，**年兽事件已在第八轮再次重做**（爆竹箱拆分、事件控制体、摔炮、烟花等），现状见文末「本轮修正（第八轮 · 年兽事件定稿）」。
+
 **年兽 `entity:nian`**
 - 删除 `minecraft:boss`、删除 `on_death → reward_by_kill`
 - `nearest_attackable_target` 增加 `cow` / `sheep` / `chicken` / `pig`
@@ -848,28 +851,25 @@ x、z 仍跟随 `rebt` 相对位置，**y 一律写死为世界绝对高度**（
 - 控制器 `nian.json`：保留 `dead`（击杀仍发 `village_hero`）、`reward_day`、`plain_day`
 
 **新实体 `entity:nian_box`（爆竹箱）**
-- 用于承载事件的状态机：`charge` 计分板 0/1 防重复触发
-- `idle → start`（`time_of_day ∈ [0.75, 0.76] 且 charge==0`）——播报「年兽袭来」、`charge=1`
-- `start → spawn0..spawn7` 每 5 秒轮转，8 个方向 `(±15,0)/(±8,±8)/(0,±15)`、高度 `~50`
-- `spawn* → ending`（`time_of_day ∈ (0.2, 0.5)`）：年兽粒子 + `event despawn`、清 `charge`、播报「年兽退散」、给 `village_hero`、箱体自身 `despawn`
-- 一次性播报放进 `start` 状态，避免 `spawn7 → spawn0` 循环时重复播报 / 重置 `charge`
+- 第八轮起只做交互，事件状态机已迁到 `entity:nian_event`
 - 交互给 `items:firecracker`
-- 模型 `geometry.nian_box`（16³ 方块），贴图 64×32：木板底（复用原版 `planks_oak`）+ 顶面中间 TNT + 左右两面红菱形金边福字（取自 `textures/painting/kz.png` 的 600×600 菱形裁切缩到 14×14）
+- 另有摔炮箱 `entity:nian_box_b`（贴图调红区分），交互给 `items:shuaipao`
+- 模型 `geometry.nian_box`（16³ 方块），贴图 64×32：木板底 + 顶面中间 TNT + 左右两面红菱形金边福字
 
 **岁焰筒 `items:nian_spawn`**
-- 回到投射物：`projectile_entity: entity:nian_spawn_proj`
-- `nian_spawn_proj` 的 `summon_nian` 事件改为 `summon entity:nian_box ~ ~ ~`
-- 移除脚本版（`scripts/nian_main.js` 已删，`main.js` 不再 `initNian`）
+- 不再投掷：使用时在玩家左右两侧各生成一个箱子（爆竹箱 + 摔炮箱），并发放烟花物品、生成事件控制体
+- 原投射物 `entity:nian_spawn_proj` 已废弃
+- 脚本重新归位 `scripts/nian_main.js`（`main.js` 已重新 `initNian`）
 
 **爆竹 `entity:firecracker`**
-- 补回 `minecraft:projectile`（扔得出去），落地 `stick_in_ground`，`hit_ground` 空事件占位
-- `minecraft:entity_spawned` 直接进入 `fire`（`charge=1`），即「点燃状态」而非爆炸状态
+- 不再投掷：使用时直接在脚下生成，无 `projectile`
+- `minecraft:entity_spawned` 直接进入 `fire`（`charge=1`）
 - 3 秒后 `explode`，11 秒后 `despawn`
-- 控制器 `firecracker.json` 爆炸段：`/damage @e[family=monster,rm=1,r=3]`（仅怪物），并对同范围 `entity:nian` 做消失粒子 + `event despawn`
+- 爆炸：3 格内 monster 类 1 点伤害，同范围年兽消失（龙死粒子）
 
 ## 6. 语言文件对齐
 
-- 五份 `.lang` 的 `item.items:nian_spawn` 描述改为「落地生成爆竹箱」语义（zh / en_US / en_UK / fr_FR / ru_RU）
+- 五份 `.lang` 的 `item.items:nian_spawn` 描述为「使用生成爆竹箱」语义（zh / en_US / en_UK / fr_FR / ru_RU）
 - 保留 `entity.entity:zombie_mimic` = 旱魃、新增 `entity.entity:nvba` = 女魃、`entity.entity:nian_box` = 爆竹箱
 - 各文件原有 BOM 状态与换行符原样保留
 
@@ -877,5 +877,69 @@ x、z 仍跟随 `rebt` 相对位置，**y 一律写死为世界绝对高度**（
 
 - 全量 JSON 解析 0 错误
 - `mimic.json` 未残留 `dirt` 状态；`zombie_mimic.json` 已注册 `mimic_dirt`
-- `nian_main.js` 全项目引用 0，文件已删
+- ~~`nian_main.js` 全项目引用 0，文件已删~~ → 第八轮已重新引入（现用于爆竹 / 摔炮 / 烟花）
 - 五份 lang 键集合一致，`nian_spawn` 五语言均已更新
+
+---
+
+# 本轮修正（第八轮 · 年兽事件定稿）
+
+> 本节为年兽相关设计的最终现状，正文中与之冲突的旧描述已就地改写。
+
+## 1. 爆竹
+
+- 不再掷出：使用时直接在玩家脚下（身前半格）生成，没有中间投掷物
+- 生成即点燃，3 秒后爆炸；爆炸后 11 秒自行消失
+- 爆炸效果：3 格内 monster 类 1 点伤害；范围内年兽消失（龙死粒子）
+- 年兽仍主动回避爆竹；每次使用消耗 1 个（创造模式不消耗）
+
+## 2. 摔炮（新增）
+
+- 新物品 `items:shuaipao`，投掷型、可堆叠 64
+- 投掷物 `entity:shuaipao`：落地或接触实体**立即**爆炸（非定时），运动与碰撞逻辑参照元气弹
+- 爆炸表现与爆竹完全一致；声音改用较轻的原版烟花爆炸声
+- 独立模型（1×1×2 小炮柱），贴图复用爆竹实体贴图
+- 同样进入年兽的回避目标
+
+## 3. 爆竹箱分为两款
+
+- 爆竹箱 `entity:nian_box` → 交互领爆竹
+- 摔炮箱 `entity:nian_box_b` → 交互领摔炮（贴图调红以区分）
+- 每次交互领 1 个
+
+## 4. 岁焰筒触发改为原地生成
+
+- `items:nian_spawn` 不再投掷；使用时在玩家左右两侧各生成一个箱子（爆竹箱 + 摔炮箱）
+- 同时发放 1 个烟花物品，并生成事件控制体
+- 旧投掷物 `entity:nian_spawn_proj` 废弃
+
+## 5. 年兽事件控制体
+
+- 新增 `entity:nian_event`：无资源包文件、碰撞箱 0×0、满级抗性（全伤害免疫）、无重力无碰撞
+- 年兽事件状态机（黄昏触发、八方向轮转召唤、黎明清场发奖）由它承载，不再挂在爆竹箱上
+- 开场播报「年兽袭来」保留；结束不再弹 title
+
+## 6. 年兽数值
+
+- 血量不变（10000）
+- 攻击力 10 → 5，凋零持续时间 10 → 5
+- 移动速度 0.3 → 0.35
+
+## 7. 烟花（新增）
+
+- 新物品 `items:nian_firework`（岁焰筒触发时发放）
+- 使用时原地生成烟花箱 `entity:nian_firework_box`，以箱子为中心持续放烟花
+- 烟花弹 `entity:nian_firework_shot`：外观与自转动画同金元弹，箱子上方发射，飞到 25~30 格高度爆开；发射散布为 25° 锥
+- 爆炸：五元素粒子随机取色，三层球面绽放（半径约 2.2 格），拖尾用本体配色；发射与爆炸均用原版烟花音效
+- 持续 15 秒；结束后清除全部年兽、两个爆竹箱、烟花箱、事件控制体与残留烟花弹，并发放村庄英雄奖励
+- 烟花弹造型为红盒，顶面带金黑格纹
+
+## 8. 物品分类与语言键
+
+- 材料组补入摔炮、烟花
+- 物品语言键：爆竹 / 岁焰筒 / 烟花 用 `.name` 形式；摔炮按投掷物惯例不加 `.name`
+- 补齐语言键：摔炮箱、烟花箱、年兽事件、烟花弹
+
+## 9. 遗留
+
+- 旧文件待清理：`entity:nian_spawn_proj`（BP / RP）、旧 `animation_controllers/nian_box.json`（已无引用）

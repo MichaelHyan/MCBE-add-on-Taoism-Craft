@@ -33,6 +33,7 @@ import { initMap } from "./map_main.js";
 import { initRec } from "./rec_main.js";
 import { initSpb } from "./spb_main.js";
 import { initPush } from "./push_main.js";
+import { initNian } from "./nian_main.js";
 
 // 版本标记：/scriptevent guide:ping 的回复会带上它
 const BUILD_TAG = "v13";
@@ -294,6 +295,18 @@ try {
 } catch (err) {
   try {
     console.warn("[推力] 初始化失败：" + err);
+  } catch (e) {
+    // 忽略
+  }
+}
+
+// ---------------------------------------------------------------- 年兽初始化
+// 独立 try/catch：年兽出问题不影响其他功能。
+try {
+  initNian();
+} catch (err) {
+  try {
+    console.warn("[年兽] 初始化失败：" + err);
   } catch (e) {
     // 忽略
   }

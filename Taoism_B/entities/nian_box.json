@@ -4,15 +4,7 @@
     "description": {
       "identifier": "entity:nian_box",
       "is_spawnable": false,
-      "is_summonable": true,
-      "scripts": {
-        "animate": [
-          "nian_box"
-        ]
-      },
-      "animations": {
-        "nian_box": "controller.animation.nian_box"
-      }
+      "is_summonable": true
     },
     "component_groups": {
       "despawn": {
@@ -77,15 +69,6 @@
       ]
     },
     "events": {
-      "minecraft:entity_spawned": {
-        "queue_command": {
-          "command": [
-            "scoreboard objectives add charge dummy",
-            "scoreboard players set @s charge 0"
-          ],
-          "target": "self"
-        }
-      },
       "give_firecracker": {
         "queue_command": {
           "command": "give @p items:firecracker 1",

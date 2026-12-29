@@ -743,5 +743,12 @@
     "capacitor": {
       "textures": "textures/items/capacitor.png"
     }
+  ,
+    "shuaipao": {
+      "textures": "textures/items/shuaipao.png"
+    },
+    "nian_firework": {
+      "textures": "textures/items/nian_firework.png"
+    }
   }
 }

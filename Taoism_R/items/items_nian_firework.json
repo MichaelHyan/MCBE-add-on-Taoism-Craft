@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:nian_firework",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "nian_firework",
+      "minecraft:render_offsets": "firecracker"
+    }
+  }
+}
