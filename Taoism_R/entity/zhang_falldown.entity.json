@@ -5,7 +5,7 @@
       "identifier": "entity:zhang_falldown",
       "materials": { "default": "base", "invisible": "baseb" },
       "textures": {
-        "default": "textures/entity/zombie_c_a"
+        "default": "textures/entity/zhang"
       },
       "geometry": {
         "default": "geometry.dead"
