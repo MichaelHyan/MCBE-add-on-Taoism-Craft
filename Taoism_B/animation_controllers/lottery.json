@@ -90,6 +90,7 @@
 						"/title @s actionbar 飞龙在天 上大吉签",
 						"/scoreboard players set @s lottery -100",
 						"/summon entity:lottery ~ ~1 ~",
+						"/summon entity:nvba ~ ~1 ~",
 						"/playsound lottery"
 					],
 					"transitions": [

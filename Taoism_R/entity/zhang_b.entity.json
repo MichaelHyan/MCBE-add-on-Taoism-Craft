@@ -7,7 +7,7 @@
         "default": "base"
       },
       "textures": {
-        "default": "textures/entity/unknown"
+        "default": "textures/entity/zhang"
       },
       "geometry": {
         "default": "geometry.unknown"

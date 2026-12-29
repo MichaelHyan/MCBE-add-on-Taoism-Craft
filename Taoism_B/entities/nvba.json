@@ -77,19 +77,22 @@
       "minecraft:behavior.random_look_around": {
         "priority": 5
       },
-      "minecraft:behavior.hurt_by_target": {
-        "priority": 1
-      },
       "minecraft:behavior.nearest_attackable_target": {
         "priority": 2,
         "entity_types": [
           {
             "filters": {
-              "any_of": [
+              "all_of": [
                 {
                   "test": "is_family",
                   "subject": "other",
-                  "value": "villager"
+                  "value": "monster"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "taoism_monster",
+                  "operator": "!="
                 }
               ]
             },
@@ -103,7 +106,6 @@
       "minecraft:type_family": {
         "family": [
           "undead",
-          "monster",
           "mob",
           "taoism_monster"
         ]
