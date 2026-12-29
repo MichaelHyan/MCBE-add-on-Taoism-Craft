@@ -1,0 +1,30 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "items:elytra"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "aaa",
+      "aaa",
+      "a a"
+    ],
+    "key": {
+      "a": {
+        "item": "phantom_membrane"
+      }
+    },
+    "unlock": [
+      {
+        "item": "elytra"
+      }
+    ],
+    "result": {
+      "item": "elytra",
+      "count": 1
+    }
+  }
+}

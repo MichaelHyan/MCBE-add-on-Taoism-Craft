@@ -64,6 +64,7 @@
 						"/scoreboard players set @s zhang 3",
 						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
 						"/summon entity:zhang_b ~ ~ ~",
+						"/execute as @e[type=entity:zhang_b] run event entity @s set_interact_rice",
 						"/summon entity:rebp ~ ~ ~",
 						"/execute as @e[family=reb,type=!entity:rebp] run event entity @s despawn"
 					]
@@ -88,6 +89,7 @@
 						"/scoreboard players set @s zhang 6",
 						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
 						"/summon entity:zhang_b ~ ~ ~",
+						"/execute as @e[type=entity:zhang_b] run event entity @s set_interact_trade",
 						"/summon entity:rebs ~ ~ ~",
 						"/execute as @e[family=reb,type=!entity:rebs] run event entity @s despawn"
 					]
@@ -112,6 +114,7 @@
 						"/scoreboard players set @s zhang 6",
 						"/execute as @e[type=entity:zhang_b] run event entity @s despawn",
 						"/summon entity:zhang_b ~ ~ ~",
+						"/execute as @e[type=entity:zhang_b] run event entity @s set_interact_trade",
 						"/execute as @e[family=reb] run event entity @s despawn"
 					]
 				},
