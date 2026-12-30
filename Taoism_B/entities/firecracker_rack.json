@@ -1,0 +1,107 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "entity:firecracker_rack",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "empty": {
+        "minecraft:interact": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "items:firecracker"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "interact_hang",
+              "target": "self"
+            },
+            "use_item": false,
+            "interact_text": "addon.rack.hang"
+          }
+        ]
+      },
+      "transform_lit": {
+        "minecraft:transformation": {
+          "into": "entity:firecracker_rack_lit"
+        }
+      }
+    },
+    "components": {
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 10,
+        "max": 10,
+        "min": 0
+      },
+      "minecraft:collision_box": {
+        "width": 1.4,
+        "height": 4.0
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:physics": {},
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:is_collidable": {},
+      "minecraft:persistent": {},
+      "minecraft:type_family": {
+        "family": [
+          "mob",
+          "taoism",
+          "firecracker_rack"
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "empty"
+          ]
+        }
+      },
+      "minecraft:entity_transformed": {
+        "add": {
+          "component_groups": [
+            "empty"
+          ]
+        }
+      },
+      "interact_hang": {
+        "queue_command": {
+          "command": [
+            "scoreboard objectives add charge dummy",
+            "clear @p[gamemode=!creative] items:firecracker 0 1"
+          ],
+          "target": "self"
+        },
+        "add": {
+          "component_groups": [
+            "transform_lit"
+          ]
+        }
+      }
+    }
+  }
+}

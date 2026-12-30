@@ -11,6 +11,8 @@
 import { world, system, ItemStack } from "@minecraft/server";
 
 const FIRECRACKER_ITEM = "items:firecracker";
+const FIRECRACKER_RACK_ITEM = "items:firecracker_rack";
+const FIRECRACKER_RACK_ENTITY = "entity:firecracker_rack";
 const SHUAIPAO_ITEM = "items:shuaipao";
 const NIAN_SPAWN_ITEM = "items:nian_spawn";
 const FIREWORK_ITEM = "items:nian_firework";
@@ -330,8 +332,63 @@ function scanShuaipao(now) {
 
 // ---------------------------- 物品使用 ----------------------------
 
+// 视线前方是否瞄着鞭炮挂架（避免手持爆竹时误生成）
+function rackInSight(player) {
+  try {
+    const list = player.dimension.getEntities({
+      location: player.location,
+      maxDistance: 3.5,
+      type: FIRECRACKER_RACK_ENTITY,
+    });
+    if (!list || !list.length) return false;
+    const d = player.getViewDirection();
+    const eye = { x: player.location.x, y: player.location.y + 1.5, z: player.location.z };
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i];
+      if (!isValid(e)) continue;
+      const l = e.location;
+      const dx = l.x - eye.x, dy = (l.y + 1.0) - eye.y, dz = l.z - eye.z;
+      const len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+      if ((dx * d.x + dy * d.y + dz * d.z) / len > 0.35) return true;
+    }
+  } catch (err) {}
+  return false;
+}
+
+// 给物品（多级兜底）：give @s → dim give → 容器 addItem
+function giveItem(player, dim, id, count) {
+  let gave = false;
+  try {
+    const r = player.runCommand("give @s " + id + " " + count);
+    gave = !(r && typeof r.successCount === "number" && r.successCount === 0);
+  } catch (e1) {}
+  if (!gave) gave = runCmdSafe(dim, "give " + targetOf(player) + " " + id + " " + count);
+  if (!gave) {
+    try {
+      const inv = player.getComponent("minecraft:inventory");
+      if (inv && inv.container) inv.container.addItem(new ItemStack(id, count));
+    } catch (e2) {}
+  }
+  return gave;
+}
+
+// 鞭炮挂架：原地放一个空架子（家具式站桩，不投掷）
+function useFirecrackerRack(player) {
+  const loc = player.location;
+  const dim = player.dimension;
+  try { dim.runCommand("scoreboard objectives add charge dummy"); } catch (e) {}
+  try {
+    dim.spawnEntity(FIRECRACKER_RACK_ENTITY, { x: loc.x, y: loc.y, z: loc.z });
+  } catch (err) {
+    diag("鞭炮挂架生成失败：" + err);
+    return;
+  }
+  consumeMainhand(player);
+}
+
 // 爆竹：直接在脚下生成
 function useFirecracker(player) {
+  if (rackInSight(player)) return;
   const loc = player.location;
   const dim = player.dimension;
   const d = player.getViewDirection();
@@ -367,19 +424,9 @@ function useNianSpawn(player) {
     diag("岁焰筒生成失败：" + err);
   }
 
-  // 发烟花（多级兜底）
-  let gave = false;
-  try {
-    const r = player.runCommand("give @s items:nian_firework 1");
-    gave = !(r && typeof r.successCount === "number" && r.successCount === 0);
-  } catch (e1) {}
-  if (!gave) gave = runCmdSafe(dim, "give " + targetOf(player) + " items:nian_firework 1");
-  if (!gave) {
-    try {
-      const inv = player.getComponent("minecraft:inventory");
-      if (inv && inv.container) inv.container.addItem(new ItemStack("items:nian_firework", 1));
-    } catch (e2) {}
-  }
+  // 发烟花 + 鞭炮挂架 5 个（多级兜底）
+  giveItem(player, dim, FIREWORK_ITEM, 1);
+  giveItem(player, dim, FIRECRACKER_RACK_ITEM, 5);
 
   consumeMainhand(player);
 }
@@ -660,11 +707,12 @@ export function initNian() {
       const stack = ev.itemStack;
       if (!stack) return;
       const id = stack.typeId;
-      if (id !== FIRECRACKER_ITEM && id !== NIAN_SPAWN_ITEM && id !== FIREWORK_ITEM) return;
+      if (id !== FIRECRACKER_ITEM && id !== FIRECRACKER_RACK_ITEM && id !== NIAN_SPAWN_ITEM && id !== FIREWORK_ITEM) return;
 
       if (inCooldown(player.id)) return;
 
       if (id === FIRECRACKER_ITEM) useFirecracker(player);
+      else if (id === FIRECRACKER_RACK_ITEM) useFirecrackerRack(player);
       else if (id === NIAN_SPAWN_ITEM) useNianSpawn(player);
       else if (id === FIREWORK_ITEM) useFirework(player);
     });

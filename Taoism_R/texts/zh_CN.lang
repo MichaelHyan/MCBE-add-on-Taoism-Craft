@@ -427,3 +427,7 @@ entity.entity:nian_box_b.name=摔炮箱
 entity.entity:nian_firework_box.name=烟花箱
 entity.entity:nian_event.name=年兽事件
 entity.entity:nian_firework_shot.name=烟花弹
+item.items:firecracker_rack.name=鞭炮挂架\n§o§7放置后手持爆竹可挂上\n§r§b"点起来，年兽也得躲远点"§r
+entity.entity:firecracker_rack.name=鞭炮挂架
+entity.entity:firecracker_rack_lit.name=鞭炮挂架（点燃）
+addon.rack.hang=挂鞭炮

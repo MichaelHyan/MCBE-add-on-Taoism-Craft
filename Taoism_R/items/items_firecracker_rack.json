@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "items:firecracker_rack",
+      "category": "Nature"
+    },
+    "components": {
+      "minecraft:icon": "firecracker_rack",
+      "minecraft:render_offsets": "firecracker"
+    }
+  }
+}

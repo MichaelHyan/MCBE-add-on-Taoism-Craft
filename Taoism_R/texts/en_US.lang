@@ -420,3 +420,7 @@ entity.entity:tower.name=Tower of the God of Literature
 item.items:capacitor.name=Momentum Capacitor\n§o§7???\n§r§b"might cause disastrous consequences"
 entity.entity:nvba.name=Nvba
 entity.entity:nian_box.name=Firecracker Box
+item.items:firecracker_rack.name=Firecracker Rack\n§o§7Place it, then hang a firecracker\n§r§b"Light it up, Nian backs off"§r
+entity.entity:firecracker_rack.name=Firecracker Rack
+entity.entity:firecracker_rack_lit.name=Firecracker Rack (Lit)
+addon.rack.hang=Hang Firecracker

@@ -671,6 +671,9 @@
     "firecracker": {
       "textures": "textures/items/firecracker.png"
     },
+    "firecracker_rack": {
+      "textures": "textures/items/firecracker.png"
+    },
     "sword_qx": {
       "textures": "textures/items/sword_qx.png"
     },
@@ -742,8 +745,7 @@
     },
     "capacitor": {
       "textures": "textures/items/capacitor.png"
-    }
-  ,
+    },
     "shuaipao": {
       "textures": "textures/items/shuaipao.png"
     },

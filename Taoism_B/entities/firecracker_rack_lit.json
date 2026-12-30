@@ -1,0 +1,136 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "entity:firecracker_rack_lit",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "scripts": {
+        "animate": [
+          "firecracker_rack_lit"
+        ]
+      },
+      "animations": {
+        "firecracker_rack_lit": "controller.animation.firecracker_rack_lit"
+      }
+    },
+    "component_groups": {
+      "fire": {
+        "minecraft:timer": {
+          "looping": false,
+          "randomInterval": false,
+          "time": 3.0,
+          "time_down_event": {
+            "event": "explode",
+            "target": "self"
+          }
+        }
+      },
+      "explode": {
+        "minecraft:timer": {
+          "looping": false,
+          "randomInterval": false,
+          "time": 11.0,
+          "time_down_event": {
+            "event": "reset",
+            "target": "self"
+          }
+        }
+      },
+      "transform_back": {
+        "minecraft:transformation": {
+          "into": "entity:firecracker_rack"
+        }
+      }
+    },
+    "components": {
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 10,
+        "max": 10,
+        "min": 0
+      },
+      "minecraft:collision_box": {
+        "width": 1.4,
+        "height": 4.0
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:physics": {},
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:is_collidable": {},
+      "minecraft:persistent": {},
+      "minecraft:type_family": {
+        "family": [
+          "mob",
+          "taoism",
+          "firecracker_rack_lit"
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "queue_command": {
+          "command": [
+            "scoreboard objectives add charge dummy",
+            "scoreboard players set @s charge 1"
+          ],
+          "target": "self"
+        },
+        "add": {
+          "component_groups": [
+            "fire"
+          ]
+        }
+      },
+      "minecraft:entity_transformed": {
+        "queue_command": {
+          "command": [
+            "scoreboard objectives add charge dummy",
+            "scoreboard players set @s charge 1"
+          ],
+          "target": "self"
+        },
+        "add": {
+          "component_groups": [
+            "fire"
+          ]
+        }
+      },
+      "explode": {
+        "queue_command": {
+          "command": [
+            "scoreboard players set @s charge 2",
+            "playsound firecracker @a[r=50] ~~~"
+          ],
+          "target": "self"
+        },
+        "remove": {
+          "component_groups": [
+            "fire"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "explode"
+          ]
+        }
+      },
+      "reset": {
+        "add": {
+          "component_groups": [
+            "transform_back"
+          ]
+        }
+      }
+    }
+  }
+}
