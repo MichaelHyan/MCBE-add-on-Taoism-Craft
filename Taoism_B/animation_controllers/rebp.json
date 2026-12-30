@@ -72,7 +72,8 @@
 						}
 					],
 					"on_entry": [
-						"/say 能不能分我一个嘛，我馋得慌"
+						"/say 能不能分我一个嘛，我馋得慌",
+						"/event entity @e[type=entity:zhang_b] set_interact_rice"
 					]
 				},
 				"rebp_end": {

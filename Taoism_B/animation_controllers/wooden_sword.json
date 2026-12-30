@@ -41,7 +41,6 @@
 				"wooden_c": {
 					"transitions": [{ "base_jeta": "(1.0)" }],
 					"on_entry": [
-						"/scoreboard objectives add charge dummy",
 						"/scoreboard players add @s charge 1",
 						"/title @s actionbar §7|§0|||||||||"
 					]

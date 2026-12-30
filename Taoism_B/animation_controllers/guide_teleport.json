@@ -17,7 +17,6 @@
 					],
 					"on_entry": [
 						"/tp @p[tag=guide,rm=15]",
-						"/scoreboard objectives add guide dummy",
 						"/scoreboard players set @s guide 1"
 					]
 				},

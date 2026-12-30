@@ -28,7 +28,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add sword_qx dummy",
 						"/scoreboard players add @s sword_qx 1",
 						"/summon entity:bd_star"
 					]
@@ -194,7 +193,6 @@
 					],
 					"on_entry": [
 						"/function pev",
-						"/scoreboard objectives add sword_qx dummy",
 						"/scoreboard players set @s sword_qx -1800"
 					]
 				},

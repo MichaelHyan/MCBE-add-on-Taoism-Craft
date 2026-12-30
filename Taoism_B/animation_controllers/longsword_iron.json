@@ -124,7 +124,6 @@
 					],
 					"on_entry": [
 						"/particle minecraft:end_chest ~ ~0.5 ~",
-						"/scoreboard objectives add reb dummy",
 						"/title @s actionbar §2|§7|||||||||",
 						"/scoreboard players add @s reb 1"
 					]

@@ -16,7 +16,6 @@
 						}
 					],
 					"on_entry": [
-						"/scoreboard objectives add charge dummy",
 						"/damage @e[family=undead,r=25] 1 entity_attack entity @s",
 						"/effect @e[family=undead,r=25] slowness 1 255 true",
 						"/effect @e[type=player,r=25] slowness 0 255 true",

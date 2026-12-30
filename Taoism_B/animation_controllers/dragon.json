@@ -21,7 +21,6 @@
 					],
 					"on_entry": [
 						"/kill @e[family=relic]",
-						"/scoreboard objectives add relic dummy",
 						"/scoreboard players set @s relic 1"
 					]
 				},

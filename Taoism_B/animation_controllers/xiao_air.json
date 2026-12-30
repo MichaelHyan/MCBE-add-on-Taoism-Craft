@@ -16,7 +16,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add invisibility dummy",
 						"/function bird"
 					]
 				},

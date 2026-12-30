@@ -27,7 +27,6 @@
 						}
 					],
 					"on_entry": [
-						"/scoreboard objectives add shieldch dummy",
 						"/scoreboard players set @s shieldch -10",
 						"/scriptevent taoism:up"
 					]

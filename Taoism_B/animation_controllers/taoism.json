@@ -316,12 +316,8 @@
           ],
           "on_entry": [
             "/replaceitem entity @s slot.weapon.mainhand 0 items:pearl",
-            "/scoreboard objectives add invisibility dummy",
-            "/scoreboard objectives add charge dummy",
             "/tag @s add tao",
-            "/scoreboard objectives add swordatkcd dummy",
-            "/gamerule sendcommandfeedback false",
-            "/scoreboard objectives add evil dummy"
+            "/gamerule sendcommandfeedback false"
           ]
         },
         "scripture_fa": {
@@ -333,12 +329,8 @@
           "on_entry": [
             "/gamerule sendcommandfeedback false",
             "/replaceitem entity @s slot.weapon.mainhand 0 items:pearl",
-            "/scoreboard objectives add invisibility dummy",
-            "/scoreboard objectives add charge dummy",
             "/tag @s add tao",
-            "/scoreboard objectives add swordatkcd dummy",
-            "/give @s items:acbook",
-            "/scoreboard objectives add evil dummy"
+            "/give @s items:acbook"
           ]
         },
         "scripture_fb": {
@@ -350,12 +342,8 @@
           "on_entry": [
             "/gamerule sendcommandfeedback false",
             "/replaceitem entity @s slot.weapon.mainhand 0 items:pearl",
-            "/scoreboard objectives add invisibility dummy",
-            "/scoreboard objectives add charge dummy",
             "/tag @s add tao",
-            "/scoreboard objectives add swordatkcd dummy",
-            "/give @s items:acbook",
-            "/scoreboard objectives add evil dummy"
+            "/give @s items:acbook"
           ]
         },
         "scripture_fc": {
@@ -380,8 +368,6 @@
             "/tag @s add tao_ultimate",
             "/effect @s[tag=tao_ultimate] health_boost infinite 9 true",
             "/effect @s[tag=tao_ultimate] regeneration 20 3 true",
-            "/scoreboard objectives add spblock dummy",
-            "/scoreboard objectives add spb dummy",
             "/scoreboard players set @s spblock 1",
             "/replaceitem entity @s slot.weapon.mainhand 0 air"
           ]
@@ -407,7 +393,6 @@
           ],
           "on_entry": [
             "/effect @s darkness 1 1 true",
-            "/scoreboard objectives add charge dummy",
             "/scoreboard players set @s charge 0",
             "/titleraw @s actionbar {\"rawtext\":[{\"text\":\"你被阴冷的感觉笼罩着\n§4持续潜行后进入邪修路线\n§0==========\"}]}"
           ]
@@ -540,8 +525,6 @@
           ],
           "on_entry": [
             "/title @s actionbar ...",
-            "/scoreboard objectives add evil dummy",
-            "/scoreboard objectives add san dummy",
             "/scoreboard players set @s evil 1",
             "/effect @s fire_resistance 5 1 true",
             "/effect @s resistance 1 1 true",
@@ -717,7 +700,6 @@
           ],
           "on_entry": [
             "/particle minecraft:totem_particle ~ ~1 ~",
-            "/scoreboard objectives add invisibility dummy",
             "/effect @s jump_boost 30 1 true",
             "/effect @s health_boost 30 9 true",
             "/effect @s speed 30 1 true",
@@ -733,7 +715,6 @@
           ],
           "on_entry": [
             "/particle minecraft:totem_particle ~ ~1 ~",
-            "/scoreboard objectives add invisibility dummy",
             "/effect @s jump_boost 60 2 true",
             "/effect @s health_boost 60 9 true",
             "/effect @s speed 60 2 true",
@@ -786,7 +767,6 @@
             }
           ],
           "on_entry": [
-            "/scoreboard objectives add bell dummy",
             "/playsound bell",
             "/effect @e[r=15,family=!taoism] slowness 15 255 true",
             "/scoreboard players set @s bell -500",
@@ -918,7 +898,6 @@
           ],
           "on_entry": [
             "/summon entity:shield_q",
-            "/scoreboard objectives add shieldcd dummy",
             "/scoreboard players set @s shieldcd -300"
           ]
         },
@@ -960,7 +939,6 @@
           ],
           "on_entry": [
             "/summon entity:attackable",
-            "/scoreboard objectives add invisibility dummy",
             "/scoreboard players set @e[type=entity:xiao_ghost,r=15] invisibility 1",
             "/playsound bell_a",
             "/scoreboard players set @s charge -4"
@@ -973,8 +951,6 @@
             }
           ],
           "on_entry": [
-            "/scoreboard objectives add godmode dummy",
-            "/scoreboard objectives add godmodecd dummy",
             "/scoreboard players set @s godmode 300",
             "/scoreboard players set @s cdr 9",
             "/playsound seal",
@@ -1011,8 +987,7 @@
             "/summon entity:rebn",
             "/tp @n[type=entity:guide] ^ ^ ^2 facing @s",
             "/give @s items:spe 3",
-            "/give @s items:lottery",
-            "/scoreboard objectives add lottery dummy"
+            "/give @s items:lottery"
           ]
         },
         "seupgrade_fa": {

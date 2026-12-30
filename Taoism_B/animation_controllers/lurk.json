@@ -18,7 +18,6 @@
 						}
 					],
 					"on_entry": [
-						"/scoreboard objectives add lurk dummy",
 						"/scoreboard players set @s lurk 0"
 					]
 				},

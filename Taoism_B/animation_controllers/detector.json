@@ -19,8 +19,7 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard players add @s detectcharge 1",
-						"/scoreboard objectives add detectcharge dummy"
+						"/scoreboard players add @s detectcharge 1"
 					]
 				},
 				"ruler_a_detect": {
@@ -45,8 +44,7 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard players add @s detectcharge 1",
-						"/scoreboard objectives add detectcharge dummy"
+						"/scoreboard players add @s detectcharge 1"
 					]
 				},
 				"ruler_b_detect": {

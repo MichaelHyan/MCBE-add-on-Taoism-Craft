@@ -431,7 +431,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add cdr dummy",
 						"/scoreboard players add @s cdr 1",
 						"/title @s actionbar §7=§0== === ==="
 					]

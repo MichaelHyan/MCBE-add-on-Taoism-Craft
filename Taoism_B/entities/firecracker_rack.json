@@ -91,7 +91,6 @@
       "interact_hang": {
         "queue_command": {
           "command": [
-            "scoreboard objectives add charge dummy",
             "clear @p[gamemode=!creative] items:firecracker 0 1"
           ],
           "target": "self"

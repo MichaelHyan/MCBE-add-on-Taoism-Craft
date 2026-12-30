@@ -51,7 +51,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add charge dummy",
 						"/scoreboard players add @s charge 1",
 						"/title @s actionbar §7|§0|||||||||"
 					]

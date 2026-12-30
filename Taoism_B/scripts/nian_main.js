@@ -376,7 +376,6 @@ function giveItem(player, dim, id, count) {
 function useFirecrackerRack(player) {
   const loc = player.location;
   const dim = player.dimension;
-  try { dim.runCommand("scoreboard objectives add charge dummy"); } catch (e) {}
   try {
     dim.spawnEntity(FIRECRACKER_RACK_ENTITY, { x: loc.x, y: loc.y, z: loc.z });
   } catch (err) {

@@ -60,7 +60,6 @@
 					],
 					"on_entry": [
                         "/effect @s resistance 1 255 true",
-						"/scoreboard objectives add shieldch dummy",
 						"/scoreboard players add @s shieldch 1"
 					]
 				},

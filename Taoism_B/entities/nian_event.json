@@ -60,7 +60,6 @@
       "minecraft:entity_spawned": {
         "queue_command": {
           "command": [
-            "scoreboard objectives add charge dummy",
             "scoreboard players set @s charge 0"
           ],
           "target": "self"

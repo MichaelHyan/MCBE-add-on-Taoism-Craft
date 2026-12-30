@@ -15,7 +15,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add infection dummy",
 						"/scoreboard players add @p[r=2] infection 1"
 					]
 				}

@@ -24,7 +24,6 @@
             { "base_jeta": "(1.0)" }
           ],
           "on_entry": [
-            "/scoreboard objectives add packcd dummy",
             "/scoreboard players set @s packcd -20",
             "/scriptevent storage:private"
           ]
@@ -34,7 +33,6 @@
             { "base_jeta": "(1.0)" }
           ],
           "on_entry": [
-            "/scoreboard objectives add packcd dummy",
             "/scoreboard players set @s packcd -20",
             "/scriptevent storage:public"
           ]
@@ -44,7 +42,6 @@
             { "base_jeta": "(1.0)" }
           ],
           "on_entry": [
-            "/scoreboard objectives add packcd dummy",
             "/scoreboard players set @s packcd -5",
             "/replaceitem entity @s slot.weapon.mainhand 0 items:pack_public",
             "/playsound random.orb @s"
@@ -55,7 +52,6 @@
             { "base_jeta": "(1.0)" }
           ],
           "on_entry": [
-            "/scoreboard objectives add packcd dummy",
             "/scoreboard players set @s packcd -5",
             "/replaceitem entity @s slot.weapon.mainhand 0 items:pack_private",
             "/playsound random.orb @s"

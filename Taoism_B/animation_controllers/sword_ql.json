@@ -212,8 +212,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add swql dummy",
-						"/scoreboard objectives add charge dummy",
 						"/particle minecraft:cauldron_explosion_emitter ~ ~ ~",
 						"/scoreboard players add @s swql 1",
 						"/title @s actionbar §7>  §8x§7  <"

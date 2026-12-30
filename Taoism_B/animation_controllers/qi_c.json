@@ -25,7 +25,6 @@
 						}
 					],
 					"on_entry": [
-						"/scoreboard objectives add qic dummy",
 						"/scoreboard players set @s qic 70"
 					]
 				},

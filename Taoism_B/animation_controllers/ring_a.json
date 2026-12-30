@@ -54,7 +54,6 @@
 						}
 					],
 					"on_entry": [
-						"/scoreboard objectives add chargea dummy",
 						"/particle minecraft:end_chest ~ ~0.5 ~",
 						"/scoreboard players add @s chargea 1",
 						"/title @s actionbar §7§0||||||||||"

@@ -127,7 +127,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add charge dummy",
 						"/scoreboard players add @s charge 1",
 						"/title @s actionbar §7||§0||||||||"
 					]
@@ -243,9 +242,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add skilltype dummy",
-						"/scoreboard objectives add skillcharge dummy",
-						"/scoreboard objectives add skillcd dummy",
 						"/scoreboard players set @s spb 6",
 						"/title @s actionbar §7[§f法§7]",
 						"/scoreboard players set @s charge -3"

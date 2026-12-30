@@ -192,7 +192,6 @@
 					],
 					"on_entry": [
 						"/effect @s fire_resistance 60 1 true",
-						"/scoreboard objectives add charge dummy",
 						"/scoreboard players set @s charge -50",
 						"/tag @e[family=monster,r=20] add sbt",
 						"/tag @e[family=taoism_monster,r=20] add sbtx",
@@ -408,7 +407,6 @@
 						}
 					],
 					"on_entry": [
-						"/scoreboard objectives add charge dummy",
 						"/scoreboard players add @s charge 1",
 						"/particle minecraft:cauldron_explosion_emitter ~ ~ ~"
 					]
@@ -481,7 +479,6 @@
 						}
 					],
 					"on_entry": [
-						"/scoreboard objectives add chargez dummy",
 						"/effect @s health_boost 10 9 true",
 						"/effect @s fire_resistance 10 1 true",
 						"/effect @s water_breathing 10 1 true",
@@ -537,7 +534,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add sword_c_level dummy",
 						"/enchant @s mending",
 						"/scoreboard players add @s sword_c_level 2"
 					]
@@ -549,7 +545,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add sword_c_level dummy",
 						"/scoreboard players add @s sword_c_level -24",
 						"/damage @e[family=monster,r=5] 10 entity_attack entity @s",
 						"/damage @s 2",
@@ -611,7 +606,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add hmp dummy",
 						"/scoreboard players set @e[type=entity:spb_hmp] hmp 1",
 						"/scoreboard players set @s swordatkcd -3"
 					]
@@ -644,8 +638,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add hmp dummy",
-						"/scoreboard objectives add charge dummy",
 						"/scoreboard players set @e[type=entity:spb_hmp_locked] hmp 2",
 						"/scoreboard players set @s charge -70"
 					]
@@ -657,7 +649,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add hmp dummy",
 						"/scoreboard players set @n[type=entity:spb_hmp_locked] hmp 1",
 						"/scoreboard players set @s swordatkcd -3"
 					]
@@ -669,7 +660,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add hmp dummy",
 						"/scoreboard players set @e[type=entity:spb_hmp_locked] hmp 1",
 						"/scoreboard players set @s swordatkcd -3"
 					]

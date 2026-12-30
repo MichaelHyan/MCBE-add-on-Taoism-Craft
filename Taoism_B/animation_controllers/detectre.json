@@ -16,7 +16,6 @@
 						}
 					],
 					"on_entry": [
-						"/scoreboard objectives add detect dummy",
 						"/scoreboard players set @a[r=50] detect 1"
 					]
 				},

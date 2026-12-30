@@ -19,7 +19,6 @@
 					],
 					"on_entry": [
 						"/summon entity:sword",
-						"/scoreboard objectives add sword dummy",
 						"/scoreboard players set @s sword -100"
 					]
 				},

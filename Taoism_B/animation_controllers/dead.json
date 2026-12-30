@@ -5,7 +5,8 @@
 			"states":{
 				"base_jeta":{
 					"transitions":[
-						{"dead_a":"query.is_alive == 0 && query.scoreboard('spawnc') == 0"},
+						{"dead_a":"query.is_alive == 0 && query.scoreboard('spawnc') == 0 && query.scoreboard('evil') == 0"},
+						{"dead_evil":"query.is_alive == 0 && query.scoreboard('spawnc') == 0 && query.scoreboard('evil') == 1"},
 						{"dead_b":"query.is_alive != 0 && query.scoreboard('spawnc') == 1"},
 						{"dead_c":"query.is_alive != 0 && query.scoreboard('spawnc') == 0 && query.scoreboard('evil') == 0"}
 					]
@@ -17,12 +18,26 @@
 						}
 					],
 					"on_entry": [
-						"/scoreboard objectives add spawnc dummy",
 						"/scoreboard players set @s spawnc 1",
 						"/function bgmstop",
 						"/summon entity:zombie_mimic_c_dead",
 						"/kill @e[type=entity:tickloader_dead]",
 						"/summon entity:tickloader_dead"
+					]
+				},
+				"dead_evil": {
+					"transitions": [
+						{
+							"base_jeta": "(1.0)"
+						}
+					],
+					"on_entry": [
+						"/scoreboard players set @s spawnc 1",
+						"/function bgmstop",
+						"/summon entity:zombie_mimic_c_dead",
+						"/kill @e[type=entity:tickloader_dead]",
+						"/summon entity:tickloader_dead",
+						"/event entity @e[type=entity:pev] despawn"
 					]
 				},
 				"dead_b": {
@@ -54,5 +69,5 @@
 				}
 			}
 		}
- 	}
+  }
  }

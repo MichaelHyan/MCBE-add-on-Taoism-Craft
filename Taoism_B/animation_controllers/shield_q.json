@@ -17,8 +17,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add shield dummy",
-						"/scoreboard objectives add shieldhit dummy",
 						"/scoreboard players set @p shield 1",
 						"/tp @p",
 						"/effect @s resistance 1 255 true"

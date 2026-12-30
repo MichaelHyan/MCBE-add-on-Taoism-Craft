@@ -101,7 +101,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add swordatkcd dummy",
 						"/summon construction:constructor_target",
 						"/scoreboard players set @s swordatkcd -10"
 					]
@@ -113,7 +112,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add swordatkcd dummy",
 						"/summon construction:constructor_flat",
 						"/scoreboard players set @s swordatkcd -10"
 					]
@@ -125,7 +123,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add swordatkcd dummy",
 						"/summon construction:constructor_vertical",
 						"/scoreboard players set @s swordatkcd -10"
 					]
@@ -148,7 +145,6 @@
 							}
 					],
 					"on_entry": [
-						"/scoreboard objectives add direction dummy",
 						"/scoreboard players set @s[ry=-135,rym=135] direction 1",
 						"/title @s[ry=-135,rym=135] actionbar 设定方向-北\nset direction: North",
 						"/scoreboard players set @s[ry=45,rym=-45] direction 2",

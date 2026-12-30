@@ -213,6 +213,29 @@ try {
   // 忽略
 }
 
+// ---------------------------------------------------------------- 计分板统一注册
+// 原先散落在各动画控制器 / 函数里的 159 处 scoreboard objectives add，
+// 已统一收敛到 functions/sb_init.mcfunction；
+// 这里只在世界首次加载时执行一次，后续进入世界直接跳过。
+try {
+  const SB_INIT_FLAG = "taoism_sb_init";
+  system.runTimeout(function () {
+    try {
+      if (world.getDynamicProperty(SB_INIT_FLAG)) return;
+      world.getDimension("overworld").runCommand("function sb_init");
+      world.setDynamicProperty(SB_INIT_FLAG, true);
+    } catch (err) {
+      try {
+        console.warn("[计分板] sb_init 执行失败：" + err);
+      } catch (e) {
+        // 忽略
+      }
+    }
+  }, 1);
+} catch (err) {
+  // 忽略
+}
+
 // ---------------------------------------------------------------- 发书初始化
 // 放在最后：交互订阅已全部注册完毕。
 try {
